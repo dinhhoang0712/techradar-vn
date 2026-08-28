@@ -26,3 +26,4 @@ phải đoán hoặc vô tình đảo ngược một quyết định có chủ �
 | [0009](./0009-conversation-canonical-pair-value-object.md) | `ConversationParticipants` — value object cho canonical pair | Accepted |
 | [0010](./0010-oneof-validation-for-fixed-vocabulary-strings.md) | `@OneOf` validation cho string thuộc tập giá trị cố định | Accepted |
 | [0011](./0011-shared-utilities-r2dbc-ratelimit-sse.md) | 3 tiện ích dùng chung mới (R2DBC bind, rate limiter, SSE heartbeat) | Accepted |
+| [0012](./0012-realtime-trend-detection-kafka-streams.md) | Realtime trend detection bằng Kafka Streams (`trend-detector`) | Accepted |

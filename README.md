@@ -521,7 +521,8 @@ TECH-RADAR/
 │   │
 │   ├── crawler/               # 9 nguồn bài/job VN → Kafka (profile `crawl`)
 │   ├── embedding-service/     # Article → embedding, ghi Qdrant (profile `vector`)
-│   └── qdrant-writer/         # Kafka consumer ghi Qdrant (profile `vector`)
+│   ├── qdrant-writer/         # Kafka consumer ghi Qdrant (profile `vector`)
+│   └── trend-detector/        # Kafka Streams: EWMA/z-score spike detection (profile `trends`)
 │
 ├── data-platform/           # Data Platform (Bronze/Silver/Gold)
 │   ├── bronze/               # Kafka → MinIO writer
@@ -608,6 +609,7 @@ docker logs techradar-crawler -f
 | _(none)_ | App stack cơ bản — **không** có crawler, Postgres/Neo4j sẽ trống | `docker compose up --build` |
 | `crawl` | Crawler lấy dữ liệu thật từ 9 nguồn (VNExpress, GenK, DanTri, ICTNews, TopCV, ITviec, VietnamWorks, Viblo, GitHub) | `docker compose --profile crawl up -d` |
 | `vector` | Qdrant vector store cho Graph RAG | `docker compose --profile vector up -d` |
+| `trends` | Kafka Streams service phát hiện đột biến xu hướng real-time (`trend.spikes`) | `docker compose --profile trends up -d` |
 | `observability` | Grafana + Prometheus + Loki + Promtail (metrics + log tập trung) | `docker compose --profile observability up -d` |
 
 Kết hợp nhiều profile cùng lúc bằng `COMPOSE_PROFILES=crawl,vector,observability` (như bước 3) hoặc lặp lại `--profile <name>` nhiều lần.

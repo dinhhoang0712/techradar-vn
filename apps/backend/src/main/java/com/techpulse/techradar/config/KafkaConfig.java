@@ -53,6 +53,7 @@ public class KafkaConfig {
             new TopicSpec(KafkaTopicConstants.ARTICLE_VECTORS, 3, (short) 1),
             new TopicSpec(KafkaTopicConstants.JOB_VECTORS, 3, (short) 1),
             new TopicSpec(KafkaTopicConstants.TREND_ALERTS, 1, (short) 1),
+            new TopicSpec(KafkaTopicConstants.TREND_SPIKES, 1, (short) 1),
             new TopicSpec(KafkaTopicConstants.ROADMAP_ALERTS, 1, (short) 1));
 
     private static final Map<String, TopicSpec> TOPIC_SPECS_BY_NAME =
@@ -115,6 +116,11 @@ public class KafkaConfig {
     @Bean
     public NewTopic trendAlertsTopic() {
         return newTopic(KafkaTopicConstants.TREND_ALERTS);
+    }
+
+    @Bean
+    public NewTopic trendSpikesTopic() {
+        return newTopic(KafkaTopicConstants.TREND_SPIKES);
     }
 
     @Bean

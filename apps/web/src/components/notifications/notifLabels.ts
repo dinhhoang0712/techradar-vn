@@ -9,6 +9,7 @@ const LABELS: Record<string, string> = {
     JOB_MATCH: 'Việc làm phù hợp',
     JOB_MATCH_LEARNING: 'Việc làm phù hợp kỹ năng đang học',
     TREND_ALERT: 'Cảnh báo xu hướng công nghệ',
+    TREND_SPIKE_ALERT: 'Đột biến xu hướng công nghệ',
     CAREER_ALERT: 'Gợi ý lộ trình sự nghiệp',
     ADMIN_ANNOUNCEMENT: 'Thông báo từ quản trị viên',
     ADMIN_JOB_DONE: 'Tác vụ nền hoàn tất',

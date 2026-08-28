@@ -2,6 +2,7 @@
 #
 #   docker compose up --build                 # core app stack (web + gateway + python + datastores)
 #   docker compose --profile vector up --build # also start the Kafka -> qdrant-writer -> Qdrant pipeline
+#   docker compose --profile trends up --build # also start realtime Kafka Streams trend-spike detection
 #
 # Inter-service wiring (hostnames, bundled-datastore credentials) is hard-coded below so a stray
 # cloud-oriented .env can never break it. Only secrets/toggles are read from .env (see .env.docker.example).
@@ -396,6 +397,11 @@ services:
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      # trend-detector (profile `trends`) uses EXACTLY_ONCE_V2, which needs the internal
+      # __transaction_state topic. Kafka's defaults (replication.factor=3, min.isr=2) can't be
+      # satisfied by this single-broker cluster and would fail transactional-producer init.
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
     restart: unless-stopped
 
   # ----------------------------- Vector store + writer (opt-in: --profile vector) ---------
@@ -445,6 +451,41 @@ services:
     depends_on:
       - kafka
       - qdrant
+    restart: unless-stopped
+
+  # ----------------------------- Realtime trend spike detection (opt-in: --profile trends) ----
+  # Kafka Streams service: extracted_articles/extracted_jobs -> tumbling-window mention count ->
+  # EWMA/z-score spike detection -> trend.spikes, consumed by spring-api's TrendSpikeAlertDispatcher
+  # (always-on listener; stays idle with zero messages until this profile is up). See
+  # docs/adr/0012-realtime-trend-detection-kafka-streams.md. Detection tunables (window size, EWMA
+  # alpha, z-score/min-count thresholds, ...) default sensibly in AppConfig — override via
+  # TREND_DETECTOR_* env vars here if needed.
+  trend-detector:
+    build:
+      context: ./services/trend-detector
+    container_name: techradar-trend-detector
+    profiles: ["trends"]
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    volumes:
+      # RocksDB state (windowed counts + EWMA baselines) is changelog-backed, so this isn't the
+      # only copy — persisting it just avoids a full changelog replay from Kafka on every
+      # container recreate.
+      - trend_detector_state:/var/lib/kafka-streams/trend-detector
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8090/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          # JVM đã tự giới hạn heap ở 512m (JAVA_OPTS trong Dockerfile), cap container rộng hơn
+          # chỉ để chặn trường hợp bất thường (leak off-heap/thread, RocksDB off-heap block cache).
+          memory: 768m
+    depends_on:
+      - kafka
     restart: unless-stopped
 
   # ----------------------------- Centralized logging (opt-in: --profile observability) ----
@@ -516,6 +557,7 @@ volumes:
   ml_clustering_cache:
   ml_clustering_data:
   embedding_hf_cache:
+  trend_detector_state:
   minio_data:
   crawler_data:
   loki_data:

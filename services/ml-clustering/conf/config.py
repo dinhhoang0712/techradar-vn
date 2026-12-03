@@ -192,7 +192,7 @@ class LabelingParams(BaseModel):
     provider: str = "gemini"  # "gemini" | "openai" | "groq"
     gemini_model: str = "gemini-2.5-flash"
     openai_model: str = "gpt-4o-mini"
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = "openai/gpt-oss-120b"
     max_members_in_prompt: int = 25
     temperature: float = 0.2
     cache_dir: str = "data/labels/.llm_cache"

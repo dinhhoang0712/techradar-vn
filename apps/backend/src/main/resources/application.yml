@@ -152,14 +152,6 @@ app:
       enabled: ${ANALYTICS_ETL_ENABLED:false}
       cron: ${ANALYTICS_ETL_CRON:0 0 3 * * *}
 
-  report:
-    monthly:
-      # Generates last month's technology trend report via the ai-rag-core /report LLM call and
-      # catalogs it in the admin CMS (cms_content, type=Report, status=Pending for admin review).
-      # Off by default (real LLM cost each run) — set enabled=true to schedule it.
-      enabled: ${REPORT_MONTHLY_ENABLED:false}
-      cron: ${REPORT_MONTHLY_CRON:0 0 5 1 * *}
-
   notifications:
     # Min month-over-month growth (%) for a technology to raise a trend alert during the ETL.
     # Each alert is published to Kafka (trend.alerts) and fanned out to subscribed users. Also
@@ -177,28 +169,6 @@ app:
       # Off by default (each run triggers 2 LLM calls per candidate user).
       enabled: ${ROADMAP_ALERT_ENABLED:false}
       cron: ${ROADMAP_ALERT_CRON:0 0 4 * * MON}
-
-# Circuit breakers around Python service calls (ai-rag-core / ml-clustering) — see
-# docs/adr/0007-circuit-breaker-for-python-service-calls.md. One instance per downstream service
-# (not per client class) so e.g. ai-rag-core being down trips the SAME breaker for every one of
-# its 4 clients (Chat/AiClient/AiProxyClient/ModerationClient), reflecting its real health.
-resilience4j:
-  circuitbreaker:
-    instances:
-      aiRagCore:
-        sliding-window-size: 20
-        minimum-number-of-calls: 10
-        failure-rate-threshold: 50
-        wait-duration-in-open-state: 30s
-        permitted-number-of-calls-in-half-open-state: 5
-        automatic-transition-from-open-to-half-open-enabled: true
-      mlClustering:
-        sliding-window-size: 20
-        minimum-number-of-calls: 10
-        failure-rate-threshold: 50
-        wait-duration-in-open-state: 30s
-        permitted-number-of-calls-in-half-open-state: 5
-        automatic-transition-from-open-to-half-open-enabled: true
 
 # Log appenders/patterns live in logback-spring.xml (console for dev, JSON+file for prod).
 # Only levels are configured here; LOG_DIR (file output dir) is read by logback-spring.xml.
@@ -222,9 +192,6 @@ management:
   endpoint:
     health:
       show-details: always
-  health:
-    circuitbreakers:
-      enabled: true
   metrics:
     tags:
       application: tech-radar-api

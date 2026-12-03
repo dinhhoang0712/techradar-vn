@@ -14,7 +14,7 @@
 
   **Technology Trend Analytics Platform powered by Knowledge Graph, Graph RAG and Machine Learning**
 
-  [Documentation](docs/README.md) • [API Docs](docs/API_DOCs_v1.md) • [Architecture](docs/ARCHITECTURE.md) • [ADRs](docs/adr/) • [Deployment](docs/DEPLOYMENT.md) • [Contributing](CONTRIBUTING.md)
+  [Documentation](docs/README.md) • [API Docs](docs/API_DOCs_v1.md) • [Architecture](docs/ARCHITECTURE.md) • [Deployment](docs/DEPLOYMENT.md)
 
 </div>
 
@@ -477,10 +477,9 @@ TECH-RADAR/
 │   │   │   │   │   └── shared/         # Shared infrastructure
 │   │   │   │   └── resources/
 │   │   │   │       ├── application.yml
-│   │   │   │       ├── db/migration/   # Flyway migrations (V1..V36)
+│   │   │   │       ├── db/migration/   # Flyway migrations (V1..V27)
 │   │   │   │       └── logback-spring.xml
 │   │   │   └── test/                   # Unit + integration tests (Testcontainers)
-│   │   ├── README.md                   # Backend-specific dev/test/convention guide
 │   │   └── pom.xml
 │   │
 │   ├── web/                  # React 19 + Vite + TypeScript (strict) SPA
@@ -521,8 +520,7 @@ TECH-RADAR/
 │   │
 │   ├── crawler/               # 9 nguồn bài/job VN → Kafka (profile `crawl`)
 │   ├── embedding-service/     # Article → embedding, ghi Qdrant (profile `vector`)
-│   ├── qdrant-writer/         # Kafka consumer ghi Qdrant (profile `vector`)
-│   └── trend-detector/        # Kafka Streams: EWMA/z-score spike detection (profile `trends`)
+│   └── qdrant-writer/         # Kafka consumer ghi Qdrant (profile `vector`)
 │
 ├── data-platform/           # Data Platform (Bronze/Silver/Gold)
 │   ├── bronze/               # Kafka → MinIO writer
@@ -541,14 +539,12 @@ TECH-RADAR/
 │   ├── DATA_PLATFORM.md      # Data platform documentation
 │   ├── DATABASE.md           # Database schema & ownership
 │   ├── API_DOCs_v1.md       # API documentation
-│   ├── DEPLOYMENT.md         # Deployment guide
-│   └── adr/                  # Architecture Decision Records
+│   └── DEPLOYMENT.md         # Deployment guide
 │
 ├── tests/                    # Cross-service tests
 │
 ├── docker-compose.yml        # Full stack orchestration
 ├── .env.docker.example       # Environment variables template
-├── CONTRIBUTING.md           # PR workflow, per-module conventions
 └── README.md
 ```
 
@@ -609,7 +605,6 @@ docker logs techradar-crawler -f
 | _(none)_ | App stack cơ bản — **không** có crawler, Postgres/Neo4j sẽ trống | `docker compose up --build` |
 | `crawl` | Crawler lấy dữ liệu thật từ 9 nguồn (VNExpress, GenK, DanTri, ICTNews, TopCV, ITviec, VietnamWorks, Viblo, GitHub) | `docker compose --profile crawl up -d` |
 | `vector` | Qdrant vector store cho Graph RAG | `docker compose --profile vector up -d` |
-| `trends` | Kafka Streams service phát hiện đột biến xu hướng real-time (`trend.spikes`) | `docker compose --profile trends up -d` |
 | `observability` | Grafana + Prometheus + Loki + Promtail (metrics + log tập trung) | `docker compose --profile observability up -d` |
 
 Kết hợp nhiều profile cùng lúc bằng `COMPOSE_PROFILES=crawl,vector,observability` (như bước 3) hoặc lặp lại `--profile <name>` nhiều lần.

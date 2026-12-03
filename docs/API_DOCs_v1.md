@@ -24,7 +24,7 @@ Tài liệu này phản ánh **API thực tế** do Spring Boot gateway (`apps/b
 16. [Social / Feed — `/api/v1/feed`, `/api/v1/posts`, `/api/v1/users`](#15-social--feed---apiv1feed-apiv1posts-apiv1users)
 17. [AI Interview — `/api/v1/interview`](#16-ai-interview---apiv1interview)
 18. [AiProxy — career/recommend/forecast/report/agent/summarize/company-insight](#17-aiproxy---forward-nguyên-văn-sang-ai-rag-core-module-aiproxy)
-19. [Career Roadmap — `/api/v1/career/roadmap`, `/api/v1/career/simulate`, `/api/v1/career/simulate-level`](#18-career-roadmap---apiv1careerroadmap-apiv1careersimulate-feature-roadmap-native---không-proxy)
+19. [Career Roadmap — `/api/v1/career/roadmap`, `/api/v1/career/simulate`](#18-career-roadmap---apiv1careerroadmap-apiv1careersimulate-feature-roadmap-native---không-proxy)
 20. [Phân quyền](#phân-quyền)
 21. [Proxy sang Python](#proxy-sang-python)
 22. [Error Codes](#error-codes)
@@ -376,7 +376,6 @@ Lấy thông tin profile đầy đủ của user hiện tại.
     "avatar_url": "http://localhost:8080/api/v1/user/avatar/550e8400-e29b-41d4-a716-446655440000",
     "bio": "Full-stack developer interested in AI and ML",
     "job_role": "Senior Developer",
-    "current_level": "Senior",
     "location": "Ho Chi Minh City",
     "technologies": ["React", "Node.js", "Python", "Docker"],
     "notify_inapp": true,
@@ -398,7 +397,6 @@ Lấy thông tin profile đầy đủ của user hiện tại.
 - `avatar_url`: URL avatar (null nếu chưa có)
 - `bio`: Bio ngắn (tùy chọn)
 - `job_role`: Vị trí công việc hiện tại
-- `current_level`: Cấp độ kinh nghiệm hiện tại (`Intern`/`Fresher`/`Junior`/`Middle`/`Senior`/`Lead`, tùy chọn — null nếu chưa khai) — dùng để cá nhân hoá `/career` (skill gap theo đúng cấp) và làm baseline cho `/career/simulate-level`
 - `location`: Địa điểm
 - `technologies`: Danh sách công nghệ quan tâm
 - `notify_inapp`: Bật thông báo in-app
@@ -424,7 +422,6 @@ Cập nhật thông tin profile.
   "full_name": "Nguyễn Văn B",
   "bio": "Updated bio",
   "job_role": "Tech Lead",
-  "current_level": "Senior",
   "location": "Hanoi",
   "technologies": ["React", "TypeScript", "Go", "Kubernetes"],
   "notify_inapp": true,
@@ -446,7 +443,6 @@ Cập nhật thông tin profile.
     "avatar_url": "http://localhost:8080/api/v1/user/avatar/550e8400-e29b-41d4-a716-446655440000",
     "bio": "Updated bio",
     "job_role": "Tech Lead",
-    "current_level": "Senior",
     "location": "Hanoi",
     "technologies": ["React", "TypeScript", "Go", "Kubernetes"],
     "notify_inapp": true,
@@ -2158,22 +2154,13 @@ Thống kê thị trường việc làm/công nghệ.
     "top_technologies": [
       { "name": "React", "job_count": 320 }
     ],
-    "job_match_alerts_sent": 87,
-    "jobs_by_level": [
-      { "level": "Senior", "job_count": 620 },
-      { "level": "Middle", "job_count": 340 },
-      { "level": "Junior", "job_count": 210 }
-    ],
-    "users_with_current_level": 120,
-    "total_users": 450
+    "job_match_alerts_sent": 87
   }
 }
 ```
 
 **Fields:**
 - `job_match_alerts_sent`: tổng số notification loại `JOB_MATCH` đã từng tạo (không phải theo ngày — luỹ kế từ đầu).
-- `jobs_by_level`: số job theo từng cấp độ kinh nghiệm (`Intern`/`Fresher`/`Junior`/`Middle`/`Senior`/`Lead`), chỉ tính job đã được phân loại (`level IS NOT NULL`) — phần lớn job hiện vẫn chưa có `level` (chỉ 1 nguồn crawl scrape được trực tiếp, các nguồn khác dựa vào `experienceRequirements` trong JSON-LD nếu trang có), nên tổng `jobs_by_level` thường nhỏ hơn `total_jobs_indexed`.
-- `users_with_current_level`/`total_users`: dùng để tính % user đã khai cấp độ hiện tại ở FE (`users_with_current_level / total_users`) — không tính % sẵn ở tầng API.
 
 ---
 
@@ -2331,46 +2318,42 @@ hay không — hỗ trợ admin quyết định nhanh hơn, không tự động 
 
 ### CMS Management
 
-> `AdminCmsController` quản lý bảng `cms_content` (crawled reports / jobs / keywords hiển thị
-> trong admin CMS). **Không có phân trang** — `list()` không nhận `page`/`size` và trả về
-> nguyên mảng phẳng trong `data`. **Không có field `content`** — cột nội dung đầy đủ tên là
-> `body` (migration V35, `TEXT`, nullable), và `CmsContentRequest` (DTO nhận request cho
-> create/update) **không có field `body`/`content` nào cả** — gọi qua API này luôn lưu
-> `body = null`; `body` chỉ được điền nội bộ bởi `MonthlyReportSchedulerService` qua một overload
-> khác của `CmsService.create(...)`, không thể touch được từ route admin này.
-
 #### GET `/admin/cms`
 
-Lấy toàn bộ nội dung CMS (không phân trang), mới tạo trước.
+Lấy danh sách nội dung CMS.
 
-**Authentication:** Admin role required (`cms:manage`)
+**Authentication:** Admin role required
+
+**Query Parameters:**
+- `page`: Số trang (mặc định: 0)
+- `size`: Số item mỗi trang (mặc định: 20)
 
 **Response:**
 ```json
 {
   "success": true,
-  "data": [
-    {
-      "id": "770e8400-e29b-41d4-a716-446655440000",
-      "title": "Technology Trends Report Q2 2024",
-      "type": "Report",
-      "content_date": "2024-06-30",
-      "status": "Published",
-      "body": null,
-      "created_at": "2024-06-30T10:00:00Z",
-      "updated_at": "2024-06-30T10:00:00Z"
-    }
-  ],
-  "message": "CMS content",
+  "data": {
+    "content": [
+      {
+        "id": "770e8400-e29b-41d4-a716-446655440000",
+        "title": "Technology Trends Report Q2 2024",
+        "type": "REPORT",
+        "content": "Full report content...",
+        "content_date": "2024-06-30",
+        "status": "PUBLISHED",
+        "created_at": "2024-06-30T10:00:00Z"
+      }
+    ],
+    "total_elements": 25,
+    "total_pages": 2,
+    "current_page": 0,
+    "size": 20
+  },
+  "message": null,
   "error_code": null,
   "timestamp": 1719792000000
 }
 ```
-
-**Fields (mỗi item, khớp `CmsContent`):**
-- `type`: chuỗi tự do, giá trị thực tế đang dùng là `Report` | `Job` | `Keyword` (không phải enum ràng buộc ở tầng API)
-- `status`: chuỗi tự do, giá trị thực tế đang dùng là `Published` | `Analyzed` | `Pending` | `Archived`
-- `body`: nội dung đầy đủ — luôn `null` khi tạo/sửa qua API admin này (xem lưu ý ở trên)
 
 ---
 
@@ -2378,47 +2361,80 @@ Lấy toàn bộ nội dung CMS (không phân trang), mới tạo trước.
 
 Tạo nội dung CMS mới.
 
-**Authentication:** Admin role required (`cms:manage`)
+**Authentication:** Admin role required
 
 **Request Body:**
 ```json
 {
   "title": "Technology Trends Report Q3 2024",
-  "type": "Report",
+  "type": "REPORT",
+  "content": "Full report content...",
   "content_date": "2024-09-30",
-  "status": "Pending"
+  "status": "DRAFT"
 }
 ```
 
-**Fields (khớp `CmsContentRequest` — KHÔNG có field `content`/`body`):**
-- `title` (string, required — `@NotBlank`)
-- `type` (string, optional) — không ràng buộc enum ở tầng validation; giá trị đang dùng: `Report` | `Job` | `Keyword`
-- `content_date` (`LocalDate`, optional, format `yyyy-MM-dd`)
-- `status` (string, optional, mặc định `"Pending"` nếu bỏ trống — xem `CmsService.create`); giá trị đang dùng: `Published` | `Analyzed` | `Pending` | `Archived`
+**Fields:**
+- `title` (required): Tiêu đề
+- `type` (optional): Loại nội dung (`REPORT`, `ARTICLE`, `NEWS`), mặc định `ARTICLE`
+- `content` (required): Nội dung
+- `content_date` (optional): Ngày của nội dung
+- `status` (optional): Status (`DRAFT`, `PUBLISHED`, `ARCHIVED`), mặc định `DRAFT`
 
-**Response:** `201 Created`, body CMS content vừa tạo (shape như `GET /admin/cms`, `body` luôn `null`), `message: "CMS content created"`
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "880e8400-e29b-41d4-a716-446655440000",
+    "title": "Technology Trends Report Q3 2024",
+    "type": "REPORT",
+    "content": "Full report content...",
+    "content_date": "2024-09-30",
+    "status": "DRAFT",
+    "created_at": "2024-07-01T10:00:00Z"
+  },
+  "message": "Content created successfully",
+  "error_code": null,
+  "timestamp": 1719792000000
+}
+```
 
 ---
 
 #### PUT `/admin/cms/{id}`
 
-Cập nhật nội dung CMS. Field nào gửi rỗng/`null` thì giữ nguyên giá trị cũ (partial update ở tầng
-service — `title`/`status` chỉ ghi đè nếu có text, `type`/`content_date` chỉ ghi đè nếu không
-`null`); `body` không thể sửa qua endpoint này.
+Cập nhật nội dung CMS.
 
-**Authentication:** Admin role required (`cms:manage`)
+**Authentication:** Admin role required
 
-**Request Body:** (cùng shape `CmsContentRequest` như POST, mọi field coi như optional ở tầng service)
+**Request Body:** (tất cả fields optional)
 ```json
 {
   "title": "Updated Title",
-  "status": "Published"
+  "content": "Updated content...",
+  "status": "PUBLISHED"
 }
 ```
 
-**Response:** `200 OK`, body CMS content sau khi cập nhật (shape như `GET /admin/cms`), `message: "CMS content updated"`
-
-**Error Responses:** `404 Not Found` nếu `id` không tồn tại
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "880e8400-e29b-41d4-a716-446655440000",
+    "title": "Updated Title",
+    "type": "REPORT",
+    "content": "Updated content...",
+    "content_date": "2024-09-30",
+    "status": "PUBLISHED",
+    "created_at": "2024-07-01T10:00:00Z"
+  },
+  "message": "Content updated successfully",
+  "error_code": null,
+  "timestamp": 1719792000000
+}
+```
 
 ---
 
@@ -2426,11 +2442,18 @@ service — `title`/`status` chỉ ghi đè nếu có text, `type`/`content_date
 
 Xóa nội dung CMS.
 
-**Authentication:** Admin role required (`cms:manage`)
+**Authentication:** Admin role required
 
-**Response:** `204 No Content`, body `ApiResponse<Void>` với `message: "CMS content deleted"`
-
-**Error Responses:** `404 Not Found` nếu `id` không tồn tại
+**Response:**
+```json
+{
+  "success": true,
+  "data": null,
+  "message": "Content deleted successfully",
+  "error_code": null,
+  "timestamp": 1719792000000
+}
+```
 
 ---
 
@@ -2870,7 +2893,6 @@ năng khớp / số kỹ năng job yêu cầu`. Location/min-salary được l�
 **Query params:**
 - `location` (string, optional)
 - `min_salary` (number, optional, đơn vị triệu VND)
-- `level` (string, optional) — lọc chính xác theo cấp độ kinh nghiệm (`Intern`/`Fresher`/`Junior`/`Middle`/`Senior`/`Lead`, case-insensitive). Job chưa được phân loại (`level` null) không bao giờ khớp filter này — khác với `location` (substring match), `level` so khớp **chính xác** vì đây là enum kiểm soát, không phải free text.
 - `limit` (int, optional, default `20`)
 
 **Response (wrapped):**
@@ -2885,7 +2907,6 @@ năng khớp / số kỹ năng job yêu cầu`. Location/min-salary được l�
       "salary_raw": "25-35 triệu",
       "salary_min_mvnd": 25.0,
       "salary_max_mvnd": 35.0,
-      "level": "Senior",
       "source_url": "https://itviec.com/...",
       "due_date": "2026-08-01",
       "matched_skills": ["Java", "Spring Boot"],
@@ -2898,7 +2919,6 @@ năng khớp / số kỹ năng job yêu cầu`. Location/min-salary được l�
 
 **Fields:**
 - `salary_min_mvnd`/`salary_max_mvnd`: lưu ý tên field — Jackson snake_case biến `salaryMinMVnd` (Java) thành `salary_min_mvnd` (KHÔNG phải `salary_min_m_vnd`).
-- `level`: cấp độ kinh nghiệm job yêu cầu, `null` nếu chưa được phân loại (xem [`docs/DATABASE.md`](./DATABASE.md) §3.2 migration V38 và [`docs/DATA_PLATFORM.md`](./DATA_PLATFORM.md) mục 5 cho cách chuẩn hoá).
 - `matched_skills`/`missing_skills`: so khớp giữa kỹ năng hồ sơ và kỹ năng job yêu cầu.
 
 **Lưu ý cache:** kết quả Neo4j (trước khi lọc `location`/`min_salary`) được cache theo tập kỹ năng
@@ -2970,163 +2990,27 @@ Lấy hội thoại 1-1 với `userId`, tạo mới nếu chưa có (upsert theo
 
 **Query params:** `page` (default `0`), `size` (default `30`)
 
-**Response (wrapped):** mảng message, cũ nhất trước — mỗi item khớp `DirectMessageResponse`:
-```json
-[
-  {
-    "id": "m1...",
-    "conversation_id": "c1...",
-    "sender_id": "u1...",
-    "content": "Xin chào!",
-    "created_at": "2026-07-15T10:00:00Z",
-    "read": true,
-    "attachment": null,
-    "reactions": [
-      { "emoji": "👍", "count": 2, "reacted_by_me": true }
-    ]
-  }
-]
-```
-
-**Fields:**
-- `attachment` (nullable): `null` nếu message không có file đính kèm, ngược lại
-  `{ content_type, filename, size, url }` — xem shape đầy đủ ở `POST /conversations/{id}/messages` bên dưới
-- `reactions`: luôn là 1 mảng (rỗng nếu chưa ai react), mỗi phần tử `{ emoji, count, reacted_by_me }`
-  — `reacted_by_me` tính theo user gọi API (viewer), KHÔNG phải sender
+**Response (wrapped):** mảng `{ id, sender_id, content, created_at }`, cũ nhất trước.
 
 ---
 
 ### POST `/conversations/{id}/messages`
 
-Gửi tin nhắn, có thể kèm 1 file/ảnh đính kèm (base64, không có endpoint upload riêng — file đi
-thẳng trong cùng request). Sau khi lưu Postgres sẽ push realtime tới người nhận qua SSE, đồng thời
-tạo notification `NEW_MESSAGE` (kèm preview 140 ký tự, `link=/messages?conversation={id}`) cho
+Gửi tin nhắn — sau khi lưu Postgres sẽ push realtime tới người nhận qua SSE, đồng thời tạo
+notification `NEW_MESSAGE` (kèm preview 140 ký tự, `link=/messages?conversation={id}`) cho
 người nhận.
 
 **Authentication:** Required (Bearer JWT)
 
 **Request Body:**
 ```json
-{
-  "content": "Xin chào!",
-  "attachment": {
-    "content_type": "image/png",
-    "filename": "screenshot.png",
-    "data_base64": "iVBORw0KGgoAAAANSUhEUgA..."
-  }
-}
+{ "content": "Xin chào!" }
 ```
 
 **Fields:**
-- `content` (string) — required trừ khi có `attachment` (được phép rỗng nếu message chỉ gồm file); nếu có, tối đa 2000 ký tự sau khi trim
-- `attachment` (object, optional, có thể là `null`/bỏ qua hoàn toàn):
-  - `content_type` (string, required nếu có `attachment`) — phải khớp đúng 1 trong allowlist (xem bên dưới), so sánh không phân biệt hoa/thường
-  - `filename` (string, optional) — ký tự `\r \n " \ /` bị thay bằng `_`; cắt về tối đa 255 ký tự; bỏ trống → mặc định `"file"`
-  - `data_base64` (string, required nếu có `attachment`) — payload base64 của file; cho phép có tiền tố data-URL (`data:image/png;base64,...`, phần trước dấu phẩy bị bỏ)
+- `content` (string, required, ≤ 2000 ký tự)
 
-**Giới hạn file đính kèm (`FileUploadValidator`):**
-- Kích thước sau khi decode base64: tối đa **10 MB**
-- Content-type allowlist: `image/png`, `image/jpeg`, `image/jpg`, `image/webp`, `image/gif`,
-  `application/pdf`, `application/msword`,
-  `application/vnd.openxmlformats-officedocument.wordprocessingml.document` (`.docx`),
-  `application/vnd.ms-excel`,
-  `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` (`.xlsx`),
-  `text/plain`, `application/zip`
-  — **KHÔNG** có `image/svg+xml` (chặn có chủ đích để tránh stored-XSS qua endpoint serve file công khai cho 2 thành viên hội thoại)
-
-**Response (wrapped):** message vừa tạo, cùng shape với item trong `GET /conversations/{id}/messages`:
-```json
-{
-  "id": "m1...",
-  "conversation_id": "c1...",
-  "sender_id": "u1...",
-  "content": "Xin chào!",
-  "created_at": "2026-07-15T10:00:00Z",
-  "read": false,
-  "attachment": {
-    "content_type": "image/png",
-    "filename": "screenshot.png",
-    "size": 48213,
-    "url": "/conversations/c1.../messages/m1.../attachment"
-  },
-  "reactions": []
-}
-```
-- `attachment.url`: đường dẫn tương đối (chưa kèm `/api/v1`) để gọi `GET .../attachment` bên dưới; `size` là số byte sau khi decode
-
-**Error Responses:**
-- `400 Bad Request` (`INVALID_CONTENT`): `content` rỗng và không có `attachment`, hoặc `content` > 2000 ký tự
-- `400 Bad Request` (`INVALID_ATTACHMENT`): `data_base64` không decode được / decode ra rỗng hoặc > 10MB, hoặc `content_type` không nằm trong allowlist
-- `404 Not Found`: người gọi không phải thành viên hội thoại
-
----
-
-### GET `/conversations/{conversationId}/messages/{messageId}/attachment`
-
-Lấy file/ảnh đính kèm của 1 message (binary) — chỉ 2 thành viên của hội thoại mới gọi được.
-
-**Authentication:** Required (Bearer JWT)
-
-**Response:** binary, headers:
-- `Content-Type`: content-type gốc đã validate lúc upload (vd. `image/png`)
-- `Content-Disposition`: `inline; filename="<filename đã sanitize>"`
-- `X-Content-Type-Options`: `nosniff`
-
-**Error Responses:**
-- `404 Not Found`: người gọi không phải thành viên hội thoại, `messageId` không tồn tại/không thuộc `conversationId`, hoặc message đó không có attachment
-
----
-
-### POST `/conversations/{conversationId}/messages/{messageId}/reactions`
-
-Set (hoặc thay) reaction của user hiện tại trên 1 message — mỗi user chỉ có tối đa 1 reaction/message
-(gọi lại với emoji khác = thay reaction cũ, upsert theo `(message_id, user_id)`).
-
-**Authentication:** Required (Bearer JWT)
-
-**Request Body:**
-```json
-{ "emoji": "👍" }
-```
-
-**Fields:**
-- `emoji` (string, required) — chỉ nhận đúng 1 trong 6 giá trị (`SetMessageReactionUseCase.ALLOWED_EMOJI`,
-  không phải emoji picker tự do): 👍 ❤️ 😂 😮 😢 😡
-
-**Response (wrapped):** mảng reaction summary hiện tại của message (theo góc nhìn user gọi API):
-```json
-{
-  "success": true,
-  "data": [
-    { "emoji": "👍", "count": 2, "reacted_by_me": true }
-  ],
-  "message": "Reaction set",
-  "error_code": null,
-  "timestamp": 1719792000000
-}
-```
-
-**Side effect:** push `REACTIONS_CHANGED` cho người còn lại trong hội thoại qua SSE (`/conversations/stream`)
-— xem shape ở mục SSE bên dưới. Người vừa set reaction không nhận lại event này qua stream, chỉ có response HTTP này.
-
-**Error Responses:**
-- `400 Bad Request` (`INVALID_CONTENT`): "Unsupported reaction emoji" — `emoji` không nằm trong danh sách 6 giá trị trên
-- `404 Not Found`: người gọi không phải thành viên hội thoại, hoặc `messageId` không thuộc `conversationId`
-
----
-
-### DELETE `/conversations/{conversationId}/messages/{messageId}/reactions`
-
-Xoá reaction của user hiện tại trên 1 message (không có request body).
-
-**Authentication:** Required (Bearer JWT)
-
-**Response (wrapped):** cùng shape với `POST .../reactions`, `message: "Reaction removed"`
-
-**Side effect:** cùng broadcast `REACTIONS_CHANGED` như `POST .../reactions`.
-
-**Error Responses:**
-- `404 Not Found`: người gọi không phải thành viên hội thoại, hoặc `messageId` không thuộc `conversationId`
+**Response (wrapped):** `{ id, sender_id, content, created_at }`
 
 ---
 
@@ -3142,41 +3026,12 @@ Xoá reaction của user hiện tại trên 1 message (không có request body).
 
 ### GET `/conversations/stream`
 
-SSE stream mọi event messaging của user hiện tại (mọi hội thoại) — tin nhắn mới **và** thay đổi
-reaction, dùng để cập nhật badge/tin nhắn realtime toàn app.
+SSE stream mọi tin nhắn mới của user hiện tại (mọi hội thoại), dùng để cập nhật badge/tin nhắn
+realtime toàn app.
 
 **Authentication:** Required (Bearer JWT, gửi qua header — KHÔNG dùng query param)
 
-**Response:** `text/event-stream`. Mỗi `data:` line là 1 JSON `MessageLiveEventResponse` — discriminated
-union theo field `type`, chỉ 1 trong 2 dạng sau (field không liên quan tới `type` hiện tại sẽ `null`):
-
-- `type: "NEW_MESSAGE"` — có tin nhắn mới (gửi bởi người kia trong 1 hội thoại của mình):
-  ```json
-  {
-    "type": "NEW_MESSAGE",
-    "message": {
-      "id": "m1...",
-      "conversation_id": "c1...",
-      "sender_id": "u1...",
-      "content": "Xin chào!",
-      "created_at": "2026-07-15T10:00:00Z",
-      "read": false,
-      "attachment": null,
-      "reactions": []
-    }
-  }
-  ```
-- `type: "REACTIONS_CHANGED"` — reaction trên 1 message vừa được set/xoá bởi người kia:
-  ```json
-  {
-    "type": "REACTIONS_CHANGED",
-    "conversation_id": "c1...",
-    "message_id": "m1...",
-    "reactions": [
-      { "emoji": "👍", "count": 1, "reacted_by_me": false }
-    ]
-  }
-  ```
+**Response:** `text/event-stream`, mỗi `data:` line là 1 JSON `DirectMessage` (kèm `conversation_id`).
 
 **Example:**
 ```bash
@@ -3459,7 +3314,7 @@ Python bọc verbatim vào `ApiResponse.data`. Bất kỳ lỗi nào từ `ai-ra
 
 | Method | Path | Auth | Mô tả |
 |---|---|---|---|
-| POST | `/career` | JWT (`forwardAsCurrentUser`) | Tư vấn career path bằng AI (khác `GET /career/roadmap` ở §18 — đây là proxy LLM, không phải tính native). Body: `target_role` (string), `current_skills` (array, optional), `target_level` (string, optional — `Intern`/`Fresher`/`Junior`/`Middle`/`Senior`/`Lead`). Không cần gửi `current_level` — backend tự tra `user_profile.current_level` theo `user_id` khi thiếu. Response thêm `current_level`/`target_level` (echo lại giá trị đã dùng) và `estimated_months` cộng thêm khoảng cách cấp độ nếu biết cả 2 mức. |
+| POST | `/career` | JWT (`forwardAsCurrentUser`) | Tư vấn career path bằng AI (khác `GET /career/roadmap` ở §18 — đây là proxy LLM, không phải tính native) |
 | POST | `/recommend` | JWT (`forwardAsCurrentUser`) | Gợi ý công nghệ nên học tiếp |
 | POST | `/interview` | JWT (`forwardAsCurrentUser`) | Xem §16 |
 | POST | `/agent` | JWT (`forwardAsCurrentUser`) | AI Agent multi-tool (LangChain) |
@@ -3502,52 +3357,6 @@ hợp `/jobs/matches` scoring, `/salary/tech` và `/forecast`. Cache riêng
 **Authentication:** Required (Bearer JWT)
 
 **Query params:** `technology` (string, required)
-
-#### GET `/career/simulate-level`
-
-"What-if": mô phỏng tác động của việc chuyển lên 1 cấp độ kinh nghiệm giả định (cùng bộ kỹ năng
-hiện có, không lưu vào hồ sơ) — số job phù hợp ở cấp hiện tại (`user_profile.current_level`, hoặc
-không lọc cấp nếu chưa khai) so với cấp mục tiêu, và thống kê lương thị trường ở cấp mục tiêu
-(tính trực tiếp từ các job match đó, không query riêng). Không có phần dự báo xu hướng — khác
-`GET /career/simulate`, không có khái niệm "trend" cho 1 cấp độ. Cache riêng
-`cache:simulate:level:<userId>:<targetLevel>`.
-
-**Authentication:** Required (Bearer JWT)
-
-**Query params:** `target_level` (string, required — `Intern`/`Fresher`/`Junior`/`Middle`/`Senior`/`Lead`)
-
-**Response (wrapped):**
-```json
-{
-  "success": true,
-  "data": {
-    "current_level": "Middle",
-    "target_level": "Senior",
-    "current_job_matches": 5,
-    "simulated_job_matches": 12,
-    "salary": {
-      "tech_name": "Senior",
-      "total_jobs": 12,
-      "jobs_with_salary": 9,
-      "median_salary_mvnd": 32.0,
-      "avg_salary_mvnd": 33.5,
-      "min_salary_mvnd": 25.0,
-      "max_salary_mvnd": 45.0,
-      "p25_salary_mvnd": 28.0,
-      "p75_salary_mvnd": 38.0,
-      "salary_range": "28 - 38 triệu VND",
-      "top_co_techs": []
-    }
-  }
-}
-```
-
-**Error Responses:**
-- `400 Bad Request`: `target_level` rỗng hoặc không thuộc 6 giá trị hợp lệ
-
-**Note:** `current_level` trong response có thể `null` nếu user chưa khai trong hồ sơ — khi đó
-`current_job_matches` là số job phù hợp KHÔNG lọc theo cấp độ (mọi cấp), làm baseline trung thực
-thay vì báo sai "0 job phù hợp ở cấp hiện tại".
 
 ---
 
@@ -3735,8 +3544,6 @@ X-Internal-Auth: techradar-internal-secret
 | Error Code | Description |
 |------------|-------------|
 | `INVALID_CONVERSATION` | Cố gắng nhắn tin cho chính mình |
-| `INVALID_CONTENT` | `content` rỗng (và không có `attachment`), `content` > 2000 ký tự, hoặc `emoji` reaction không nằm trong 6 giá trị cho phép |
-| `INVALID_ATTACHMENT` | File đính kèm (`POST /conversations/{id}/messages`) rỗng/base64 không hợp lệ, > 10MB sau khi decode, hoặc `content_type` không nằm trong allowlist |
 
 ### Social Error Codes (NEW)
 

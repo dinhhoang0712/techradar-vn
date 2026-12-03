@@ -25,3 +25,4 @@ groq>=0.9.0,<1.0.0
 # API-only image never trains, but needs this to read the same tracking store stage_03
 # writes to (must match requirements.txt's pin so tracking DB schema stays compatible).
 mlflow==2.16.2
+sqlalchemy>=2.0,<2.1  # MLflow 2.16 imports a pool class removed in SQLAlchemy 2.1

@@ -62,12 +62,10 @@ class Neo4jGraphMergeAdapterTest {
 
     @Test
     void mergeTechnology_bothNodesExist_redirectsAllKnownTypesThenDeletes() {
-        // Generic catch-all registered BEFORE stubExistenceCheck so its more specific
-        // "RETURN count(*)" stub is the most-recently-defined match and takes precedence
-        // (Mockito resolves overlapping stubs by registration order, not matcher specificity).
+        stubExistenceCheck(1);
         Result genericResult = mock(Result.class);
         lenient().when(session.run(anyString(), any(Value.class))).thenReturn(genericResult);
-        stubExistenceCheck(1);
+        when(session.run(contains("RETURN count(*)"), any(Value.class))).thenReturn(existsResult);
 
         StepVerifier.create(adapter.mergeTechnology("Golang", "Go"))
                 .expectNext(true)
@@ -103,12 +101,10 @@ class Neo4jGraphMergeAdapterTest {
 
     @Test
     void mergeCompany_bothNodesExist_redirectsCompanyRelTypesWithoutRelatedTo() {
-        // Generic catch-all registered BEFORE stubExistenceCheck so its more specific
-        // "RETURN count(*)" stub is the most-recently-defined match and takes precedence
-        // (Mockito resolves overlapping stubs by registration order, not matcher specificity).
+        stubExistenceCheck(1);
         Result genericResult = mock(Result.class);
         lenient().when(session.run(anyString(), any(Value.class))).thenReturn(genericResult);
-        stubExistenceCheck(1);
+        when(session.run(contains("RETURN count(*)"), any(Value.class))).thenReturn(existsResult);
 
         StepVerifier.create(adapter.mergeCompany("dup-id", "canonical-id"))
                 .expectNext(true)

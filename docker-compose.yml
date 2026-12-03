@@ -2,14 +2,12 @@
 #
 #   docker compose up --build                 # core app stack (web + gateway + python + datastores)
 #   docker compose --profile vector up --build # also start the Kafka -> qdrant-writer -> Qdrant pipeline
-#   docker compose --profile trends up --build # also start realtime Kafka Streams trend-spike detection
 #
 # Inter-service wiring (hostnames, bundled-datastore credentials) is hard-coded below so a stray
 # cloud-oriented .env can never break it. Only secrets/toggles are read from .env (see .env.docker.example).
 name: techradar-vn
 
 services:
-
   # ----------------------------- Frontend (React SPA + Nginx) -----------------------------
   web:
     build:
@@ -17,7 +15,7 @@ services:
     image: techradar/web:latest
     container_name: techradar-web
     ports:
-      - "5173:80"          # http://localhost:5173  (Nginx proxies /api -> spring-api)
+      - "5173:80" # http://localhost:5173  (Nginx proxies /api -> spring-api)
     depends_on:
       - spring-api
     restart: unless-stopped
@@ -70,7 +68,11 @@ services:
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-*}
       WEB_RESET_URL: ${WEB_RESET_URL:-http://localhost:5173/login}
     healthcheck:
-      test: ["CMD-SHELL", "wget --spider -q http://localhost:8080/api/v1/health || exit 1"]
+      test:
+        [
+          "CMD-SHELL",
+          "wget --spider -q http://localhost:8080/api/v1/health || exit 1",
+        ]
       interval: 10s
       timeout: 5s
       retries: 6
@@ -88,8 +90,6 @@ services:
         condition: service_started
       ai-rag-core:
         condition: service_healthy
-      ml-clustering:
-        condition: service_healthy
       kafka:
         condition: service_started
     restart: unless-stopped
@@ -97,10 +97,7 @@ services:
   # ----------------------------- RAG chat service (FastAPI) -------------------------------
   ai-rag-core:
     build:
-      # Context is repo root (not ./services/ai-rag-core) so the Dockerfile can COPY
-      # services/llm-gateway — the shared package this service editable-installs.
-      context: .
-      dockerfile: services/ai-rag-core/Dockerfile
+      context: ./services/ai-rag-core
     image: techradar/ai-rag-core:latest
     container_name: techradar-rag
     ports:
@@ -123,7 +120,6 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
       MODEL_WARMUP: ${MODEL_WARMUP:-background}
       # Must match data-platform's EMBED_SECRET (POST /embed/trigger)
@@ -131,7 +127,11 @@ services:
       # ml-clustering (cluster_label lookup cho /report)
       ML_CLUSTERING_BASE_URL: http://ml-clustering:8001
     healthcheck:
-      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/metrics', timeout=3)\" || exit 1"]
+      test:
+        [
+          "CMD-SHELL",
+          'python -c "import urllib.request; urllib.request.urlopen(''http://localhost:8000/metrics'', timeout=3)" || exit 1',
+        ]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -154,9 +154,7 @@ services:
   # ----------------------------- ML clustering service (FastAPI) --------------------------
   ml-clustering:
     build:
-      # Context is repo root so the Dockerfile can COPY services/llm-gateway (see ai-rag-core).
-      context: .
-      dockerfile: services/ml-clustering/Dockerfile
+      context: ./services/ml-clustering
     image: techradar/ml-clustering:latest
     container_name: techradar-clustering
     ports:
@@ -175,13 +173,10 @@ services:
       MLCLUSTER_MINIO_BUCKET: ${MLCLUSTER_MINIO_BUCKET:-}
       MLCLUSTER_MINIO_PREFIX: ${MLCLUSTER_MINIO_PREFIX:-ml-clustering}
       MLCLUSTER_MINIO_ENDPOINT: ${MLCLUSTER_MINIO_ENDPOINT:-http://minio:9000}
+      # Pin serving to the newest complete artifact set currently published in MinIO.
+      MLCLUSTER_SNAPSHOT_TAG: ${MLCLUSTER_SNAPSHOT_TAG:-latest}
       MLCLUSTER_MINIO_ACCESS_KEY: ${MLCLUSTER_MINIO_ACCESS_KEY:-minioadmin}
       MLCLUSTER_MINIO_SECRET_KEY: ${MLCLUSTER_MINIO_SECRET_KEY:-minioadmin123}
-      # Empty by default (not "latest") so a fresh clone with no .env/.MLCLUSTER_MINIO_BUCKET
-      # still boots from the params.yaml tag + published/<tag>/ snapshot baked into the image
-      # (see Dockerfile) instead of erroring out looking for a MinIO manifest that doesn't
-      # exist yet. Set to "latest" in .env once MinIO is configured — see .env's comment for why.
-      MLCLUSTER_SNAPSHOT_TAG: ${MLCLUSTER_SNAPSHOT_TAG:-}
       # embed_tech_names_fallback() (content_features.py) lazy-loads a SentenceTransformer on
       # first use — pin its HF cache onto the already-mounted ml_clustering_cache volume so a
       # container recreate doesn't re-download the model from HuggingFace every time.
@@ -194,7 +189,11 @@ services:
       # can notify admins — same pattern as services/crawler's REDIS_URL.
       REDIS_URL: redis://redis:6379
     healthcheck:
-      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=3)\" || exit 1"]
+      test:
+        [
+          "CMD-SHELL",
+          'python -c "import urllib.request; urllib.request.urlopen(''http://localhost:8001/health'', timeout=3)" || exit 1',
+        ]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -205,12 +204,6 @@ services:
           memory: 2g
     volumes:
       - ml_clustering_cache:/tmp/ml-clustering-cache
-      # Persist trained artifacts (data/models,labels,raw,metrics) + MLflow tracking DB
-      # (mlruns.db, see params.yaml's mlflow.tracking_uri) across container recreates —
-      # previously both lived in the writable layer only, so every rebuild/redeploy silently
-      # wiped the champion-comparison history the pipeline's promotion gate depends on
-      # (see app/routes_pipeline.py:_run_pipeline champion check).
-      - ml_clustering_data:/app/src/ml-clustering/data
     depends_on:
       neo4j:
         condition: service_started
@@ -243,8 +236,8 @@ services:
     image: neo4j:5
     container_name: techradar-neo4j
     ports:
-      - "7474:7474"     # Browser UI
-      - "7687:7687"     # Bolt
+      - "7474:7474" # Browser UI
+      - "7687:7687" # Bolt
     environment:
       NEO4J_AUTH: neo4j/password
       NEO4J_server_memory_heap_initial__size: 512m
@@ -257,7 +250,8 @@ services:
       - neo4j_data:/data
       - neo4j_logs:/logs
     healthcheck:
-      test: ["CMD-SHELL", "cypher-shell -u neo4j -p password 'RETURN 1' || exit 1"]
+      test:
+        ["CMD-SHELL", "cypher-shell -u neo4j -p password 'RETURN 1' || exit 1"]
       interval: 10s
       timeout: 10s
       retries: 15
@@ -284,8 +278,8 @@ services:
     image: mailhog/mailhog@sha256:8d76a3d4ffa32a3661311944007a415332c4bb855657f4f6c57996405c009bea
     container_name: techradar-mailhog
     ports:
-      - "1025:1025"     # SMTP
-      - "8025:8025"     # Web UI -> http://localhost:8025
+      - "1025:1025" # SMTP
+      - "8025:8025" # Web UI -> http://localhost:8025
     restart: unless-stopped
 
   # ----------------------------- MinIO (Bronze/Silver object storage) --------------------
@@ -293,8 +287,8 @@ services:
     image: minio/minio:RELEASE.2025-09-07T16-13-09Z
     container_name: techradar-minio
     ports:
-      - "9000:9000"     # S3 API
-      - "9001:9001"     # Console UI -> http://localhost:9001
+      - "9000:9000" # S3 API
+      - "9001:9001" # Console UI -> http://localhost:9001
     environment:
       MINIO_ROOT_USER: minioadmin
       MINIO_ROOT_PASSWORD: minioadmin123
@@ -311,9 +305,7 @@ services:
   # ----------------------------- Data Platform (Bronze + Silver + Gold + Scheduler) ------
   data-platform:
     build:
-      # Context is repo root so the Dockerfile can COPY services/llm-gateway (see ai-rag-core).
-      context: .
-      dockerfile: data-platform/Dockerfile
+      context: ./data-platform
     image: techradar/data-platform:latest
     container_name: techradar-data-platform
     environment:
@@ -334,8 +326,8 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      TECH_DEDUP_LLM_PROVIDER: ${TECH_DEDUP_LLM_PROVIDER:-gemini}
+      LLM_PROVIDER: ${LLM_PROVIDER:-groq}
+      LLM_MODEL: ${LLM_MODEL:-llama3-70b}
       # common/job_trigger_listener.py — nhận lệnh "chạy ngay" từ admin (Java) qua Pub/Sub.
       REDIS_URL: redis://redis:6379
     depends_on:
@@ -397,11 +389,6 @@ services:
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
-      # trend-detector (profile `trends`) uses EXACTLY_ONCE_V2, which needs the internal
-      # __transaction_state topic. Kafka's defaults (replication.factor=3, min.isr=2) can't be
-      # satisfied by this single-broker cluster and would fail transactional-producer init.
-      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
     restart: unless-stopped
 
   # ----------------------------- Vector store + writer (opt-in: --profile vector) ---------
@@ -433,8 +420,8 @@ services:
     container_name: techradar-qdrant
     profiles: ["vector"]
     ports:
-      - "6333:6333"     # HTTP
-      - "6334:6334"     # gRPC
+      - "6333:6333" # HTTP
+      - "6334:6334" # gRPC
     volumes:
       - qdrant_data:/qdrant/storage
     restart: unless-stopped
@@ -451,41 +438,6 @@ services:
     depends_on:
       - kafka
       - qdrant
-    restart: unless-stopped
-
-  # ----------------------------- Realtime trend spike detection (opt-in: --profile trends) ----
-  # Kafka Streams service: extracted_articles/extracted_jobs -> tumbling-window mention count ->
-  # EWMA/z-score spike detection -> trend.spikes, consumed by spring-api's TrendSpikeAlertDispatcher
-  # (always-on listener; stays idle with zero messages until this profile is up). See
-  # docs/adr/0012-realtime-trend-detection-kafka-streams.md. Detection tunables (window size, EWMA
-  # alpha, z-score/min-count thresholds, ...) default sensibly in AppConfig — override via
-  # TREND_DETECTOR_* env vars here if needed.
-  trend-detector:
-    build:
-      context: ./services/trend-detector
-    container_name: techradar-trend-detector
-    profiles: ["trends"]
-    environment:
-      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
-    volumes:
-      # RocksDB state (windowed counts + EWMA baselines) is changelog-backed, so this isn't the
-      # only copy — persisting it just avoids a full changelog replay from Kafka on every
-      # container recreate.
-      - trend_detector_state:/var/lib/kafka-streams/trend-detector
-    healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8090/health"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
-    deploy:
-      resources:
-        limits:
-          # JVM đã tự giới hạn heap ở 512m (JAVA_OPTS trong Dockerfile), cap container rộng hơn
-          # chỉ để chặn trường hợp bất thường (leak off-heap/thread, RocksDB off-heap block cache).
-          memory: 768m
-    depends_on:
-      - kafka
     restart: unless-stopped
 
   # ----------------------------- Centralized logging (opt-in: --profile observability) ----
@@ -555,9 +507,7 @@ volumes:
   redis_data:
   qdrant_data:
   ml_clustering_cache:
-  ml_clustering_data:
   embedding_hf_cache:
-  trend_detector_state:
   minio_data:
   crawler_data:
   loki_data:

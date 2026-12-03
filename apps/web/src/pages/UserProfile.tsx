@@ -11,18 +11,17 @@ import type { ProfileFormState } from '../components/profile/ProfileEditForm';
 import ProfileViewDetails from '../components/profile/ProfileViewDetails';
 import type { ProfileViewData } from '../components/profile/ProfileViewDetails';
 import Modal from '../components/common/Modal';
-import PasswordInput from '../components/common/PasswordInput';
 import type { UserProfileData, UpdateProfilePayload } from '../types/userProfile';
 import type { NextSkill } from '../types/career';
 import './UserProfile.css';
 
 const EMPTY_PROFILE: ProfileViewData & { email?: string; avatar_url?: string } = {
-    full_name: '', email: '', avatar_url: '', bio: '', job_role: '', current_level: '', location: '',
+    full_name: '', email: '', avatar_url: '', bio: '', job_role: '', location: '',
     technologies: [], notify_inapp: true, notify_email: true,
 };
 
 const EMPTY_FORM: ProfileFormState = {
-    full_name: '', email: '', avatar_url: '', bio: '', job_role: '', current_level: '', location: '',
+    full_name: '', email: '', avatar_url: '', bio: '', job_role: '', location: '',
     password: '', technologies: '', notify_inapp: true, notify_email: true,
 };
 
@@ -80,7 +79,6 @@ export default function UserProfile() {
                 full_name: data.user?.full_name || data.full_name || '',
                 email: data.user?.email || data.email || '',
                 job_role: data.profile?.job_role || data.job_role || '',
-                current_level: data.profile?.current_level || data.current_level || '',
                 bio: data.profile?.bio || data.bio || '',
                 location: data.profile?.location || data.location || '',
                 technologies: data.profile?.technologies || data.technologies || [],
@@ -115,7 +113,6 @@ export default function UserProfile() {
                 full_name: form.full_name,
                 bio: form.bio,
                 job_role: form.job_role,
-                current_level: form.current_level,
                 location: form.location,
                 technologies: form.technologies ? form.technologies.split(',').map(t => t.trim()).filter(Boolean) : [],
                 notify_inapp: form.notify_inapp,
@@ -318,7 +315,8 @@ export default function UserProfile() {
                     <p className="modal-body-text">
                         Nhập mật khẩu hiện tại để xác nhận xóa vĩnh viễn tài khoản. Hành động này không thể hoàn tác.
                     </p>
-                    <PasswordInput
+                    <input
+                        type="password"
                         className="profile-danger-password-input"
                         placeholder="Mật khẩu hiện tại"
                         value={deleteAccountPassword}

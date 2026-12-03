@@ -154,18 +154,14 @@ clustering:
 
 mlflow:
   experiment_name: "tech_clustering_v1"
-  # Trong data/ (không phải mlruns.db ở cwd) — data/ là named volume trong docker-compose.yml
-  # (ml_clustering_data), sống sót qua container recreate/rebuild. Trước đây mlruns.db nằm ở
-  # writable layer của container, mất sạch mỗi lần redeploy — làm champion gate (xem
-  # register_best_model / is_run_promoted_to_champion) luôn coi lần train kế tiếp là "lần đầu",
-  # không so sánh được với model đang serve.
-  tracking_uri: "sqlite:///data/mlruns.db"
+  tracking_uri: "sqlite:///mlruns.db"
   registry_model_name: "tech_clusterer"
 
 labeling:
   provider: "groq"                # "openai" | "gemini" | "groq"
   openai_model: "gpt-4o-mini"
   gemini_model: "gemini-2.5-flash"
+  groq_model: "openai/gpt-oss-120b"
   max_members_in_prompt: 25
   temperature: 0.2
   cache_dir: "data/labels/.llm_cache"

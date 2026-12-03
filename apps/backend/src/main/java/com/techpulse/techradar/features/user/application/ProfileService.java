@@ -74,21 +74,20 @@ public class ProfileService {
                 u.setFullName(request.getFullName());
             }
             if (passwordChanging) {
-                // Rotates securityStamp internally - see User.changePassword().
-                u.changePassword(passwordEncoder.encode(request.getPassword()));
+                u.setPasswordHash(passwordEncoder.encode(request.getPassword()));
             }
             if (StringUtils.hasText(request.getSubscriptionTier())) {
                 u.setSubscriptionTier(request.getSubscriptionTier());
             }
-            // Changing the email (a common account-recovery identifier) should ALSO invalidate any
-            // other already-issued access token immediately, same as an admin forcing this change
-            // does - otherwise a session left open on another device keeps working after the owner
-            // "secures" the account by changing it. Plain email assignment carries no such
-            // invariant on its own (see User javadoc), so rotate explicitly here.
-            if (emailChanging) {
-                u.rotateSecurityStamp();
+            // Changing the password or the email (a common account-recovery identifier) should
+            // invalidate any other already-issued access token immediately, same as an admin
+            // forcing these changes does - otherwise a session left open on another device (or
+            // stolen alongside the old password) keeps working after the owner "secures" the account.
+            boolean revokes = emailChanging || passwordChanging;
+            if (revokes) {
+                u.setSecurityStamp(UUID.randomUUID());
             }
-            return new AccountChange(u, emailChanging || passwordChanging);
+            return new AccountChange(u, revokes);
         });
     }
 
@@ -96,7 +95,6 @@ public class ProfileService {
         return UserProfile.builder()
                 .userId(UUID.fromString(userId))
                 .jobRole(request.getJobRole() != null ? request.getJobRole() : existing.getJobRole())
-                .currentLevel(request.getCurrentLevel() != null ? request.getCurrentLevel() : existing.getCurrentLevel())
                 .location(request.getLocation() != null ? request.getLocation() : existing.getLocation())
                 .bio(request.getBio() != null ? request.getBio() : existing.getBio())
                 .avatarUrl(request.getAvatarUrl() != null ? request.getAvatarUrl() : existing.getAvatarUrl())

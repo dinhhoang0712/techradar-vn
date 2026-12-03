@@ -58,7 +58,7 @@ class SystemAdminIntegrationTest extends IntegrationTestSupport {
         Map<String, Object> created = web.post().uri("/api/v1/admin/users").header("Authorization", bearer(admin))
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(Map.of("email", "crud@test.vn", "password", "Passw0rd!",
-                        "full_name", "Crud User", "role", "user", "status", "ACTIVE"))
+                        "full_name", "Crud User", "role", "user", "status", "active"))
                 .exchange().expectStatus().isCreated()
                 .expectBody(MAP).returnResult().getResponseBody();
         @SuppressWarnings("unchecked")
@@ -112,7 +112,7 @@ class SystemAdminIntegrationTest extends IntegrationTestSupport {
         web.post().uri("/api/v1/admin/users").header("Authorization", bearer(admin))
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(Map.of("email", "mod1@test.vn", "password", "Passw0rd!",
-                        "full_name", "Mod One", "role", "moderator", "status", "ACTIVE"))
+                        "full_name", "Mod One", "role", "moderator", "status", "active"))
                 .exchange().expectStatus().isCreated();
 
         String moderatorToken = login("mod1@test.vn", "Passw0rd!");
@@ -161,16 +161,5 @@ class SystemAdminIntegrationTest extends IntegrationTestSupport {
         assertThat(activityLog.countToday("search").block()).isGreaterThanOrEqualTo(1L);
         assertThat(activityLog.topKeywords(10).collectList().block()).contains("KafkaTrackTest");
         assertThat(activityLog.monthlyVisits().collectList().block()).isNotNull();
-    }
-
-    @Test
-    void activityLog_recordAiRequest_isCountedTowardsAiRequestsToday() {
-        // Regression test for V34: chk_activity_type (V4) originally only allowed 'visit'/'search',
-        // so every recordAiRequest() insert violated it and was silently swallowed by
-        // AiProxyRequestHandler's best-effort .onErrorResume() — the admin live-metrics "Request AI
-        // hôm nay" tile always read 0 no matter how much AI-proxy traffic there was.
-        activityLog.recordAiRequest().block();
-
-        assertThat(activityLog.countToday("ai_request").block()).isGreaterThanOrEqualTo(1L);
     }
 }

@@ -3,7 +3,6 @@ import type { FormEvent } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { registerUser } from '../../api/authService';
 import AuthStatsRow from '../../components/common/AuthStatsRow';
-import PasswordInput from '../../components/common/PasswordInput';
 import { useToast } from '../../components/common/toastContext';
 import { ApiError } from '../../types/api';
 import './Auth.css';
@@ -108,7 +107,8 @@ export default function RegisterPage() {
                         </div>
                         <div className="auth-input-group">
                             <label>Password</label>
-                            <PasswordInput
+                            <input
+                                type="password"
                                 required
                                 placeholder="Ít nhất 8 ký tự"
                                 value={password}
@@ -118,7 +118,8 @@ export default function RegisterPage() {
                         </div>
                         <div className="auth-input-group">
                             <label>Confirm Password</label>
-                            <PasswordInput
+                            <input
+                                type="password"
                                 required
                                 placeholder="Nhập lại mật khẩu"
                                 value={confirmPwd}

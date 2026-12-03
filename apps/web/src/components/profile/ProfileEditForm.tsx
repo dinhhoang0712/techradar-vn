@@ -1,6 +1,4 @@
 import type { Dispatch, SetStateAction, FormEvent } from 'react';
-import PasswordInput from '../common/PasswordInput';
-import { EXPERIENCE_LEVELS } from '../../constants/experienceLevels';
 
 export interface ProfileFormState {
     full_name: string;
@@ -8,7 +6,6 @@ export interface ProfileFormState {
     avatar_url: string;
     bio: string;
     job_role: string;
-    current_level: string;
     location: string;
     password: string;
     technologies: string;
@@ -54,21 +51,6 @@ export default function ProfileEditForm({ form, setForm, saving, onSubmit, onCan
             </div>
 
             <div className="form-group">
-                <label htmlFor="current_level" className="form-label">Cấp độ hiện tại</label>
-                <select
-                    id="current_level"
-                    className="form-input"
-                    value={form.current_level || ''}
-                    onChange={(e) => setForm(prev => ({ ...prev, current_level: e.target.value }))}
-                >
-                    <option value="">Chưa xác định</option>
-                    {EXPERIENCE_LEVELS.map(l => (
-                        <option key={l} value={l}>{l}</option>
-                    ))}
-                </select>
-            </div>
-
-            <div className="form-group">
                 <label htmlFor="bio" className="form-label">Giới thiệu (Bio)</label>
                 <textarea
                     id="bio"
@@ -106,8 +88,9 @@ export default function ProfileEditForm({ form, setForm, saving, onSubmit, onCan
 
             <div className="form-group">
                 <label htmlFor="password" className="form-label">Mật khẩu mới (Để trống nếu không đổi)</label>
-                <PasswordInput
+                <input
                     id="password"
+                    type="password"
                     className="form-input"
                     value={form.password || ''}
                     onChange={(e) => setForm(prev => ({ ...prev, password: e.target.value }))}

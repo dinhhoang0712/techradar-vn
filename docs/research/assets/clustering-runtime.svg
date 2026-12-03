@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430">
+  <rect width="1000" height="430" fill="#0b1020"/>
+  <text x="500" y="55" text-anchor="middle" fill="#f3f6ff" font-family="Arial,sans-serif" font-size="27" font-weight="700">Snapshot clustering đang phục vụ · 03-12-2026</text>
+  <text x="500" y="91" text-anchor="middle" fill="#aab5d0" font-family="Arial,sans-serif" font-size="16">167 technology có nhãn · 117 clustered + 50 noise · 12 cụm đã được gán nhãn</text>
+  <rect x="100" y="160" width="800" height="94" rx="12" fill="#27314e"/>
+  <path d="M112 160 H660 V254 H112 Q100 254 100 242 V172 Q100 160 112 160Z" fill="#38cfa2"/>
+  <path d="M660 160 H888 Q900 160 900 172 V242 Q900 254 888 254 H660Z" fill="#ffb454"/>
+  <text x="380" y="215" text-anchor="middle" fill="#08151a" font-family="Arial,sans-serif" font-size="23" font-weight="700">117 thuộc 12 cụm · 70.1%</text>
+  <text x="780" y="215" text-anchor="middle" fill="#24170a" font-family="Arial,sans-serif" font-size="22" font-weight="700">50 noise · 29.9%</text>
+  <g font-family="Arial,sans-serif" fill="#bdc8e3" font-size="15">
+    <text x="100" y="310">Nhãn tự động: 9/12 được LLM chấm mạch lạc; 3/12 được gắn Mixed/Noise.</text>
+    <text x="100" y="340">Đây là đánh giá nhãn của LLM, chưa phải xác nhận coherence bởi chuyên gia miền.</text>
+    <text x="100" y="370">Snapshot: 2026-12-03-1135 · artifact MinIO và clustering health/API sau relabel.</text>
+  </g>
+</svg>

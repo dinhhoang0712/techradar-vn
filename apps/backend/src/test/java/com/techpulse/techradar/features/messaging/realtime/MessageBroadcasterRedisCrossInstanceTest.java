@@ -16,7 +16,6 @@ import reactor.test.StepVerifier;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
-import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -75,13 +74,12 @@ class MessageBroadcasterRedisCrossInstanceTest {
     @Test
     void publishOnOneInstance_isDeliveredToASubscriberOnAnotherInstance() {
         String recipientUserId = "cross-instance-user-" + System.identityHashCode(this);
-        DirectMessage directMessage = new DirectMessage(
+        DirectMessage message = new DirectMessage(
                 "msg-1", "conv-1", "sender-1", "hello from instance A",
-                LocalDateTime.of(2026, 7, 15, 12, 0), false, null, List.of());
-        MessageLiveEvent event = MessageLiveEvent.newMessage(directMessage);
+                LocalDateTime.of(2026, 7, 15, 12, 0), false);
 
         // "instance B" holds the recipient's SSE connection.
-        Flux<MessageLiveEvent> received = instanceB.subscribe(recipientUserId);
+        Flux<DirectMessage> received = instanceB.subscribe(recipientUserId);
 
         StepVerifier.create(received.take(1).timeout(Duration.ofSeconds(5)))
                 .then(() -> {
@@ -93,20 +91,19 @@ class MessageBroadcasterRedisCrossInstanceTest {
                         Thread.currentThread().interrupt();
                     }
                     // "instance A" is where the sender's request landed.
-                    instanceA.publish(recipientUserId, event);
+                    instanceA.publish(recipientUserId, message);
                 })
-                .assertNext(delivered -> assertThat(delivered).isEqualTo(event))
+                .assertNext(delivered -> assertThat(delivered).isEqualTo(message))
                 .verifyComplete();
     }
 
     @Test
     void publish_toAUserWithNoLocalSubscriberOnEitherInstance_isANoOp() {
-        DirectMessage directMessage = new DirectMessage(
+        DirectMessage message = new DirectMessage(
                 "msg-2", "conv-1", "sender-1", "nobody is listening",
-                LocalDateTime.of(2026, 7, 15, 12, 0), false, null, List.of());
-        MessageLiveEvent event = MessageLiveEvent.newMessage(directMessage);
+                LocalDateTime.of(2026, 7, 15, 12, 0), false);
 
-        instanceA.publish("nobody-is-subscribed-" + System.identityHashCode(this), event);
+        instanceA.publish("nobody-is-subscribed-" + System.identityHashCode(this), message);
         // No assertion beyond "this doesn't throw / hang" — absence of a subscriber must be a no-op.
     }
 }

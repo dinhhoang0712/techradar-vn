@@ -45,8 +45,8 @@ class UserAdminControllerTest {
                 .email("admin-created@example.com")
                 .fullName("Created User")
                 .role("user")
-                .status("ACTIVE")
-                .subscriptionTier("FREE")
+                .status("active")
+                .subscriptionTier("free")
                 .build();
     }
 
@@ -69,11 +69,11 @@ class UserAdminControllerTest {
                 .password("password123")
                 .fullName("Created User")
                 .role("user")
-                .status("ACTIVE")
-                .subscriptionTier("FREE")
+                .status("active")
+                .subscriptionTier("free")
                 .build();
 
-        when(userService.createUser("admin-created@example.com", "password123", "Created User", "user", "ACTIVE", "FREE"))
+        when(userService.createUser("admin-created@example.com", "password123", "Created User", "user", "active", "free"))
                 .thenReturn(Mono.just(created));
 
         StepVerifier.create(controller.insertUser(request))
@@ -96,11 +96,11 @@ class UserAdminControllerTest {
                 .email("admin-created@example.com")
                 .fullName("Created User")
                 .role("user")
-                .status("ACTIVE")
-                .subscriptionTier("FREE")
+                .status("active")
+                .subscriptionTier("free")
                 .build();
 
-        when(userService.alterUser(id.toString(), "admin-created@example.com", null, "Created User", "user", "ACTIVE", "FREE"))
+        when(userService.alterUser(id.toString(), "admin-created@example.com", null, "Created User", "user", "active", "free"))
                 .thenReturn(Mono.just(updated));
 
         StepVerifier.create(controller.alterUser(id.toString(), request))

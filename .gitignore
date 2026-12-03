@@ -82,3 +82,6 @@ mlflow.db
 infrastructure/backup/infrastructure/backup/
 
 /db-dump/
+/data/neo4j.dump
+/data/techradar_dump.sql
+~$*.pptx

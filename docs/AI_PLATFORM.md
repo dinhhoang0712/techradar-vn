@@ -22,29 +22,29 @@ AI Platform bao gồm 2 Python services chính và các supporting services:
 
 ### Services chính
 
-| Service | Port | Mô tải |
-|---------|------|--------|
-| **ai-rag-core** | 8000 | Graph RAG chatbot, recommendation, forecast, career assistant, mock interview |
-| **ml-clustering** | 8001 | HDBSCAN clustering pipeline + serving |
+| Service           | Port | Mô tải                                                                        |
+| ----------------- | ---- | ----------------------------------------------------------------------------- |
+| **ai-rag-core**   | 8000 | Graph RAG chatbot, recommendation, forecast, career assistant, mock interview |
+| **ml-clustering** | 8001 | HDBSCAN clustering pipeline + serving                                         |
 
 ### Supporting services
 
-| Service | Mô tả |
-|---------|--------|
-| **crawler** | Web crawlers cho 9 nguồn dữ liệu |
+| Service               | Mô tả                                                                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **crawler**           | Web crawlers cho 9 nguồn dữ liệu                                                                                                            |
 | **embedding-service** | Kafka consumer (`extracted_articles`/`extracted_jobs`) → sinh embedding → publish `article_vectors`/`job_vectors` (Kafka), profile `vector` |
-| **qdrant-writer** | Kafka consumer → ghi embedding vào Qdrant (optional) |
+| **qdrant-writer**     | Kafka consumer → ghi embedding vào Qdrant (optional)                                                                                        |
 
 ### Phân tách trách nhiệm
 
-| Chức năng | Spring Boot | Python |
-|-----------|--------------|--------|
-| Authentication & Authorization | ✅ JWT, SecurityConfig | ❌ |
-| Schema PostgreSQL | ✅ Flyway migrations | ❌ (chỉ đọc) |
-| Business logic CRUD | ✅ | ❌ |
-| RAG + LLM | ❌ | ✅ ai-rag-core |
-| ML clustering | ❌ | ✅ ml-clustering |
-| Data ingestion | ❌ | ✅ crawler, embedding-service |
+| Chức năng                      | Spring Boot            | Python                        |
+| ------------------------------ | ---------------------- | ----------------------------- |
+| Authentication & Authorization | ✅ JWT, SecurityConfig | ❌                            |
+| Schema PostgreSQL              | ✅ Flyway migrations   | ❌ (chỉ đọc)                  |
+| Business logic CRUD            | ✅                     | ❌                            |
+| RAG + LLM                      | ❌                     | ✅ ai-rag-core                |
+| ML clustering                  | ❌                     | ✅ ml-clustering              |
+| Data ingestion                 | ❌                     | ✅ crawler, embedding-service |
 
 ### Bảo mật nội bộ
 
@@ -76,25 +76,25 @@ ai-rag-core/
 
 ### 2.2 API Endpoints
 
-| Method | Path | Auth | Mô tả |
-|---|---|---|---|
-| GET | `/health` | Public | Health check |
-| GET | `/metrics` | Public | Prometheus metrics |
-| POST | `/chat` | X-Internal-Auth | Chat RAG (non-streaming) |
-| POST | `/chat/stream` | X-Internal-Auth | Chat RAG (SSE streaming) |
-| GET | `/chat/session/{id}/messages` | X-Internal-Auth | Lịch sử hội thoại |
-| POST | `/embed/trigger` | X-Embed-Secret | Trigger embedding bài báo mới |
-| GET | `/embed/status` | X-Internal-Auth | Trạng thái embedding job |
-| POST | `/recommend` | X-Internal-Auth | Gợi ý công nghệ |
-| POST | `/forecast` | X-Internal-Auth | Dự báo xu hướng |
-| POST | `/career` | X-Internal-Auth | Tư vấn career path |
-| POST | `/summarize` | X-Internal-Auth | Tóm tắt xu hướng công nghệ |
-| POST | `/report` | X-Internal-Auth | Báo cáo xu hướng theo kỳ |
-| POST | `/agent` | X-Internal-Auth | AI Agent (multi-tool) |
-| POST | `/interview` | X-Internal-Auth | AI mock interview, stateless (xem §2.4) |
-| POST | `/company-insight` | X-Internal-Auth | Tóm tắt AI về hồ sơ tuyển dụng/tech stack công ty (`routes_company_insight.py`) |
-| POST | `/internal/ai/llm-summary` | X-Internal-Auth | Tóm tắt bằng LLM cho tính năng Compare (`routes_internal.py`) |
-| POST | `/internal/ai/moderation-suggestion` | X-Internal-Auth | Gợi ý kiểm duyệt nội dung report cho admin (`routes_internal.py`) |
+| Method | Path                                 | Auth            | Mô tả                                                                           |
+| ------ | ------------------------------------ | --------------- | ------------------------------------------------------------------------------- |
+| GET    | `/health`                            | Public          | Health check                                                                    |
+| GET    | `/metrics`                           | Public          | Prometheus metrics                                                              |
+| POST   | `/chat`                              | X-Internal-Auth | Chat RAG (non-streaming)                                                        |
+| POST   | `/chat/stream`                       | X-Internal-Auth | Chat RAG (SSE streaming)                                                        |
+| GET    | `/chat/session/{id}/messages`        | X-Internal-Auth | Lịch sử hội thoại                                                               |
+| POST   | `/embed/trigger`                     | X-Embed-Secret  | Trigger embedding bài báo mới                                                   |
+| GET    | `/embed/status`                      | X-Internal-Auth | Trạng thái embedding job                                                        |
+| POST   | `/recommend`                         | X-Internal-Auth | Gợi ý công nghệ                                                                 |
+| POST   | `/forecast`                          | X-Internal-Auth | Dự báo xu hướng                                                                 |
+| POST   | `/career`                            | X-Internal-Auth | Tư vấn career path                                                              |
+| POST   | `/summarize`                         | X-Internal-Auth | Tóm tắt xu hướng công nghệ                                                      |
+| POST   | `/report`                            | X-Internal-Auth | Báo cáo xu hướng theo kỳ                                                        |
+| POST   | `/agent`                             | X-Internal-Auth | AI Agent (multi-tool)                                                           |
+| POST   | `/interview`                         | X-Internal-Auth | AI mock interview, stateless (xem §2.4)                                         |
+| POST   | `/company-insight`                   | X-Internal-Auth | Tóm tắt AI về hồ sơ tuyển dụng/tech stack công ty (`routes_company_insight.py`) |
+| POST   | `/internal/ai/llm-summary`           | X-Internal-Auth | Tóm tắt bằng LLM cho tính năng Compare (`routes_internal.py`)                   |
+| POST   | `/internal/ai/moderation-suggestion` | X-Internal-Auth | Gợi ý kiểm duyệt nội dung report cho admin (`routes_internal.py`)               |
 
 ### 2.3 RAG Pipeline (Adaptive Hybrid Graph RAG)
 
@@ -150,10 +150,8 @@ query + user_id + session_id
         │         system_prompt + history + rag_template, gồm 4 khối context (article/job/company+
         │         analytics/subgraph — khối subgraph nhóm triple theo hop, không phải danh sách phẳng)
         │
-        ├── [7] LLM generate (OpenAI gpt-4o-mini, Gemini, Groq, hoặc Claude — qua services/llm-gateway)
-        │         LLMGateway: provider chính LLM_PROVIDER, retry cùng provider tối đa 3 lần khi
-        │         429/503 (_MAX_RETRIES), hết retry thì tự fallback sang provider kế tiếp còn API
-        │         key (thứ tự OpenAI→Groq→Gemini→Claude, trừ provider chính đứng đầu)
+        ├── [7] LLM generate (OpenAI gpt-4o-mini, Gemini, hoặc Groq)
+        │         retry tối đa 3 lần khi 429/503
         │
         └── [8] Evaluation (fire-and-forget) — xem §2.6
 ```
@@ -201,6 +199,7 @@ POST /recommend
 ```
 
 **Algorithm**:
+
 1. Neo4j graph traversal tìm tech liên quan
 2. SQL analytics lấy growth rate
 3. Weighted score: 0.6 × co-occurrence + 0.4 × growth
@@ -219,6 +218,7 @@ POST /forecast
 ```
 
 **Signals**:
+
 - Linear slope (numpy.polyfit)
 - Momentum MoM (3 tháng gần nhất)
 - Sentiment (Neo4j article sentiment)
@@ -239,6 +239,7 @@ POST /career
 ```
 
 **Logic**:
+
 1. Neo4j tìm skills yêu cầu cho target role
 2. Tính skill gap: required - current
 3. SQL analytics lấy job demand
@@ -278,12 +279,12 @@ POST /report
 
 Multi-tool agent với 4 tools:
 
-| Tool | Mô tả |
-|------|--------|
-| `search_knowledge` | RAG search (article + job + analytics) |
-| `recommend_technologies` | Gợi ý tech liên quan |
-| `forecast_technology` | Dự báo xu hướng |
-| `summarize_technology` | Tóm tắt tin tức |
+| Tool                     | Mô tả                                  |
+| ------------------------ | -------------------------------------- |
+| `search_knowledge`       | RAG search (article + job + analytics) |
+| `recommend_technologies` | Gợi ý tech liên quan                   |
+| `forecast_technology`    | Dự báo xu hướng                        |
+| `summarize_technology`   | Tóm tắt tin tức                        |
 
 #### AI Interview (NEW)
 
@@ -351,38 +352,26 @@ Increment interaction counter fire-and-forget sau mỗi chat.
 
 Endpoint: `GET /metrics`
 
-| Metric | Type | Labels |
-|--------|------|--------|
-| `ai_rag_requests_total` | Counter | endpoint, status, llm_provider |
-| `ai_rag_latency_seconds` | Histogram | endpoint, stage |
-| `ai_rag_llm_tokens_total` | Counter | provider, model, token_type |
-| `ai_rag_retrieval_results` | Histogram | source |
+| Metric                     | Type      | Labels                         |
+| -------------------------- | --------- | ------------------------------ |
+| `ai_rag_requests_total`    | Counter   | endpoint, status, llm_provider |
+| `ai_rag_latency_seconds`   | Histogram | endpoint, stage                |
+| `ai_rag_llm_tokens_total`  | Counter   | provider, model, token_type    |
+| `ai_rag_retrieval_results` | Histogram | source                         |
 
 **Stages**: `retrieval`, `rerank`, `llm`, `total`
-
-#### Cost tracking (`llm_usage_log`)
-
-Bảng Postgres `llm_usage_log` là nơi lưu billing/cost thật (provider, model, input/output
-tokens, `cost_usd` tính từ bảng giá tĩnh trong `services/llm-gateway/src/llm_gateway/pricing.py`,
-và `fallback_from` nếu request phải rơi từ provider chính sang provider dự phòng). Ghi vào bảng
-này là việc của **caller**, không phải của gateway — `services/llm-gateway` chỉ gọi callback
-`on_usage` sau mỗi lần gọi LLM thành công, còn ghi Postgres ở đâu là do từng service tự quyết.
-`ai-rag-core` wire callback này qua `app/core/llm_usage_sink.py::log_usage_to_postgres` (dùng ở
-`get_gateway()`, `app/core/generator.py`) nên mọi lần chat/agent/interview qua LLM đều có dòng
-trong `llm_usage_log`. **`ml-clustering` hiện KHÔNG wire `on_usage`** (`build_gateway()` ở
-`src/labeling/llm_labeler.py` không truyền tham số này) — nghĩa là các lần gọi LLM để sinh cluster
-label (Stage 4) chưa được track cost/usage ở bảng này, dù vẫn đi qua cùng `services/llm-gateway`.
 
 #### Evaluation (`scripts/evaluate_rag.py`)
 
 2 chế độ, chọn qua `EVAL_METRICS_MODE`:
+
 - **`local`** (mặc định) — không dùng LLM: faithfulness ước lượng bằng word-overlap, relevancy
   bằng cosine similarity embedding. Dựng thêm chế độ này vì quota miễn phí Groq/Gemini dễ cạn khi
   chạy RAGAS thật nhiều lần trong lúc ablation — số liệu chỉ mang tính proxy, không thay thế RAGAS
   chuẩn.
 - **`ragas`** — RAGAS thật (`faithfulness`, `answer_relevancy`, và `context_precision`/
   `context_recall` nếu câu hỏi có `ground_truth` khác rỗng trong `TEST_QUERIES`), judge model qua
-  Groq (`ChatGroq`, mặc định `llama-3.3-70b-versatile`) + `HuggingFaceEmbeddings`.
+  Groq (`ChatGroq`, model lấy từ `LLM_MODEL`; runtime hiện tại `openai/gpt-oss-120b`) + `HuggingFaceEmbeddings`.
 
 Cả 2 chế độ log vào MLflow (experiment `rag_evaluation`, kèm tham số `variant`/
 `strategy_selector_enabled`/`graph_expansion_enabled`/`unified_rerank_enabled` để so sánh ablation)
@@ -392,31 +381,31 @@ thái duyệt hiện tại.
 
 ### 2.7 Configuration
 
-| Env var | Default | Mô tả |
-|---------|---------|-------|
-| `NEO4J_URI` | — | URI Neo4j (self-hosted qua docker-compose — dự án từng chạy AuraDB, đã migrate) |
-| `OPENAI_API_KEY` | — | API key OpenAI |
-| `GEMINI_API_KEY` | — | API key Gemini |
-| `GROQ_API_KEY` | — | API key Groq |
-| `ANTHROPIC_API_KEY` | — | API key Claude (services/llm-gateway) |
-| `LLM_PROVIDER` | `openai` | `"openai"` \| `"gemini"` \| `"groq"` \| `"claude"` |
-| `LLM_MODEL` | `gpt-4o-mini` | Model LLM |
-| `POSTGRES_HOST` | `localhost` | PostgreSQL host |
-| `INTERNAL_API_TOKEN` | `""` | Token kiểm tra từ Spring |
-| `EMBED_SECRET` | `changeme` | Secret cho `/embed/trigger` |
-| `EVAL_ENABLED` | `false` | Bật RAGAS evaluation |
-| `EVAL_METRICS_MODE` | `local` | `"local"` (proxy, không LLM) \| `"ragas"` (RAGAS thật, cần Groq quota) — xem §2.6 |
-| `SQL_ANALYTICS_MONTHS` | `6` | Khoảng thời gian đọc tech_analytics |
-| `STRATEGY_SELECTOR_ENABLED` | `true` | Bật Strategy Selector (adaptive); `false` = quay về hành vi cũ, luôn chạy mọi nhánh — dùng cho ablation §2.3 |
-| `GRAPH_EXPANSION_ENABLED` | `true` | Bật mở rộng đồ thị đa bước |
-| `GRAPH_MAX_HOPS` | `2` | Trần an toàn cho `graph_expansion_depth` (Strategy Selector không được vượt qua) |
-| `GRAPH_EXPANSION_LIMIT` | `100` | Số triple tối đa trả về mỗi lần mở rộng đồ thị |
-| `UNIFIED_RERANK_ENABLED` | `true` | Bật rerank riêng từng loại nguồn (article/job/company/analytics) |
-| `RERANK_TOP_K` | `5` | Số kết quả giữ lại sau rerank mỗi loại nguồn |
+| Env var                     | Default       | Mô tả                                                                                                        |
+| --------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------ |
+| `NEO4J_URI`                 | —             | URI Neo4j (self-hosted qua docker-compose — dự án từng chạy AuraDB, đã migrate)                              |
+| `OPENAI_API_KEY`            | —             | API key OpenAI                                                                                               |
+| `GEMINI_API_KEY`            | —             | API key Gemini                                                                                               |
+| `GROQ_API_KEY`              | —             | API key Groq                                                                                                 |
+| `LLM_PROVIDER`              | `openai`      | `"openai"` \| `"gemini"` \| `"groq"`                                                                         |
+| `LLM_MODEL`                 | `gpt-4o-mini` | Model LLM                                                                                                    |
+| `POSTGRES_HOST`             | `localhost`   | PostgreSQL host                                                                                              |
+| `INTERNAL_API_TOKEN`        | `""`          | Token kiểm tra từ Spring                                                                                     |
+| `EMBED_SECRET`              | `changeme`    | Secret cho `/embed/trigger`                                                                                  |
+| `EVAL_ENABLED`              | `false`       | Bật RAGAS evaluation                                                                                         |
+| `EVAL_METRICS_MODE`         | `local`       | `"local"` (proxy, không LLM) \| `"ragas"` (RAGAS thật, cần Groq quota) — xem §2.6                            |
+| `SQL_ANALYTICS_MONTHS`      | `6`           | Khoảng thời gian đọc tech_analytics                                                                          |
+| `STRATEGY_SELECTOR_ENABLED` | `true`        | Bật Strategy Selector (adaptive); `false` = quay về hành vi cũ, luôn chạy mọi nhánh — dùng cho ablation §2.3 |
+| `GRAPH_EXPANSION_ENABLED`   | `true`        | Bật mở rộng đồ thị đa bước                                                                                   |
+| `GRAPH_MAX_HOPS`            | `2`           | Trần an toàn cho `graph_expansion_depth` (Strategy Selector không được vượt qua)                             |
+| `GRAPH_EXPANSION_LIMIT`     | `100`         | Số triple tối đa trả về mỗi lần mở rộng đồ thị                                                               |
+| `UNIFIED_RERANK_ENABLED`    | `true`        | Bật rerank riêng từng loại nguồn (article/job/company/analytics)                                             |
+| `RERANK_TOP_K`              | `5`           | Số kết quả giữ lại sau rerank mỗi loại nguồn                                                                 |
 
 ### 2.8 Running the Service
 
 **Local development:**
+
 ```bash
 cd services/ai-rag-core
 python -m venv .venv
@@ -426,11 +415,13 @@ MODEL_WARMUP=background uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 **Docker:**
+
 ```bash
 docker compose up ai-rag-core
 ```
 
 **Health check:**
+
 ```bash
 curl http://localhost:8000/health
 curl http://localhost:8000/metrics
@@ -491,11 +482,9 @@ ml-clustering/
 > `python -m scripts.export_tech_alias_seed` để cập nhật khi `dp_tech_alias_map` có alias mới
 > đáng kể (không tự động, không có Postgres runtime dependency trong service này).
 
-### 3.2 Pipeline 6 Stages
+### 3.2 Pipeline 5 Stages
 
-Pipeline HDBSCAN chạy tuần tự qua 6 stages. Sau TRAIN, pipeline kiểm tra model mới có được
-promote lên champion không (§ Champion/Challenger gate bên dưới) — nếu không, LABEL/PUBLISH/
-WRITEBACK bị bỏ qua toàn bộ (không tốn LLM cost, không ghi Neo4j, không đổi artifact đang serve):
+Pipeline HDBSCAN chạy tuần tự qua 5 stages:
 
 ```
 Neo4j (self-hosted, docker-compose)
@@ -521,38 +510,18 @@ Stage 3 — TRAIN
   MLflow log trials
   Register model — chỉ promote "champion" nếu thắng champion cũ
      │
-     ▼  (bỏ qua nếu KHÔNG promote — xem ghi chú champion gate)
+     ▼
 Stage 4 — LABEL
-  LLM sinh cluster labels qua services/llm-gateway (llm_labeler.py::build_gateway) — provider
-  chính = params.yaml labeling.provider (hiện tại: "groq"), fallback tự động sang provider kế
-  tiếp còn API key theo thứ tự gemini → openai → groq (Claude KHÔNG được hỗ trợ cho path này —
-  llm_labeler.py không có nhánh build provider Claude)
+  GPT-4o-mini sinh cluster labels
   - label (tiếng Việt)
   - domain
   - description
   - is_coherent
      │
      ▼
-Stage 6 — PUBLISH
-  Upload artifact (best_labels.parquet, cluster_labels.json, technologies.parquet)
-  lên MinIO, verify (head_object) rồi mới cập nhật manifest latest.json —
-  chỉ khi mọi artifact bắt buộc đã verify xong mới flip manifest (không bao giờ
-  để serving thấy 1 tag publish nửa vời). No-op nếu MinIO không cấu hình.
-     │
-     ▼
 Stage 5 — WRITEBACK
-  Ghi kết quả về Neo4j (optional) — đứng SAU publish (không phải trước như cũ):
-  nếu publish lỗi, Neo4j không bị đụng, tránh graph và serving API lệch tag nhau.
+  Ghi kết quả về Neo4j (optional)
 ```
-
-> **Publish / Artifact Deployment (Stage 6 — `pipelines/stage_06_publish.py`)**: trước đây bước
-> đẩy artifact lên MinIO chỉ là 1 hàm phụ chạy SAU writeback và không bao giờ ghi `latest.json`
-> — nghĩa là chế độ `MLCLUSTER_SNAPSHOT_TAG=latest` (đọc bởi `app/store.py` để hỗ trợ reload
-> theo TTL / nhiều replica) là cấu hình chết, chưa từng hoạt động. Stage 6 khắc phục bằng cách:
-> upload artifact → `head_object` verify từng file đúng kích thước → CHỈ SAU ĐÓ mới ghi đè
-> `latest.json` (kèm `previous_tag` để audit/rollback thủ công). Nếu 1 upload thiếu/lỗi,
-> `latest.json` giữ nguyên tag cũ — serving không bao giờ thấy 1 lần publish dở dang, tránh
-> đúng lỗi 503 mô tả ở đầu tài liệu này (model mới train xong nhưng chưa lên MinIO đầy đủ).
 
 > **Alias normalization (Stage 2)** dùng `src/features/tech_aliases.py` §3.1 ở trên — merge trùng
 > lặp ngay trên snapshot Parquet của lần train đó, không đụng Neo4j sống. Tự nó không còn hoàn
@@ -571,31 +540,23 @@ Stage 5 — WRITEBACK
 > Model mới thua → **giữ nguyên** champion cũ, model mới vẫn nằm trong Registry nhưng không
 > được serve. Trước đây gán `champion` vô điều kiện — 1 lần retrain ra kết quả tệ hơn (data
 > xấu, hyperparameter kém...) sẽ âm thầm ghi đè model tốt hơn đang chạy.
->
-> Quyết định này (tag `promoted_to_champion` trên parent MLflow run, đọc qua
-> `is_run_promoted_to_champion` trong `src/tracking/mlflow_logger.py`) trước đây CHỈ ảnh hưởng
-> alias trong Model Registry — LABEL/PUBLISH/WRITEBACK vẫn chạy full cho mọi lần train dù thua
-> champion, nên 1 retrain tệ hơn vẫn tốn LLM cost + ghi Neo4j + phát đi artifact publish (dù
-> AppStore cuối cùng vẫn serve champion cũ vì MLflow registry không đổi). Từ khi có Stage 6,
-> `app/routes_pipeline.py` đọc tag này ngay sau TRAIN và bỏ qua hẳn LABEL/PUBLISH/WRITEBACK nếu
-> không promote (trả `params.yaml` về tag cũ) — `POST /pipeline/trigger?force=true` bỏ qua gate
-> này nếu thật sự muốn deploy 1 model thua champion (vd so sánh qualitative).
 
 ### 3.3 API Endpoints
 
-| Method | Path | Auth | Mô tả |
-|---|---|---|---|
-| GET | `/health` | Public | Health check + snapshot info — trả **503** (không phải 200 giả) khi artifact chưa load được (`data_available=false`) |
-| POST | `/pipeline/trigger` | X-Internal-Auth | Trigger pipeline retrain |
-| GET | `/pipeline/status` | Public | Pipeline status |
-| GET | `/clusters` | Public | Danh sách clusters |
-| GET | `/clusters/{id}` | Public | Chi tiết cluster |
-| GET | `/tech/{name}/cluster` | Public | Tra cứu cluster của tech — tech chưa có trong snapshot vẫn có thể trả `provisional=true` nếu khớp đủ giống tech đã biết |
-| POST | `/predict/batch` | Public | Batch lookup, trả thêm `n_provisional` |
+| Method | Path                   | Auth            | Mô tả                                                                                                                   |
+| ------ | ---------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/health`              | Public          | Health check + snapshot info — trả **503** (không phải 200 giả) khi artifact chưa load được (`data_available=false`)    |
+| POST   | `/pipeline/trigger`    | X-Internal-Auth | Trigger pipeline retrain                                                                                                |
+| GET    | `/pipeline/status`     | Public          | Pipeline status                                                                                                         |
+| GET    | `/clusters`            | Public          | Danh sách clusters                                                                                                      |
+| GET    | `/clusters/{id}`       | Public          | Chi tiết cluster                                                                                                        |
+| GET    | `/tech/{name}/cluster` | Public          | Tra cứu cluster của tech — tech chưa có trong snapshot vẫn có thể trả `provisional=true` nếu khớp đủ giống tech đã biết |
+| POST   | `/predict/batch`       | Public          | Batch lookup, trả thêm `n_provisional`                                                                                  |
 
 ### 3.4 Cluster Serving
 
 **GET /clusters**
+
 ```json
 [
   {
@@ -613,6 +574,7 @@ Stage 5 — WRITEBACK
 Query params: `?is_coherent=true` để lọc chỉ cluster coherent.
 
 **GET /tech/{tech_name}/cluster**
+
 ```json
 {
   "tech_name": "React",
@@ -623,6 +585,7 @@ Query params: `?is_coherent=true` để lọc chỉ cluster coherent.
 ```
 
 **POST /predict/batch**
+
 ```json
 {
   "tech_names": ["React", "Kubernetes", "UnknownTech"]
@@ -646,8 +609,7 @@ Query params: `?is_coherent=true` để lọc chỉ cluster coherent.
 
 **POST /pipeline/trigger**
 
-Khởi động pipeline retrain trong background thread. Trả về ngay lập tức. `?force=true` bỏ
-qua champion gate — chạy LABEL/PUBLISH/WRITEBACK dù model mới không thắng champion hiện tại.
+Khởi động pipeline retrain trong background thread. Trả về ngay lập tức.
 
 ```bash
 curl -X POST http://localhost:8001/pipeline/trigger \
@@ -655,37 +617,31 @@ curl -X POST http://localhost:8001/pipeline/trigger \
 ```
 
 **GET /pipeline/status** - Theo dõi tiến độ:
+
 ```json
 {
   "status": "running",
   "started_at": "2025-01-15T06:00:00+00:00",
   "current_stage": "pipelines.stage_03_train",
-  "error": null,
-  "deployed": null,
-  "note": null
+  "error": null
 }
 ```
-
-`deployed` chỉ có giá trị (`true`/`false`) khi `status` là `success`/`failed`: `false` nghĩa là
-train xong nhưng model không thắng champion nên LABEL/PUBLISH/WRITEBACK bị bỏ qua (`note` giải
-thích lý do, `status` vẫn `success` vì bản thân train không lỗi) — vẫn phục vụ tag cũ.
 
 **Lịch tự động**: Chủ nhật 06:00 Asia/Ho_Chi_Minh (APScheduler trong data-platform). `job_retrain_clustering` không chỉ fire-and-forget: sau khi trigger, nó **poll `/pipeline/status` định kỳ** cho tới khi pipeline xong (hoặc timeout) rồi ghi kết quả thật vào `dp_pipeline_runs` — xem [`DATA_PLATFORM.md` — Clustering Retrain](./DATA_PLATFORM.md#clustering-retrain).
 
 ### 3.6 Configuration
 
-| Env var | Default | Mô tả |
-|---------|---------|-------|
-| `NEO4J_URI` | — | URI Neo4j (self-hosted) |
-| `NEO4J_PASSWORD` | — | Mật khẩu Neo4j |
-| `OPENAI_API_KEY` | — | API key OpenAI, dùng khi là provider chính hoặc fallback (stage 4) |
-| `GEMINI_API_KEY` | — | API key Gemini, dùng khi là provider chính hoặc fallback (stage 4) |
-| `GROQ_API_KEY` | — | API key Groq — provider chính mặc định của `labeling.provider` trong `params.yaml` (stage 4) |
-| `INTERNAL_API_TOKEN` | `""` | Token kiểm tra `/pipeline/trigger` |
-| `MLCLUSTER_MINIO_BUCKET` | `""` | MinIO bucket artifacts (local nếu trống) |
-| `MLCLUSTER_SNAPSHOT_TAG` | `latest` | Tag snapshot để load |
+| Env var                  | Default  | Mô tả                                    |
+| ------------------------ | -------- | ---------------------------------------- |
+| `NEO4J_URI`              | —        | URI Neo4j (self-hosted)                  |
+| `NEO4J_PASSWORD`         | —        | Mật khẩu Neo4j                           |
+| `OPENAI_API_KEY`         | —        | API key GPT-4o-mini (stage 4)            |
+| `INTERNAL_API_TOKEN`     | `""`     | Token kiểm tra `/pipeline/trigger`       |
+| `MLCLUSTER_MINIO_BUCKET` | `""`     | MinIO bucket artifacts (local nếu trống) |
+| `MLCLUSTER_SNAPSHOT_TAG` | `latest` | Tag snapshot để load                     |
 
 **Hyperparameters (params.yaml):**
+
 ```yaml
 extract:
   snapshot_tag: ""
@@ -706,6 +662,7 @@ label:
 ### 3.7 Running the Service
 
 **Chạy pipeline thủ công:**
+
 ```bash
 cd services/ml-clustering
 pip install -r requirements.txt
@@ -713,17 +670,20 @@ dvc repro
 ```
 
 **Chạy API serving:**
+
 ```bash
 pip install -r requirements-api.txt
 uvicorn app.main:app --port 8001 --reload
 ```
 
 **Docker:**
+
 ```bash
 docker compose up ml-clustering
 ```
 
 **RAM requirement**:
+
 - Serving: 512 MB
 - Pipeline: 8 GB
 
@@ -735,20 +695,21 @@ docker compose up ml-clustering
 
 Web crawlers cho 8 nguồn dữ liệu:
 
-| Crawler | Nguồn | Loại dữ liệu |
-|---------|--------|--------------|
-| VNExpress.py | vnexpress.net | Bài viết công nghệ |
-| GenK.py | genk.vn | Bài viết công nghệ |
-| DanTri.py | dantri.com.vn | Bài viết công nghệ |
-| ICTNews.py | ictnews.vn | Bài viết ICT |
-| Viblo.py | viblo.asia | Bài viết kỹ thuật |
-| GitHub.py | api.github.com | Repository trending |
-| ITviec.py | itviec.com | Tin tuyển dụng IT |
-| TopCV.py | topcv.vn | Tin tuyển dụng |
+| Crawler      | Nguồn          | Loại dữ liệu        |
+| ------------ | -------------- | ------------------- |
+| VNExpress.py | vnexpress.net  | Bài viết công nghệ  |
+| GenK.py      | genk.vn        | Bài viết công nghệ  |
+| DanTri.py    | dantri.com.vn  | Bài viết công nghệ  |
+| ICTNews.py   | ictnews.vn     | Bài viết ICT        |
+| Viblo.py     | viblo.asia     | Bài viết kỹ thuật   |
+| GitHub.py    | api.github.com | Repository trending |
+| ITviec.py    | itviec.com     | Tin tuyển dụng IT   |
+| TopCV.py     | topcv.vn       | Tin tuyển dụng      |
 
 **Chạy theo lịch**: `run_all.py` chạy tuần tự tất cả crawlers, lặp mỗi `CRAWL_INTERVAL_HOURS` (default: 6 giờ).
 
 **Docker (opt-in):**
+
 ```bash
 docker compose --profile crawl up crawler
 ```
@@ -757,6 +718,7 @@ docker compose --profile crawl up crawler
 
 **Khác với `ai-rag-core`'s `/embed/trigger`** — đây là 2 luồng embedding hoàn toàn tách biệt, không
 phải cùng một cơ chế:
+
 - `ai-rag-core` `POST /embed/trigger` (crawler gọi qua `X-Embed-Secret`): đọc Article trực tiếp từ
   Neo4j, embed, ghi thẳng lên property `Article.embedding` trong Neo4j (dùng cho vector search nội
   bộ khi KHÔNG bật profile `vector`).
@@ -783,7 +745,7 @@ docker compose --profile vector up qdrant qdrant-writer
 
 > **Cập nhật kiến trúc gateway:** `/chat`, `/chat/stream` có client riêng, typed
 > (`RagProxyService`). Còn `/recommend /forecast /career /summarize(`/chat/summarize`) /report
-> /agent /interview` giờ đi qua **một** module gateway dùng chung là `features/aiproxy`
+/agent /interview` giờ đi qua **một** module gateway dùng chung là `features/aiproxy`
 > (`PythonAiProxyClient`/`AiProxyPort`) thay vì 6 module/client riêng biệt như trước — xem
 > [`docs/BACKEND_GUIDE.md`](./BACKEND_GUIDE.md) §4.16. Phía `ai-rag-core` (Python) **không đổi**:
 > mỗi route vẫn là 1 file `routes_*.py` riêng như liệt kê ở §2.2/§2.4.
@@ -809,19 +771,19 @@ private WebClient webClient() {
 
 ### 5.2 Endpoint Mapping
 
-| Spring Boot | Python (ai-rag-core) | Python (ml-clustering) |
-|-------------|----------------------|------------------------|
-| POST `/api/v1/chat` | POST `/chat` | - |
-| POST `/api/v1/chat/stream` | POST `/chat/stream` | - |
-| POST `/api/v1/recommend` | POST `/recommend` | - |
-| **GET** `/api/v1/forecast` *(sửa: gateway nhận GET + query params, không phải POST)* | POST `/forecast` | - |
-| POST `/api/v1/career` | POST `/career` | - |
-| POST `/api/v1/chat/summarize` | POST `/summarize` | - |
-| GET `/api/v1/report` | POST `/report` | - |
-| POST `/api/v1/agent` | POST `/agent` | - |
-| POST `/api/v1/interview` **(NEW)** | POST `/interview` | - |
-| POST `/api/v1/company-insight` **(NEW)** | POST `/company-insight` | - |
-| GET `/api/v1/clustering/clusters` | - | GET `/clusters` |
+| Spring Boot                                                                          | Python (ai-rag-core)    | Python (ml-clustering) |
+| ------------------------------------------------------------------------------------ | ----------------------- | ---------------------- |
+| POST `/api/v1/chat`                                                                  | POST `/chat`            | -                      |
+| POST `/api/v1/chat/stream`                                                           | POST `/chat/stream`     | -                      |
+| POST `/api/v1/recommend`                                                             | POST `/recommend`       | -                      |
+| **GET** `/api/v1/forecast` _(sửa: gateway nhận GET + query params, không phải POST)_ | POST `/forecast`        | -                      |
+| POST `/api/v1/career`                                                                | POST `/career`          | -                      |
+| POST `/api/v1/chat/summarize`                                                        | POST `/summarize`       | -                      |
+| GET `/api/v1/report`                                                                 | POST `/report`          | -                      |
+| POST `/api/v1/agent`                                                                 | POST `/agent`           | -                      |
+| POST `/api/v1/interview` **(NEW)**                                                   | POST `/interview`       | -                      |
+| POST `/api/v1/company-insight` **(NEW)**                                             | POST `/company-insight` | -                      |
+| GET `/api/v1/clustering/clusters`                                                    | -                       | GET `/clusters`        |
 
 **Auth phía gateway (SecurityConfig, không liên quan X-Internal-Auth ở §5.3):** `/forecast`,
 `/report`, `/chat/summarize`, `/company-insight` là public (không cần Bearer JWT); `/recommend`,
@@ -840,15 +802,15 @@ Phân quyền và `docs/BACKEND_GUIDE.md` §4.16.
 
 ### 5.4 Timeout Configuration
 
-| Module | Timeout |
-|---------|---------|
-| Chat | 120 giây |
-| Agent | 120 giây |
-| Recommend | 60 giây |
-| Forecast | 60 giây |
-| Career | 60 giây |
-| Summarize | 60 giây |
-| Report | 60 giây |
+| Module          | Timeout                                 |
+| --------------- | --------------------------------------- |
+| Chat            | 120 giây                                |
+| Agent           | 120 giây                                |
+| Recommend       | 60 giây                                 |
+| Forecast        | 60 giây                                 |
+| Career          | 60 giây                                 |
+| Summarize       | 60 giây                                 |
+| Report          | 60 giây                                 |
 | Interview (NEW) | 60 giây (`AiProxyPort.DEFAULT_TIMEOUT`) |
 
 ---
@@ -857,11 +819,11 @@ Phân quyền và `docs/BACKEND_GUIDE.md` §4.16.
 
 ### 6.1 Yêu cầu RAM
 
-| Service | RAM tối thiểu | Ghi chú |
-|---------|--------------|--------|
-| ai-rag-core | 4 GB | embedder ~500MB + reranker ~1GB + overhead |
-| ml-clustering (serving) | 512 MB | Chỉ load artifacts JSON/parquet |
-| ml-clustering (pipeline) | 8 GB | SentenceTransformers + UMAP + HDBSCAN |
+| Service                  | RAM tối thiểu | Ghi chú                                    |
+| ------------------------ | ------------- | ------------------------------------------ |
+| ai-rag-core              | 4 GB          | embedder ~500MB + reranker ~1GB + overhead |
+| ml-clustering (serving)  | 512 MB        | Chỉ load artifacts JSON/parquet            |
+| ml-clustering (pipeline) | 8 GB          | SentenceTransformers + UMAP + HDBSCAN      |
 
 ### 6.2 Docker Compose Commands
 
@@ -904,16 +866,16 @@ curl -X POST http://localhost:8001/pipeline/trigger \
 
 ### 6.4 Service URLs
 
-| Service | URL |
-|---------|-----|
-| Web UI | http://localhost:5173 |
-| Spring Boot API | http://localhost:8080 |
-| ai-rag-core Swagger | http://localhost:8000/docs |
-| ai-rag-core Metrics | http://localhost:8000/metrics |
-| ml-clustering Swagger | http://localhost:8001/docs |
-| Neo4j Browser | http://localhost:7474 |
-| MailHog | http://localhost:8025 |
-| MinIO Console | http://localhost:9001 |
+| Service               | URL                           |
+| --------------------- | ----------------------------- |
+| Web UI                | http://localhost:5173         |
+| Spring Boot API       | http://localhost:8080         |
+| ai-rag-core Swagger   | http://localhost:8000/docs    |
+| ai-rag-core Metrics   | http://localhost:8000/metrics |
+| ml-clustering Swagger | http://localhost:8001/docs    |
+| Neo4j Browser         | http://localhost:7474         |
+| MailHog               | http://localhost:8025         |
+| MinIO Console         | http://localhost:9001         |
 
 ---
 
@@ -923,24 +885,26 @@ curl -X POST http://localhost:8001/pipeline/trigger \
 
 **ai-rag-core**: `GET /metrics`
 
-| Metric | Type | Labels |
-|--------|------|--------|
-| `ai_rag_requests_total` | Counter | endpoint, status, llm_provider |
-| `ai_rag_latency_seconds` | Histogram | endpoint, stage |
-| `ai_rag_llm_tokens_total` | Counter | provider, model, token_type |
-| `ai_rag_retrieval_results` | Histogram | source |
+| Metric                     | Type      | Labels                         |
+| -------------------------- | --------- | ------------------------------ |
+| `ai_rag_requests_total`    | Counter   | endpoint, status, llm_provider |
+| `ai_rag_latency_seconds`   | Histogram | endpoint, stage                |
+| `ai_rag_llm_tokens_total`  | Counter   | provider, model, token_type    |
+| `ai_rag_retrieval_results` | Histogram | source                         |
 
 **ml-clustering**: Không có metrics Prometheus (dùng MLflow)
 
 ### 7.2 MLflow Tracking
 
 **ai-rag-core**:
+
 ```bash
 cd services/ai-rag-core
 mlflow ui   # http://localhost:5000
 ```
 
 **ml-clustering**:
+
 ```bash
 cd services/ml-clustering
 mlflow ui --backend-store-uri sqlite:///mlruns.db

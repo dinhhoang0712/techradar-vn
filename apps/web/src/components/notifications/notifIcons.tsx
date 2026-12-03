@@ -15,12 +15,6 @@ const ICONS: Record<string, NotifIconDef> = {
             <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
         ),
     },
-    TREND_SPIKE_ALERT: {
-        color: 'var(--yellow)',
-        path: (
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-        ),
-    },
     NEW_MESSAGE: {
         color: 'var(--primary)',
         path: (

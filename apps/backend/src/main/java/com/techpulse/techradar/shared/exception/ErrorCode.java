@@ -13,7 +13,6 @@ public enum ErrorCode {
     INVALID_PASSWORD(HttpStatus.BAD_REQUEST),
     INVALID_TOKEN(HttpStatus.BAD_REQUEST),
     INVALID_IMAGE(HttpStatus.BAD_REQUEST),
-    INVALID_ATTACHMENT(HttpStatus.BAD_REQUEST),
     INVALID_REASON(HttpStatus.BAD_REQUEST),
     INVALID_FOLLOW(HttpStatus.BAD_REQUEST),
     INVALID_CONTENT(HttpStatus.BAD_REQUEST),
@@ -37,7 +36,6 @@ public enum ErrorCode {
     // 409 Conflict
     EMAIL_ALREADY_EXISTS(HttpStatus.CONFLICT),
     PIPELINE_RUNNING(HttpStatus.CONFLICT),
-    DATA_INTEGRITY_VIOLATION(HttpStatus.CONFLICT),
 
     // 413 Payload Too Large
     PAYLOAD_TOO_LARGE(HttpStatus.PAYLOAD_TOO_LARGE),

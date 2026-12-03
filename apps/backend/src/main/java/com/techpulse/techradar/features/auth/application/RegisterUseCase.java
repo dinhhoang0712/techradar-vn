@@ -41,9 +41,9 @@ public class RegisterUseCase {
                 .fullName(request.getFullName())
                 .passwordHash(passwordEncoder.encode(request.getPassword()))
                 .role("user")
-                .status("ACTIVE")
+                .status("active")
                 .subscriptionTier(request.getSubscriptionTier() != null ?
-                        request.getSubscriptionTier() : "FREE")
+                        request.getSubscriptionTier() : "free")
                 .build();
 
         return userRepository.save(newUser)

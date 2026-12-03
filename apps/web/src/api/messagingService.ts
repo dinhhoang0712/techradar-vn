@@ -1,6 +1,6 @@
 import { apiClient } from '../utils/apiClient';
 import type { ApiResponse } from '../types/api';
-import type { AttachmentInput, Conversation, DirectMessage, MessageLiveEvent, MessageReaction } from '../types/messaging';
+import type { Conversation, DirectMessage } from '../types/messaging';
 
 const API_BASE_URL = '/api/v1';
 
@@ -31,17 +31,13 @@ export const getMessages = async (conversationId: string, page = 0, size = 30): 
 };
 
 /**
- * Gửi tin nhắn vào một cuộc trò chuyện, có thể kèm 1 ảnh/file đính kèm.
+ * Gửi tin nhắn vào một cuộc trò chuyện.
  * Endpoint: POST /conversations/{id}/messages
  */
-export const sendMessage = async (
-    conversationId: string,
-    content: string,
-    attachment?: AttachmentInput,
-): Promise<ApiResponse<DirectMessage>> => {
+export const sendMessage = async (conversationId: string, content: string): Promise<ApiResponse<DirectMessage>> => {
     return await apiClient(`/conversations/${encodeURIComponent(conversationId)}/messages`, {
         method: 'POST',
-        body: JSON.stringify({ content, attachment: attachment ?? null }),
+        body: JSON.stringify({ content }),
     });
 };
 
@@ -54,41 +50,11 @@ export const markConversationRead = async (conversationId: string): Promise<unkn
 };
 
 /**
- * Đặt (hoặc thay) reaction của mình trên 1 tin nhắn.
- * Endpoint: POST /conversations/{conversationId}/messages/{messageId}/reactions
- */
-export const setMessageReaction = async (
-    conversationId: string,
-    messageId: string,
-    emoji: string,
-): Promise<ApiResponse<MessageReaction[]>> => {
-    return await apiClient(
-        `/conversations/${encodeURIComponent(conversationId)}/messages/${encodeURIComponent(messageId)}/reactions`,
-        { method: 'POST', body: JSON.stringify({ emoji }) },
-    );
-};
-
-/**
- * Bỏ reaction của mình trên 1 tin nhắn.
- * Endpoint: DELETE /conversations/{conversationId}/messages/{messageId}/reactions
- */
-export const removeMessageReaction = async (
-    conversationId: string,
-    messageId: string,
-): Promise<ApiResponse<MessageReaction[]>> => {
-    return await apiClient(
-        `/conversations/${encodeURIComponent(conversationId)}/messages/${encodeURIComponent(messageId)}/reactions`,
-        { method: 'DELETE' },
-    );
-};
-
-/**
- * Stream SSE các sự kiện nhắn tin thời gian thực, gộp mọi cuộc trò chuyện của người dùng — mỗi
- * event là 1 MessageLiveEvent (`type: 'NEW_MESSAGE' | 'REACTIONS_CHANGED'`).
+ * Stream SSE tin nhắn đến trong thời gian thực, gộp mọi cuộc trò chuyện của người dùng.
  * EventSource gốc không gắn được header Authorization nên phải dùng fetch + ReadableStream
  * (giống hệt cách apps/web/src/api/notificationService.ts#streamNotifications xử lý).
  *
- *   onEvent(e)    — callback mỗi khi có MessageLiveEvent mới
+ *   onMessage(m)  — callback mỗi khi có DirectMessageResponse mới
  *   onError(err)  — callback khi stream lỗi hẳn (bỏ qua AbortError, và các lần mất kết nối
  *                   tạm thời tự reconnect được — xem RECONNECT_DELAY_MS)
  * Trả về AbortController; gọi .abort() khi unmount để đóng stream.
@@ -96,7 +62,7 @@ export const removeMessageReaction = async (
 const RECONNECT_DELAY_MS = 3000;
 
 export const streamConversations = (
-    onEvent: (event: MessageLiveEvent) => void,
+    onMessage: (message: DirectMessage) => void,
     onError?: (err: Error) => void,
 ): AbortController => {
     const controller = new AbortController();
@@ -139,7 +105,7 @@ export const streamConversations = (
                         if (line.startsWith('data:')) {
                             const raw = line.slice(5).trimStart();
                             try {
-                                onEvent(JSON.parse(raw));
+                                onMessage(JSON.parse(raw));
                             } catch {
                                 /* dòng data không phải JSON — bỏ qua */
                             }

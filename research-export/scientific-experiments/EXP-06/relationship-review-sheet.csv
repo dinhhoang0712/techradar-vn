@@ -1,0 +1,16 @@
+relationship_type,sample_id,source_label,target_label,relationship_property_keys,evidence_source,provenance_class,review_status,review_notes
+MENTIONS,MENTIONS-01,Article,Technology,,Neo4j runtime structural sample,UNKNOWN_PROVENANCE,PENDING,Labels and property keys only; no entity values exported
+MENTIONS,MENTIONS-02,Article,Technology,,Neo4j runtime structural sample,UNKNOWN_PROVENANCE,PENDING,Labels and property keys only; no entity values exported
+MENTIONS,MENTIONS-03,Article,Technology,,Neo4j runtime structural sample,UNKNOWN_PROVENANCE,PENDING,Labels and property keys only; no entity values exported
+REQUIRES,REQUIRES-01,Job,Technology,,Neo4j runtime structural sample,UNKNOWN_PROVENANCE,PENDING,Labels and property keys only; no entity values exported
+REQUIRES,REQUIRES-02,Job,Technology,,Neo4j runtime structural sample,UNKNOWN_PROVENANCE,PENDING,Labels and property keys only; no entity values exported
+REQUIRES,REQUIRES-03,Job,Technology,,Neo4j runtime structural sample,UNKNOWN_PROVENANCE,PENDING,Labels and property keys only; no entity values exported
+POSTED_BY,POSTED_BY-01,Job,Company,,Neo4j runtime structural sample,UNKNOWN_PROVENANCE,PENDING,Labels and property keys only; no entity values exported
+POSTED_BY,POSTED_BY-02,Job,Company,,Neo4j runtime structural sample,UNKNOWN_PROVENANCE,PENDING,Labels and property keys only; no entity values exported
+POSTED_BY,POSTED_BY-03,Job,Company,,Neo4j runtime structural sample,UNKNOWN_PROVENANCE,PENDING,Labels and property keys only; no entity values exported
+USES,USES-01,Company,Technology,first_seen;evidence_count;last_updated,Neo4j runtime structural sample,UNKNOWN_PROVENANCE,PENDING,Labels and property keys only; no property values exported
+USES,USES-02,Company,Technology,first_seen;evidence_count;last_updated,Neo4j runtime structural sample,UNKNOWN_PROVENANCE,PENDING,Labels and property keys only; no property values exported
+USES,USES-03,Company,Technology,evidence_count;first_seen;last_updated,Neo4j runtime structural sample,UNKNOWN_PROVENANCE,PENDING,Labels and property keys only; no property values exported
+RELATED_TO,RELATED_TO-01,Technology,Technology,,Neo4j runtime structural sample,UNKNOWN_PROVENANCE,PENDING,Labels and property keys only; no entity values exported
+RELATED_TO,RELATED_TO-02,Technology,Technology,,Neo4j runtime structural sample,UNKNOWN_PROVENANCE,PENDING,Labels and property keys only; no entity values exported
+RELATED_TO,RELATED_TO-03,Technology,Technology,,Neo4j runtime structural sample,UNKNOWN_PROVENANCE,PENDING,Labels and property keys only; no entity values exported

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-03",
+  "timezone": "Asia/Saigon",
+  "repository": {
+    "path": "D:\\Dev\\project\\tech-radar",
+    "branch": "master",
+    "baseline_commit": "494b4167848240d00e422ed24d8b163b50a2a9d5",
+    "working_tree_modified": true,
+    "source_pushed": false
+  },
+  "environment": {
+    "os": "Windows 11 Home Single Language build 26300",
+    "python_host": "3.12.10",
+    "docker_engine": "29.2.1",
+    "gpu_used": false,
+    "rag_execution": "Docker, CPU"
+  },
+  "llm_configuration": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "key_value_exported": false,
+    "key_present": true,
+    "api_request_sent": false,
+    "pilot_output_token_cap": 256,
+    "shared_service_output_token_cap": 1024
+  },
+  "inputs_sha256": {
+    "research-export/scientific-experiments/EXP-02/development_set.jsonl": "43EA5894CC9964DE5854CCF95C1D762D7B304381EF3E4D30B17BD373DBBDB27C",
+    "research-export/scientific-experiments/EXP-02/test_set.jsonl": "66009471EC721FD2540D15F64D48251695ECFADD9F87660C3720DFDDD270E3B8",
+    "research-export/scientific-experiments/EXP-03/run_rag_pilot.py": "627CB217FE23BB9881934D2B8B62B653653B1B968AEC17D6F0C0B88D3E42F2B4",
+    "docker-compose.yml": "6D76BB7384E35971F2052BCE590962FD633A6476438BCFEA033A06EE3DF2D2DB"
+  },
+  "docker_images": {
+    "ai-rag-core": "sha256:9255b1477afeb582b0cd01f389eaf026ea911f4c58e5ae4b1647dfc34c36540c",
+    "ml-clustering": "sha256:f1642ffc4d97f5343cf14fc13a2a1da022d4301ce058680aba7673ffdf571fa1",
+    "data-platform": "sha256:0c7f2fbfb6aa43520448beb112953c420936ccdd7eee049c6f99ead8182654d5"
+  },
+  "commands": [
+    "docker compose build ai-rag-core ml-clustering data-platform",
+    "docker compose up -d --no-deps ai-rag-core",
+    "Invoke-RestMethod http://localhost:8000/health",
+    "Redacted LLM environment check in the ai-rag-core container"
+  ],
+  "runtime_result": {
+    "ai_rag_core": "healthy",
+    "health_status": "ok",
+    "neo4j": true,
+    "free_ram_gib_after_start": 0.89,
+    "database_mutations": false,
+    "scheduler_or_ingestion_started": false
+  },
+  "experiment_runs": {
+    "openai_development_pilot": "NOT_RUN",
+    "groq_historical_pilot": "INTERRUPTED_PARTIAL; 20/36 rows; separate archive",
+    "ragas": "NOT_RUN",
+    "held_out_benchmark": "NOT_RUN",
+    "clustering_fit_or_grid_search": "NOT_RUN"
+  },
+  "software_validation": {
+    "ai_rag_core": "97 total; 93 passed; 4 failed; 0 skipped; 0 errors; baseline defects recorded",
+    "java_backend_non_integration": "1249 tests; 0 failures; 7 errors; 7 skipped; Mockito stubbing test defects",
+    "java_backend_integration": "NOT_COMPLETED; Kafka listeners target unavailable localhost:9092",
+    "ruff_0_9_9": "ruff check: 39 errors; format check: 20 files need reformatting",
+    "details": "EXP-01/test-summary.csv and EXP-01/test-failures.md"
+  },
+  "run_id": null,
+  "start_end_timestamps_for_inference": null,
+  "reason_no_inference_manifest": "No OpenAI API request was made; provider usage metadata and billing could not be measured. The previously exposed key must be rotated before use."
+}

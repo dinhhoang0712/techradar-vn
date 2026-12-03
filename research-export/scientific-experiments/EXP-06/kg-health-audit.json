@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-03T14:14:57+07:00",
+  "repository_commit": "494b4167848240d00e422ed24d8b163b50a2a9d5",
+  "status": "RUNTIME_VERIFIED_READ_ONLY",
+  "method": "Existing data-platform/gold/kg_health_audit.py invoked via research wrapper; all Neo4j sessions forced to READ_ACCESS.",
+  "environment": {
+    "container_image": "techradar/data-platform:latest",
+    "container_read_only": true,
+    "memory_limit_mib": 768,
+    "cpu_limit": 1,
+    "application_source_mount": "read-only",
+    "research_script_mount": "read-only",
+    "database_writes": false,
+    "provider_calls": 0
+  },
+  "findings": {
+    "unknown_relationship_types": [],
+    "orphan_node_counts": [],
+    "technology_property_coverage": {
+      "total": 387,
+      "category_coverage_pct": 99.2,
+      "pagerank_property_coverage_pct": 100.0,
+      "usable_pagerank_pct": 83.5
+    },
+    "duplicate_case_name_groups": 0,
+    "garbage_job_candidates": 1,
+    "company_near_duplicate_groups": {
+      "count": 11,
+      "method": "Existing heuristic; candidate groups require human review before any merge."
+    },
+    "relationship_review_samples": {
+      "count": 15,
+      "artifact": "relationship-review-sheet.csv",
+      "provenance_classification": "UNKNOWN_PROVENANCE",
+      "review_status": "PENDING"
+    }
+  },
+  "privacy": {
+    "entity_names_or_job_titles_in_artifact": false,
+    "account_or_personal_data_queried": false
+  },
+  "limitations": [
+    "Existing audit implementation returns entity names and candidate job titles to its caller; this wrapper suppressed those values in the saved result. Runtime log output included heuristic company cores and the single candidate job title, but those were not copied into this artifact.",
+    "The existing audit does not calculate embedding coverage, embedding dimensions, vector index metadata, or cluster relationship coverage.",
+    "Relationship samples contain endpoint labels and relationship property keys only; they omit node identifiers, entity names, and property values. Provenance remains unknown pending source-level review."
+  ]
+}

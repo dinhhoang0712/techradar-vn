@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-03T23:42:54+07:00",
+  "method": "Read-only Neo4j cypher-shell and PostgreSQL psql aggregate queries; no entity names, URLs, text, credentials, or property values exported.",
+  "database_mutations": false,
+  "provider_calls": 0,
+  "neo4j": {
+    "article_embedding": {
+      "article_nodes": 4314,
+      "embedding_present": 4314,
+      "dimension_count": 1,
+      "dimensions_min": 768,
+      "dimensions_max": 768
+    },
+    "vector_index": {
+      "name": "article_embedding_index",
+      "entity": "Article.embedding",
+      "state": "ONLINE",
+      "dimensions": 768,
+      "similarity": "COSINE",
+      "provider": "vector-2.0"
+    },
+    "relationship_counts_and_provenance_properties": [
+      {"type": "BELONGS_TO", "count": 117, "property_keys": ["score", "updated_at"]},
+      {"type": "MENTIONS", "count": 8316, "property_keys": []},
+      {"type": "NEAR_CLUSTER", "count": 63, "property_keys": ["score", "updated_at"]},
+      {"type": "POSTED_BY", "count": 859, "property_keys": []},
+      {"type": "RELATED_TO", "count": 1419, "property_keys": ["co_mention_count"]},
+      {"type": "REQUIRES", "count": 5412, "property_keys": []},
+      {"type": "USES", "count": 2956, "evidence_count_present": 2909, "property_keys": ["evidence_count", "first_seen", "last_updated"]}
+    ],
+    "source_endpoint_coverage": {
+      "article_nodes": 4314,
+      "article_id_present": 4311,
+      "article_url_present": 4311,
+      "article_source_platform_present": 4313,
+      "article_published_date_present": 3255,
+      "article_technology_edges": 8294,
+      "article_technology_edges_with_source_url": 8293,
+      "job_nodes": 860,
+      "job_id_present": 854,
+      "job_url_present": 854,
+      "job_source_platform_present": 854,
+      "job_posted_date_present": 0,
+      "job_due_date_present": 0,
+      "job_created_at_present": 0,
+      "job_technology_edges": 3887,
+      "job_technology_edges_with_source_url": 3881
+    },
+    "article_mentions_by_published_month": [
+      {"month": "2026-08", "articles": 17, "technology_mention_edges": 39},
+      {"month": "2026-09", "articles": 16, "technology_mention_edges": 39},
+      {"month": "2026-10", "articles": 14, "technology_mention_edges": 37},
+      {"month": "2026-11", "articles": 10, "technology_mention_edges": 27},
+      {"month": "2026-12", "articles": 12, "technology_mention_edges": 30}
+    ]
+  },
+  "postgres": {
+    "tech_analytics_columns": [
+      "technology_name",
+      "month",
+      "job_count",
+      "article_count",
+      "growth_rate",
+      "yoy_growth",
+      "mom_growth",
+      "ranking"
+    ],
+    "tech_analytics_months_aug_dec_2026": [
+      {"month": "2026-08-01", "rows": 17, "sum_job_count": 0, "sum_article_count": 41, "zero_job_count_rows": 17},
+      {"month": "2026-09-01", "rows": 16, "sum_job_count": 0, "sum_article_count": 45, "zero_job_count_rows": 16},
+      {"month": "2026-10-01", "rows": 15, "sum_job_count": 0, "sum_article_count": 39, "zero_job_count_rows": 15},
+      {"month": "2026-11-01", "rows": 14, "sum_job_count": 0, "sum_article_count": 31, "zero_job_count_rows": 14},
+      {"month": "2026-12-01", "rows": 392, "sum_job_count": 4045, "sum_article_count": 0, "zero_job_count_rows": 0}
+    ],
+    "bronze_catalog": {
+      "rows": 5208,
+      "crawled_at_min": "2026-06-29",
+      "crawled_at_max": "2026-07-24",
+      "aug_dec_2026_rows": 0
+    },
+    "silver_linkage": {
+      "processed_articles": 4266,
+      "articles_matching_bronze_by_id_or_source_url": 4264,
+      "articles_with_bronze_path": 0,
+      "jobs_total": 947,
+      "jobs_matching_bronze_by_id_or_source_url": 944,
+      "job_processed_at_range": "2026-06-29 through 2026-07-24"
+    }
+  },
+  "interpretation": {
+    "analytics_row_level_lineage": "UNKNOWN: tech_analytics stores monthly aggregates without Bronze/Silver source identifiers.",
+    "zero_historic_job_counts": "Not evidence of zero demand: current Job nodes have no posted_date, due_date, or created_at, which the historical aggregation query requires.",
+    "december_job_count": "The Gold ETL assigns current snapshot counts to the current month; the December total is not a verified count of jobs posted during December.",
+    "article_monthly_comparison": "Current Neo4j monthly Article-to-Technology MENTIONS edge counts versus stored tech_analytics article_count sums are: August 39 vs 41, September 39 vs 45, October 37 vs 39, November 27 vs 31, and December 30 vs 0. These are different aggregate views/snapshots; no row-level match was established.",
+    "relationship_provenance": "Source writer paths are traceable in code and endpoint source fields are mostly present, but direct relationship edges carry no source IDs; derived relationships have counters/timestamps rather than source-record identifiers. Individual edge provenance remains pending review.",
+    "clustering_relation_provenance": "BELONGS_TO and NEAR_CLUSTER have score/timestamp properties only; the December snapshot's matching metrics and run parameters remain absent."
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-03",
+  "timezone": "Asia/Saigon",
+  "repository_root": "D:\\Dev\\project\\tech-radar",
+  "git": {
+    "branch": "master",
+    "commit": "494b4167848240d00e422ed24d8b163b50a2a9d5",
+    "initial_worktree_clean": true,
+    "source_changes_made": true
+  },
+  "runtime_snapshot": {
+    "clustering_tag": "2026-12-03-1135",
+    "clustering_health": "RUNTIME_VERIFIED",
+    "membership_rows": 167,
+    "assigned_rows": 117,
+    "noise_rows": 50,
+    "membership_clusters": 12,
+    "rag_service": "running_healthy_after_refresh",
+    "refreshed_images": [
+      "ai-rag-core",
+      "ml-clustering",
+      "data-platform"
+    ],
+    "refreshed_services_recreated": [
+      "ai-rag-core"
+    ],
+    "rag_health": {
+      "status": "ok",
+      "neo4j": true,
+      "llm_provider": "openai",
+      "llm_model": "gpt-6.2-sol",
+      "llm_key_present": true,
+      "llm_request_sent": false,
+      "free_ram_gib_after_start": 0.89
+    },
+    "database_mutations": false
+  },
+  "host": {
+    "os": "Windows 11 Home Single Language build 26300",
+    "cpu": "Intel Core i5-12500H; 12 cores; 16 logical processors",
+    "ram_total_gib": 15.71,
+    "ram_free_gib_at_preflight": 0.94,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU; 4 GiB VRAM",
+    "gpu_configured_for_compose": false,
+    "disk_d_free_gib_at_preflight": 45.6,
+    "python": "3.12.10",
+    "java": "21.0.1",
+    "node": "20.20.1",
+    "npm": "10.8.2",
+    "docker_engine": "29.2.1",
+    "maven": "NOT_AVAILABLE",
+    "ruff": "NOT_AVAILABLE",
+    "dvc_cli": "NOT_AVAILABLE"
+  },
+  "active_services_before_experiments": [
+    "ml-clustering",
+    "minio",
+    "neo4j",
+    "postgres",
+    "qdrant"
+  ],
+  "services_not_started_by_this_research": [
+    "ai-rag-core",
+    "data-platform",
+    "crawler",
+    "spring-api",
+    "web",
+    "kafka",
+    "redis",
+    "embedding-service",
+    "qdrant-writer"
+  ],
+  "test_runs": [
+    {
+      "suite": "data-platform",
+      "classification": "mocked unit tests",
+      "environment": "ephemeral Docker container; network disabled; read-only root filesystem",
+      "tests": 98,
+      "passed": 98,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 1.06,
+      "report": "EXP-01/raw-test-reports/data-platform-junit.xml"
+    },
+    {
+      "suite": "ml-clustering",
+      "classification": "unit/API tests with mocked services; offline small algorithm tests",
+      "environment": "ephemeral Docker container; network disabled; read-only root filesystem; 640 MiB memory cap",
+      "tests": 84,
+      "passed": 84,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 5.544,
+      "report": "EXP-01/raw-test-reports/ml-clustering-post-fix-junit.xml",
+      "baseline_report": "EXP-01/raw-test-reports/ml-clustering-junit.xml",
+      "status": "POST_FIX_PASS"
+    },
+    {
+      "suite": "web",
+      "classification": "Vitest component/hook utility tests",
+      "environment": "host Node.js; local mocks; no services started",
+      "tests": 97,
+      "passed": 97,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 10.987,
+      "report": "EXP-01/raw-test-reports/web-post-fix-junit.xml",
+      "baseline_report": "EXP-01/raw-test-reports/web-junit.xml",
+      "status": "POST_FIX_PASS"
+    },
+    {
+      "suite": "ai-rag-core",
+      "status": "BLOCKED",
+      "reason": "pytest missing from the local RAG image; host ML dependencies are missing; one existing test runs the real embedding model and available memory is insufficient for a safe attempt"
+    },
+    {
+      "suite": "java-backend",
+      "status": "BLOCKED",
+      "reason": "Maven unavailable; integration suite requires isolated PostgreSQL, Neo4j and Redis services"
+    },
+    {
+      "suite": "python-ruff",
+      "status": "BLOCKED",
+      "reason": "Ruff unavailable"
+    }
+  ],
+  "experiments": {
+    "exp01_testing": "PARTIAL; Data Platform/ML/Web suites pass; RAG 93/97; Java non-integration suite has 7 test errors and integration is incomplete due Kafka configuration; Ruff 0.9.9 has 39 lint errors and 20 formatting findings",
+    "exp02_benchmark": "DRAFT; runtime evidence-backed; MACHINE_VERIFIED pending human review",
+    "exp03_rag_ablation": "PARTIAL_PILOT_INTERRUPTED; 20/36 Groq pilot records archived, 19 generation responses recorded; OpenAI pilot NOT_RUN; ground truth DRAFT; keep runs separate",
+    "exp04_rag_quality_performance": "NOT_RUN",
+    "exp05_clustering": "NOT_RUN; isolation/provenance prerequisites unmet",
+    "exp06_kg_data_quality": "RUNTIME_VERIFIED_READ_ONLY"
+  },
+  "random_seeds": null,
+  "llm_calls": 19,
+  "openai_llm_calls_after_refresh": 0,
+  "ragas_calls": 0,
+  "training_runs": 0,
+  "production_writeback": false,
+  "minio_publish": false,
+  "approval_checkpoint": "Rotate the credential previously exposed in chat before provider calls. Run the bounded development pilot and report measured usage/cost. Review ground truth and budget; obtain user approval before the full held-out benchmark, large RAGAS run, or broad clustering grid search."
+}

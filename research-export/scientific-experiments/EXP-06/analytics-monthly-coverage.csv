@@ -1,0 +1,6 @@
+observed_at,month,analytics_rows,sum_job_count,sum_article_count,zero_job_count_rows,provenance_status,source
+2026-12-03T23:42:54+07:00,2026-08-01,17,0,41,17,UNKNOWN,read-only PostgreSQL tech_analytics query
+2026-12-03T23:42:54+07:00,2026-09-01,16,0,45,16,UNKNOWN,read-only PostgreSQL tech_analytics query
+2026-12-03T23:42:54+07:00,2026-10-01,15,0,39,15,UNKNOWN,read-only PostgreSQL tech_analytics query
+2026-12-03T23:42:54+07:00,2026-11-01,14,0,31,14,UNKNOWN,read-only PostgreSQL tech_analytics query
+2026-12-03T23:42:54+07:00,2026-12-01,392,4045,0,0,UNKNOWN,read-only PostgreSQL tech_analytics query

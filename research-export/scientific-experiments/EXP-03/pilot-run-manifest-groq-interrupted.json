@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "INTERRUPTED_PARTIAL",
+  "observed_date": "2026-12-03",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "planned_questions": 6,
+  "planned_variants": 6,
+  "planned_rows": 36,
+  "completed_rows": 20,
+  "generation_requests_with_usage_metadata": 19,
+  "input_tokens_reported": 54601,
+  "output_tokens_reported": 4698,
+  "quality_scored": false,
+  "ground_truth_state": "DRAFT",
+  "interruption_reason": "User requested centralizing all LLM consumers on an OpenAI configuration; the partial Groq run was stopped and archived before any cross-provider comparison.",
+  "result_file": "pilot-results-groq-interrupted.jsonl",
+  "retrieved_context_text_exported": false,
+  "dollar_cost": "UNKNOWN",
+  "notes": [
+    "The run does not satisfy the planned 36-row pilot.",
+    "These Groq observations must not be combined with a future OpenAI run.",
+    "A new run requires a rotated key entered in the ignored repository-root .env as LLM_API_KEY."
+  ]
+}

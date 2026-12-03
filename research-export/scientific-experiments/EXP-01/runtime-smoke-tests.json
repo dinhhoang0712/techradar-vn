@@ -1,0 +1,56 @@
+{
+  "observed_at": "2026-12-03",
+  "scope": "read-only HTTP GET and Docker health/status",
+  "tests": [
+    {
+      "target": "http://localhost:8001/health",
+      "method": "GET",
+      "status": "RUNTIME_VERIFIED",
+      "http_status": 200,
+      "payload_summary": {
+        "status": "ok",
+        "data_available": true,
+        "snapshot_tag": "2026-12-03-1135",
+        "artifact_source": "minio",
+        "n_techs_total": 167,
+        "n_clustered": 117,
+        "n_noise": 50,
+        "n_clusters": 12
+      }
+    },
+    {
+      "target": "Neo4j",
+      "method": "Neo4j driver queries forced to READ_ACCESS",
+      "status": "RUNTIME_VERIFIED",
+      "read_only": true
+    },
+    {
+      "target": "PostgreSQL tech_analytics",
+      "method": "aggregate SELECT inside BEGIN READ ONLY",
+      "status": "RUNTIME_VERIFIED",
+      "read_only": true,
+      "rows_returned": 24,
+      "date_range": "2025-01 through 2026-12"
+    },
+    {
+      "target": "ai-rag-core",
+      "method": "not started; no GET sent",
+      "status": "NOT_AVAILABLE",
+      "reason": "service stopped; memory/provider gate"
+    },
+    {
+      "target": "data-platform",
+      "method": "not started",
+      "status": "NOT_AVAILABLE",
+      "reason": "startup launches Kafka consumers and scheduler; no need to start for read-only audits"
+    },
+    {
+      "target": "crawler",
+      "method": "not started",
+      "status": "NOT_AVAILABLE",
+      "reason": "would ingest external source data"
+    }
+  ],
+  "production_writes": false,
+  "migration_or_etl_runs": 0
+}

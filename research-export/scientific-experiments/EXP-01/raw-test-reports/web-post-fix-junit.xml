@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="97" failures="0" errors="0" time="10.9866649">
+    <testsuite name="src/hooks/useAsync.test.ts" timestamp="2026-12-03T13:52:18.468Z" hostname="DinhHoang" tests="6" failures="0" errors="0" skipped="0" time="0.3990134">
+        <testcase classname="src/hooks/useAsync.test.ts" name="useAsync &gt; runs on mount and exposes the resolved data" time="0.1320862">
+        </testcase>
+        <testcase classname="src/hooks/useAsync.test.ts" name="useAsync &gt; captures a rejected fetch as `error` and calls onError" time="0.0751853">
+        </testcase>
+        <testcase classname="src/hooks/useAsync.test.ts" name="useAsync &gt; re-runs when deps change" time="0.0155995">
+        </testcase>
+        <testcase classname="src/hooks/useAsync.test.ts" name="useAsync &gt; ignores a stale response when deps change before the first request resolves" time="0.0884136">
+        </testcase>
+        <testcase classname="src/hooks/useAsync.test.ts" name="useAsync &gt; does not auto-run when lazy, but `run` fetches and returns the result" time="0.0062417">
+        </testcase>
+        <testcase classname="src/hooks/useAsync.test.ts" name="useAsync &gt; setData allows optimistic/manual updates outside of fetches" time="0.0710001">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/hooks/useFeed.test.ts" timestamp="2026-12-03T13:52:18.476Z" hostname="DinhHoang" tests="8" failures="0" errors="0" skipped="0" time="0.6958373">
+        <testcase classname="src/hooks/useFeed.test.ts" name="useFeed &gt; loads the first page on mount" time="0.1699545">
+        </testcase>
+        <testcase classname="src/hooks/useFeed.test.ts" name="useFeed &gt; sets error=true when the initial load fails" time="0.0771188">
+        </testcase>
+        <testcase classname="src/hooks/useFeed.test.ts" name="useFeed &gt; appends results and clears hasMore once a short page returns" time="0.0708813">
+        </testcase>
+        <testcase classname="src/hooks/useFeed.test.ts" name="useFeed &gt; returns false from loadMore on failure" time="0.0871558">
+        </testcase>
+        <testcase classname="src/hooks/useFeed.test.ts" name="useFeed &gt; addPost prepends and removePost filters out a post" time="0.07945">
+        </testcase>
+        <testcase classname="src/hooks/useFeed.test.ts" name="useFeed &gt; prepends a live POST_CREATED event from someone else, but ignores its own post (already optimistic)" time="0.0944955">
+        </testcase>
+        <testcase classname="src/hooks/useFeed.test.ts" name="useFeed &gt; applies live like/comment count updates to the matching post" time="0.0888648">
+        </testcase>
+        <testcase classname="src/hooks/useFeed.test.ts" name="useFeed &gt; reconnects the live stream when scope changes" time="0.0127793">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/hooks/useNodeSuggest.test.ts" timestamp="2026-12-03T13:52:18.480Z" hostname="DinhHoang" tests="7" failures="0" errors="0" skipped="0" time="0.1083231">
+        <testcase classname="src/hooks/useNodeSuggest.test.ts" name="useNodeSuggest &gt; returns [] for an empty query" time="0.062198">
+        </testcase>
+        <testcase classname="src/hooks/useNodeSuggest.test.ts" name="useNodeSuggest &gt; filters nodes case-insensitively by label/id, capped at 5" time="0.0060439">
+        </testcase>
+        <testcase classname="src/hooks/useNodeSuggest.test.ts" name="useNodeSuggest &gt; falls back to id when a node has no label" time="0.005678">
+        </testcase>
+        <testcase classname="src/hooks/useNodeSuggest.test.ts" name="useNodeSuggest &gt; hides suggestions once the query exactly matches the active selection" time="0.0045253">
+        </testcase>
+        <testcase classname="src/hooks/useNodeSuggest.test.ts" name="useNodeSuggest &gt; is case-insensitive when comparing against the active selection" time="0.0055396">
+        </testcase>
+        <testcase classname="src/hooks/useNodeSuggest.test.ts" name="useNodeSuggest &gt; still suggests when query differs from the active selection" time="0.0048966">
+        </testcase>
+        <testcase classname="src/hooks/useNodeSuggest.test.ts" name="useNodeSuggest &gt; caps results at 5 matches" time="0.0070392">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/hooks/usePollingJob.test.ts" timestamp="2026-12-03T13:52:18.484Z" hostname="DinhHoang" tests="6" failures="0" errors="0" skipped="0" time="0.2176397">
+        <testcase classname="src/hooks/usePollingJob.test.ts" name="usePollingJob &gt; load() sets status but does not poll when not running" time="0.1008308">
+        </testcase>
+        <testcase classname="src/hooks/usePollingJob.test.ts" name="usePollingJob &gt; load() starts polling when the job is already running" time="0.034069">
+        </testcase>
+        <testcase classname="src/hooks/usePollingJob.test.ts" name="usePollingJob &gt; startPolling() is a no-op if a poll is already active" time="0.0208706">
+        </testcase>
+        <testcase classname="src/hooks/usePollingJob.test.ts" name="usePollingJob &gt; stopPolling() halts further fetches" time="0.0226648">
+        </testcase>
+        <testcase classname="src/hooks/usePollingJob.test.ts" name="usePollingJob &gt; stops polling on unmount" time="0.0112664">
+        </testcase>
+        <testcase classname="src/hooks/usePollingJob.test.ts" name="usePollingJob &gt; works with an array-shaped status (data-platform jobs list)" time="0.0123127">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/CompanyExplorer.test.tsx" timestamp="2026-12-03T13:52:18.486Z" hostname="DinhHoang" tests="4" failures="0" errors="0" skipped="0" time="1.0113562">
+        <testcase classname="src/pages/CompanyExplorer.test.tsx" name="CompanyExplorer infinite scroll + backpressure &gt; renders the first page and starts observing the scroll sentinel" time="0.3475699">
+        </testcase>
+        <testcase classname="src/pages/CompanyExplorer.test.tsx" name="CompanyExplorer infinite scroll + backpressure &gt; appends (not replaces) the next page once the sentinel intersects" time="0.3072308">
+            <system-err>
+An update to CompanyExplorer inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/pages/CompanyExplorer.test.tsx" name="CompanyExplorer infinite scroll + backpressure &gt; backpressure: a sentinel re-trigger while a page request is in flight does not fire a second request" time="0.2763354">
+            <system-err>
+An update to CompanyExplorer inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/pages/CompanyExplorer.test.tsx" name="CompanyExplorer infinite scroll + backpressure &gt; stops requesting once the backend reports no more pages" time="0.0744787">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/TrendDashboard.test.tsx" timestamp="2026-12-03T13:52:18.489Z" hostname="DinhHoang" tests="3" failures="0" errors="0" skipped="0" time="0.639892">
+        <testcase classname="src/pages/TrendDashboard.test.tsx" name="TrendDashboard live radar stream &gt; renders the initial REST snapshot from /radar/top4 and /radar/top10" time="0.4407679">
+        </testcase>
+        <testcase classname="src/pages/TrendDashboard.test.tsx" name="TrendDashboard live radar stream &gt; overrides top4/top10 numbers as soon as a live snapshot arrives, without a new REST fetch" time="0.1180061">
+            <system-err>
+An update to TrendDashboard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/pages/TrendDashboard.test.tsx" name="TrendDashboard live radar stream &gt; closes the SSE connection on unmount" time="0.0732052">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/utils/adminDashboardFormat.test.ts" timestamp="2026-12-03T13:52:18.492Z" hostname="DinhHoang" tests="5" failures="0" errors="0" skipped="0" time="0.3253514">
+        <testcase classname="src/utils/adminDashboardFormat.test.ts" name="formatDateTime / formatShortDate &gt; falls back for missing or invalid input" time="0.029039">
+        </testcase>
+        <testcase classname="src/utils/adminDashboardFormat.test.ts" name="formatDateTime / formatShortDate &gt; formats a valid ISO date" time="0.2827756">
+        </testcase>
+        <testcase classname="src/utils/adminDashboardFormat.test.ts" name="computePipelineSuccessRate &gt; returns 0 when pipeline is missing" time="0.0005488">
+        </testcase>
+        <testcase classname="src/utils/adminDashboardFormat.test.ts" name="computePipelineSuccessRate &gt; returns 100 when there is no processed/failed activity at all" time="0.0003416">
+        </testcase>
+        <testcase classname="src/utils/adminDashboardFormat.test.ts" name="computePipelineSuccessRate &gt; computes processed / (processed + failed) as a percentage" time="0.0034481">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/utils/apiClient.test.ts" timestamp="2026-12-03T13:52:18.495Z" hostname="DinhHoang" tests="10" failures="0" errors="0" skipped="0" time="0.4490895">
+        <testcase classname="src/utils/apiClient.test.ts" name="apiClient — happy path &gt; returns parsed JSON and attaches the Bearer token when present" time="0.2815625">
+        </testcase>
+        <testcase classname="src/utils/apiClient.test.ts" name="apiClient — happy path &gt; omits the Authorization header when no token is stored" time="0.0159211">
+        </testcase>
+        <testcase classname="src/utils/apiClient.test.ts" name="apiClient — happy path &gt; forwards method and body from options" time="0.0217541">
+        </testcase>
+        <testcase classname="src/utils/apiClient.test.ts" name="apiClient — error mapping &gt; maps 503 to SERVER_MAINTENANCE" time="0.024339">
+        </testcase>
+        <testcase classname="src/utils/apiClient.test.ts" name="apiClient — error mapping &gt; maps a network failure to SERVER_CONNECTION_FAILED" time="0.0531135">
+            <system-err>
+API call failed: TypeError: Failed to fetch
+    at D:/Dev/project/tech-radar/apps/web/src/utils/apiClient.test.ts:75:54
+    at file:///D:/Dev/project/tech-radar/apps/web/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///D:/Dev/project/tech-radar/apps/web/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///D:/Dev/project/tech-radar/apps/web/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (&lt;anonymous&gt;)
+    at runWithCancel (file:///D:/Dev/project/tech-radar/apps/web/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///D:/Dev/project/tech-radar/apps/web/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (&lt;anonymous&gt;)
+    at runWithTimeout (file:///D:/Dev/project/tech-radar/apps/web/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file:///D:/Dev/project/tech-radar/apps/web/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/utils/apiClient.test.ts" name="apiClient — error mapping &gt; surfaces the backend error message for other non-OK responses" time="0.01401">
+            <system-err>
+API call failed: ApiError: Email already exists
+    at apiClient (D:/Dev/project/tech-radar/apps/web/src/utils/apiClient.ts:116:19)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at D:/Dev/project/tech-radar/apps/web/src/utils/apiClient.test.ts:84:5
+    at file:///D:/Dev/project/tech-radar/apps/web/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  status: 400
+}
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/utils/apiClient.test.ts" name="apiClient — refresh-on-401 &gt; refreshes the token once, stores it, and retries the original request" time="0.0090393">
+        </testcase>
+        <testcase classname="src/utils/apiClient.test.ts" name="apiClient — refresh-on-401 &gt; logs out (clears storage, throws UNAUTHORIZED) when there is no refresh token" time="0.0111853">
+            <system-err>
+Session expired or unauthorized. Redirecting to login...
+API call failed: ApiError: UNAUTHORIZED
+    at apiClient (D:/Dev/project/tech-radar/apps/web/src/utils/apiClient.ts:105:23)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at D:/Dev/project/tech-radar/apps/web/src/utils/apiClient.test.ts:121:5
+    at file:///D:/Dev/project/tech-radar/apps/web/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  status: 401
+}
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/utils/apiClient.test.ts" name="apiClient — refresh-on-401 &gt; never attempts a refresh for /auth/* endpoints" time="0.0070367">
+            <system-err>
+Session expired or unauthorized. Redirecting to login...
+API call failed: ApiError: UNAUTHORIZED
+    at apiClient (D:/Dev/project/tech-radar/apps/web/src/utils/apiClient.ts:105:23)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5) {
+  status: 401
+}
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/utils/apiClient.test.ts" name="apiClient — refresh-on-401 &gt; single-flights concurrent 401s into one refresh call" time="0.0068194">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/utils/chatSession.test.ts" timestamp="2026-12-03T13:52:18.501Z" hostname="DinhHoang" tests="9" failures="0" errors="0" skipped="0" time="0.2567744">
+        <testcase classname="src/utils/chatSession.test.ts" name="normalizeSession &gt; returns null when neither session_id nor id is present" time="0.0283007">
+        </testcase>
+        <testcase classname="src/utils/chatSession.test.ts" name="normalizeSession &gt; prefers session_id over id, defaults title and created_at" time="0.0016035">
+        </testcase>
+        <testcase classname="src/utils/chatSession.test.ts" name="normalizeSession &gt; keeps an explicit title/created_at" time="0.0060593">
+        </testcase>
+        <testcase classname="src/utils/chatSession.test.ts" name="sortSessionsNewestFirst &gt; sorts descending by created_at" time="0.0100881">
+        </testcase>
+        <testcase classname="src/utils/chatSession.test.ts" name="normalizeSessions &gt; accepts either a bare array or a {data: [...]} payload" time="0.0143254">
+        </testcase>
+        <testcase classname="src/utils/chatSession.test.ts" name="normalizeSessions &gt; drops entries with no id and sorts the rest newest-first" time="0.0007426">
+        </testcase>
+        <testcase classname="src/utils/chatSession.test.ts" name="formatTime &gt; returns an empty string for a falsy input" time="0.0007593">
+        </testcase>
+        <testcase classname="src/utils/chatSession.test.ts" name="formatTime &gt; formats recent timestamps as relative time" time="0.0006255">
+        </testcase>
+        <testcase classname="src/utils/chatSession.test.ts" name="formatTime &gt; falls back to a locale date string for timestamps older than a day" time="0.1659462">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/utils/graphNormalize.test.ts" timestamp="2026-12-03T13:52:18.507Z" hostname="DinhHoang" tests="7" failures="0" errors="0" skipped="0" time="0.0134893">
+        <testcase classname="src/utils/graphNormalize.test.ts" name="normalizeGraphNodes &gt; returns [] for missing/empty input" time="0.0052611">
+        </testcase>
+        <testcase classname="src/utils/graphNormalize.test.ts" name="normalizeGraphNodes &gt; prefers properties.name/title for label, falls back through keyword/name/id" time="0.0017953">
+        </testcase>
+        <testcase classname="src/utils/graphNormalize.test.ts" name="normalizeGraphNodes &gt; lowercases type, preferring the first Neo4j label over type/category" time="0.0007091">
+        </testcase>
+        <testcase classname="src/utils/graphNormalize.test.ts" name="normalizeGraphNodes &gt; defaults type to technology when nothing is provided" time="0.0004706">
+        </testcase>
+        <testcase classname="src/utils/graphNormalize.test.ts" name="normalizeGraphLinks &gt; returns [] for missing/empty input" time="0.0006335">
+        </testcase>
+        <testcase classname="src/utils/graphNormalize.test.ts" name="normalizeGraphLinks &gt; maps source/target through source_id/from and target_id/to fallbacks" time="0.0006811">
+        </testcase>
+        <testcase classname="src/utils/graphNormalize.test.ts" name="normalizeGraphLinks &gt; uppercases type, falling back through relation before defaulting to RELATED_TO" time="0.0004631">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/admin/LiveMetricsPanel.test.tsx" timestamp="2026-12-03T13:52:18.511Z" hostname="DinhHoang" tests="7" failures="0" errors="0" skipped="0" time="1.1822126">
+        <testcase classname="src/components/admin/LiveMetricsPanel.test.tsx" name="LiveMetricsPanel &gt; shows placeholders and a connecting badge before the first snapshot arrives" time="0.2176852">
+            <system-err>
+An update to LiveMetricsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/admin/LiveMetricsPanel.test.tsx" name="LiveMetricsPanel &gt; renders all metrics and flips to LIVE once the first snapshot arrives" time="0.1756798">
+            <system-err>
+An update to LiveMetricsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/admin/LiveMetricsPanel.test.tsx" name="LiveMetricsPanel &gt; shows a pulsing &quot;Đang xử lý&quot; state and no last-run caption while the radar rebuild is running" time="0.042887">
+            <system-err>
+An update to LiveMetricsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/admin/LiveMetricsPanel.test.tsx" name="LiveMetricsPanel &gt; highlights the pending-reports tile and navigates to /admin/reports on click" time="0.5571732">
+        </testcase>
+        <testcase classname="src/components/admin/LiveMetricsPanel.test.tsx" name="LiveMetricsPanel &gt; shows the pipeline as errored (with a pulsing red pill) and calls onOpenPipelineTab on click" time="0.0999353">
+        </testcase>
+        <testcase classname="src/components/admin/LiveMetricsPanel.test.tsx" name="LiveMetricsPanel &gt; drops back to the connecting badge when the stream errors" time="0.0458182">
+            <system-err>
+An update to LiveMetricsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/admin/LiveMetricsPanel.test.tsx" name="LiveMetricsPanel &gt; closes the SSE connection on unmount" time="0.0271363">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/admin/SocialTab.test.tsx" timestamp="2026-12-03T13:52:18.516Z" hostname="DinhHoang" tests="4" failures="0" errors="0" skipped="0" time="0.5811341">
+        <testcase classname="src/components/admin/SocialTab.test.tsx" name="SocialTab &gt; renders every stat card value" time="0.1467528">
+        </testcase>
+        <testcase classname="src/components/admin/SocialTab.test.tsx" name="SocialTab &gt; shows the pending-reports card as a quiet 0 when there is nothing to review" time="0.0208232">
+        </testcase>
+        <testcase classname="src/components/admin/SocialTab.test.tsx" name="SocialTab &gt; highlights pending reports and navigates to /admin/reports on click" time="0.3769952">
+        </testcase>
+        <testcase classname="src/components/admin/SocialTab.test.tsx" name="SocialTab &gt; shows an empty-state message when there are no top posters" time="0.0259475">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/admin/StatCard.test.tsx" timestamp="2026-12-03T13:52:18.519Z" hostname="DinhHoang" tests="4" failures="0" errors="0" skipped="0" time="0.7545221">
+        <testcase classname="src/components/admin/StatCard.test.tsx" name="StatCard &gt; renders icon, label, value and caption" time="0.1264118">
+        </testcase>
+        <testcase classname="src/components/admin/StatCard.test.tsx" name="StatCard &gt; renders as a plain (non-interactive) card by default" time="0.0249566">
+        </testcase>
+        <testcase classname="src/components/admin/StatCard.test.tsx" name="StatCard &gt; renders as a clickable button and fires onClick, when onClick is provided" time="0.5662033">
+        </testcase>
+        <testcase classname="src/components/admin/StatCard.test.tsx" name="StatCard &gt; applies the requested accent class, defaulting to primary" time="0.0236628">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/chat/ChatMessageBubble.test.tsx" timestamp="2026-12-03T13:52:18.521Z" hostname="DinhHoang" tests="6" failures="0" errors="0" skipped="0" time="0.3224846">
+        <testcase classname="src/components/chat/ChatMessageBubble.test.tsx" name="ChatMessageBubble &gt; shows the thinking dots (not an empty bubble) while streaming with no text yet" time="0.1224174">
+        </testcase>
+        <testcase classname="src/components/chat/ChatMessageBubble.test.tsx" name="ChatMessageBubble &gt; shows the streamed text with a blinking cursor once tokens start arriving" time="0.0808088">
+        </testcase>
+        <testcase classname="src/components/chat/ChatMessageBubble.test.tsx" name="ChatMessageBubble &gt; shows the finished text with no cursor once streaming ends" time="0.0329532">
+        </testcase>
+        <testcase classname="src/components/chat/ChatMessageBubble.test.tsx" name="ChatMessageBubble &gt; shows the thinking dots for the entire duration of an Agent-mode reply (no incremental text)" time="0.0128804">
+        </testcase>
+        <testcase classname="src/components/chat/ChatMessageBubble.test.tsx" name="ChatMessageBubble &gt; renders a user avatar (not a bot avatar) for user messages" time="0.0248041">
+        </testcase>
+        <testcase classname="src/components/chat/ChatMessageBubble.test.tsx" name="ChatMessageBubble &gt; renders agent steps when present" time="0.033863">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/social/PostComposer.test.tsx" timestamp="2026-12-03T13:52:18.526Z" hostname="DinhHoang" tests="4" failures="0" errors="0" skipped="0" time="1.9135721">
+        <testcase classname="src/components/social/PostComposer.test.tsx" name="PostComposer &gt; disables submit until there is non-whitespace content" time="1.0718357">
+        </testcase>
+        <testcase classname="src/components/social/PostComposer.test.tsx" name="PostComposer &gt; posts trimmed content and reports the new post via onPosted, then clears the composer" time="0.438037">
+        </testcase>
+        <testcase classname="src/components/social/PostComposer.test.tsx" name="PostComposer &gt; shows an error toast and keeps the draft when createPost fails" time="0.3044226">
+        </testcase>
+        <testcase classname="src/components/social/PostComposer.test.tsx" name="PostComposer &gt; rejects selecting more than 4 images at once" time="0.0901755">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/admin/AdminKgReview.test.tsx" timestamp="2026-12-03T13:52:18.529Z" hostname="DinhHoang" tests="7" failures="0" errors="0" skipped="0" time="2.1159731">
+        <testcase classname="src/pages/admin/AdminKgReview.test.tsx" name="AdminKgReview &gt; renders pending Technology alias pairs with the LLM reasoning" time="0.3224625">
+        </testcase>
+        <testcase classname="src/pages/admin/AdminKgReview.test.tsx" name="AdminKgReview &gt; shows the empty state once the queue has nothing pending" time="0.04971">
+        </testcase>
+        <testcase classname="src/pages/admin/AdminKgReview.test.tsx" name="AdminKgReview &gt; approving a pair merges the duplicate into the LLM-suggested canonical (name_b) by default" time="0.8762464">
+        </testcase>
+        <testcase classname="src/pages/admin/AdminKgReview.test.tsx" name="AdminKgReview &gt; picking the other name flips the canonical direction before approving" time="0.3109678">
+        </testcase>
+        <testcase classname="src/pages/admin/AdminKgReview.test.tsx" name="AdminKgReview &gt; rejecting a pair keeps both names and removes the item from the queue" time="0.1854245">
+        </testcase>
+        <testcase classname="src/pages/admin/AdminKgReview.test.tsx" name="AdminKgReview &gt; switching to the Company tab lazily detects near-duplicate groups" time="0.0973803">
+        </testcase>
+        <testcase classname="src/pages/admin/AdminKgReview.test.tsx" name="AdminKgReview &gt; merging a company group merges every non-canonical company into the selected one" time="0.258791">
+        </testcase>
+    </testsuite>
+</testsuites>

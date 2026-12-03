@@ -1,0 +1,7 @@
+suite,classification,environment,total,passed,failed,skipped,errors,duration_seconds,report,status
+data-platform,mocked unit tests,"isolated Docker; no network; read-only root filesystem",98,98,0,0,0,1.06,raw-test-reports/data-platform-junit.xml,EXECUTED
+ml-clustering,"unit/API plus small offline algorithm tests","baseline: isolated Docker; post-fix: no network; read-only root filesystem; 640 MiB memory cap",84,84,0,0,0,5.544,raw-test-reports/ml-clustering-post-fix-junit.xml,POST_FIX_PASS
+web,"Vitest component/hook utility tests","host Node.js; local mocks; no service started",97,97,0,0,0,10.987,raw-test-reports/web-post-fix-junit.xml,POST_FIX_PASS
+ai-rag-core,"unit suite; includes real model embedding test","isolated Docker image derived from refreshed image; network disabled; 3 GiB memory cap",97,93,4,0,0,173.542,raw-test-reports/ai-rag-core-junit.xml,EXECUTED_BASELINE_FAILURES
+java-backend,"unit tests excluding *IntegrationTest; full Testcontainers suite attempted","Maven 3.9.9 in Docker; Java 21; disposable Testcontainers; TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal",1249,1235,0,7,7,,"UNIT_ERRORS; INTEGRATION_BLOCKED"
+python-ruff,"ruff check . and ruff format --check .","CI-pinned Ruff 0.9.9; host Python 3.12.10",0,0,39,0,0,,"EXECUTED_FAILURES"

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "status": "FINGERPRINTED",
+  "snapshot_type": "component_checksums_only_not_restorable",
+  "corpus_id": "rag-corpus-2026-12-04-c480c37bf2ade518",
+  "started_at": "2026-12-03T18:29:40.505868+00:00",
+  "completed_at": "2026-12-03T18:29:51.182753+00:00",
+  "collection_consistency": "PostgreSQL tables share one REPEATABLE READ READ ONLY transaction; Neo4j components share one read transaction; no cross-database atomic snapshot guarantee.",
+  "write_operations": 0,
+  "provider_api_calls": 0,
+  "api_cost_usd": 0,
+  "components": {
+    "postgres_articles": {
+      "row_count": 4266,
+      "sha256": "bd7e614a0be21bbe21db1e73db99c3b443ffa0b5af808f31b8b3ed909006930e"
+    },
+    "postgres_jobs": {
+      "row_count": 947,
+      "sha256": "caa85e9d20e227b083f13a607c9a826e657425c6c6ebdcccdb078c55268838b1"
+    },
+    "postgres_analytics": {
+      "row_count": 2039,
+      "sha256": "9182db36f6a57d218ac9752d5b966e898416dbf3d796eb74d2a587beb6a11f28"
+    },
+    "neo4j_article_embeddings": {
+      "row_count": 4314,
+      "sha256": "f3d9d411fba12cc9f4ec8beca8995bdff9413a1457574b1a0ba986bc2f7153f8"
+    },
+    "neo4j_articles": {
+      "row_count": 4314,
+      "sha256": "fb50b756ed8caa790e36adb49501276f8f4608ce8bca4b66c92e263705e07060"
+    },
+    "neo4j_companies": {
+      "row_count": 424,
+      "sha256": "ae4a4bcd76f3fa6d9f7b8b19e6b952f736309c36e7b8fa490420d97f4a3cc513"
+    },
+    "neo4j_jobs": {
+      "row_count": 860,
+      "sha256": "e6c37840c87adc10084e76e099aad79da07cede496b5933e03129e2b4723b14a"
+    },
+    "neo4j_relationships": {
+      "row_count": 19142,
+      "sha256": "c0dc6a7be35c6038d7f037c1253393ab78f9e7bd057e418510c4d0535b47f9d0"
+    },
+    "neo4j_vector_index_metadata": {
+      "row_count": 9,
+      "sha256": "82196351f1675b33991ba6345815d338054a9ff477e2553bab6f88b386a96a41"
+    }
+  },
+  "corpus_fingerprint_sha256": "c480c37bf2ade518a9e1ac0a5a37e07cf2d7a14939ce90ac20212d0b9a495b61",
+  "input_checksums": {
+    "benchmark_60": {
+      "path": "research-export\\scientific-experiments\\EXP-02\\rag_benchmark.jsonl",
+      "sha256": "706aa24e82bb2ecee7274bb42c6a480c95989bd83d0dbad5fe0daf2750bc65da"
+    },
+    "development_split_12": {
+      "path": "research-export\\scientific-experiments\\EXP-02\\development_set.jsonl",
+      "sha256": "43ea5894cc9964de5854ccf95c1d762d7b304381ef3e4d30b17bd373dbbdb27c"
+    },
+    "held_out_split_48": {
+      "path": "research-export\\scientific-experiments\\EXP-02\\test_set.jsonl",
+      "sha256": "66009471ec721fd2540d15f64d48251695ecfadd9f87660c3720dfddd270e3b8"
+    },
+    "pilot_ground_truth_6": {
+      "path": "research-export\\scientific-experiments\\checkpoint-3\\PILOT-GROUND-TRUTH.jsonl",
+      "sha256": "ee42b1bfc59d9eba3b91b92b4c89ea008d005428b05125c978851da2405f916e"
+    },
+    "prompt_builder": {
+      "path": "services\\ai-rag-core\\app\\core\\prompt_builder.py",
+      "sha256": "c75767037eb05ac3cfa8e894071bd7a59f88e7fe0bf1de5f9430e77781b0be39"
+    },
+    "variant_configuration": {
+      "path": "research-export\\scientific-experiments\\checkpoint-3\\VARIANT-CONFIGS.json",
+      "sha256": "c476ad8c0a65a2792621897de01d97ae34b60ef3bfa050d2f26cd8e0622b3005"
+    },
+    "runner_core": {
+      "path": "research-export\\scientific-experiments\\checkpoint-3\\runner_core.py",
+      "sha256": "c0b1bc7d69833952e0e563c5e16aad4d6b5eff0ee42dbd71397cb6a2b0ec942f"
+    },
+    "pilot_runner": {
+      "path": "research-export\\scientific-experiments\\checkpoint-3\\run_rag_pilot_v2.py",
+      "sha256": "1c40c065d948e1d368f421bf816f632c4b0135625e48de33d8a1cf59b7e9c4a1"
+    },
+    "fingerprint_tool": {
+      "path": "research-export\\scientific-experiments\\checkpoint-3\\fingerprint_corpus.py",
+      "sha256": "a4164e3a5d0c06237e1960ed9ec55f3ca3d14ca09f1fa9fa86c687dfe05eeb54"
+    },
+    "offline_test_code": {
+      "path": "research-export\\scientific-experiments\\checkpoint-3\\tests\\test_runner_core.py",
+      "sha256": "cc6d61a4b86edd596b6430aea44849720170949ad5893f1e50d943a4d572b2da"
+    }
+  },
+  "vector_index_metadata_checksum": "82196351f1675b33991ba6345815d338054a9ff477e2553bab6f88b386a96a41",
+  "recoverability": "The checksum manifest cannot restore rows or embeddings. Raw export/snapshot was not written.",
+  "sensitive_data_policy": "Rows were streamed through memory for hashing only; no row payloads, descriptions, URLs, embedding vectors, or credentials are written to this artifact."
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "orchestrator": "runner_core.run_rows + run_rag_pilot_v2._build_retriever",
+  "sequential_generation": true,
+  "concurrency": 1,
+  "max_generation_rows": 36,
+  "variants": [
+    {"name": "A", "selector": false, "vector": true, "graph": false, "sql": false, "expansion": false, "unified_rerank": false},
+    {"name": "B", "selector": false, "vector": false, "graph": true, "sql": false, "expansion": false, "unified_rerank": false},
+    {"name": "C", "selector": false, "vector": true, "graph": true, "sql": true, "expansion": false, "unified_rerank": false},
+    {"name": "D", "selector": true, "vector": true, "graph": "selector", "sql": "selector", "expansion": false, "unified_rerank": false},
+    {"name": "E", "selector": true, "vector": true, "graph": "selector", "sql": "selector", "expansion": true, "unified_rerank": false},
+    {"name": "F", "selector": true, "vector": true, "graph": "selector", "sql": "selector", "expansion": true, "unified_rerank": true}
+  ],
+  "controls": {
+    "A_B_never_call_adaptive_selector": true,
+    "C_is_fixed_all_retrieval_comparator": true,
+    "C_uses_shared_v2_orchestrator": true,
+    "D_E_F_share_adaptive_selector": true,
+    "only_declared_variables_change": true,
+    "temperature": "provider default; not changed between variants",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 1024,
+    "retry_limit": 0
+  }
+}

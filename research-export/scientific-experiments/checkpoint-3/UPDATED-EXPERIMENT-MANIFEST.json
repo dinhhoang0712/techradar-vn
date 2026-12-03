@@ -1,0 +1,87 @@
+{
+  "schema_version": 3,
+  "checkpoint": "3",
+  "prepared_at": "2026-12-04",
+  "timezone": "Asia/Saigon",
+  "reviewed_checkpoint_2_commit": "8678b38421e658d368539d4a573997a52c96b8da",
+  "implementation_commit": null,
+  "source_scope": "research-export/scientific-experiments/checkpoint-3",
+  "experiments": {
+    "EXP-02": {
+      "candidate_count": 60,
+      "development_count": 12,
+      "held_out_count": 48,
+      "split_changed": false,
+      "source_dataset_overwritten": false
+    },
+    "EXP-03": {
+      "runner": "checkpoint-3/run_rag_pilot_v2.py",
+      "runner_core": "checkpoint-3/runner_core.py",
+      "status": "IMPLEMENTED_OFFLINE_VALIDATED_PILOT_LOCKED",
+      "planned_pilot_generation_rows": 36,
+      "pilot_rows_run": 0,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "api_budget_usd": 0,
+      "provider_api_calls": 0
+    }
+  },
+  "ground_truth": {
+    "pilot_question_count": 6,
+    "machine_verified_pending_human_review": 6,
+    "human_reviewed": 0,
+    "status": "HUMAN_REVIEW_REQUIRED",
+    "artifact": "PILOT-GROUND-TRUTH.jsonl"
+  },
+  "corpus": {
+    "status": "FINGERPRINTED_NOT_FROZEN",
+    "corpus_id": "rag-corpus-2026-12-04-c480c37bf2ade518",
+    "sha256": "c480c37bf2ade518a9e1ac0a5a37e07cf2d7a14939ce90ac20212d0b9a495b61",
+    "restorable_snapshot": false,
+    "cross_database_atomicity": false,
+    "checksums": "CORPUS-CHECKSUMS.json",
+    "manifest": "CORPUS-MANIFEST.json"
+  },
+  "offline_validation": {
+    "command": "python run_offline_tests.py",
+    "tests": 35,
+    "passed": 35,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 1.984151,
+    "network_calls": 0,
+    "api_key_used": false,
+    "raw_junit": "OFFLINE-TEST-RESULTS.xml",
+    "raw_json": "OFFLINE-TEST-RESULTS.json",
+    "summary_csv": "OFFLINE-TEST-SUMMARY.csv",
+    "resume_results": "RESUME-TEST-RESULTS.json"
+  },
+  "static_validation": {
+    "command": "python -m py_compile runner_core.py run_rag_pilot_v2.py fingerprint_corpus.py run_offline_tests.py tests/test_runner_core.py",
+    "result": "passed"
+  },
+  "safety_counters": {
+    "provider_api_calls": 0,
+    "api_cost_usd": 0,
+    "production_database_writes": 0,
+    "crawler_or_etl_runs": 0,
+    "retraining_runs": 0,
+    "full_benchmark_runs": 0,
+    "ragas_runs": 0,
+    "clustering_fits_or_grid_searches": 0
+  },
+  "free_tier_configuration": {
+    "provider": "groq",
+    "plan_required": "free",
+    "model": "openai/gpt-oss-120b",
+    "api_budget_usd": 0,
+    "concurrency": 1,
+    "retries": 0,
+    "reasoning_effort": "low",
+    "completion_token_cap": 1024,
+    "api_calls_enabled": false,
+    "account_limits_verified": false,
+    "pilot_approved": false
+  },
+  "approval_state": "PENDING_HUMAN_GROUND_TRUTH_REVIEW_AND_OPERATOR_FREE_PLAN_LIMITS_CONFIRMATION"
+}

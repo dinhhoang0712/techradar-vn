@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "manifest_status": "FINGERPRINTED_NOT_FROZEN",
+  "corpus_id": "rag-corpus-2026-12-04-c480c37bf2ade518",
+  "fingerprint_sha256": "c480c37bf2ade518a9e1ac0a5a37e07cf2d7a14939ce90ac20212d0b9a495b61",
+  "checksums_artifact": "CORPUS-CHECKSUMS.json",
+  "recoverable_snapshot": false,
+  "reason": "Only deterministic checksums/counts were persisted; no raw corpus snapshot is stored.",
+  "database_mutations": false,
+  "provider_api_calls": 0,
+  "api_cost_usd": 0,
+  "observed_at": "2026-12-03T18:29:51.182753+00:00",
+  "cross_database_atomicity": false
+}

@@ -1,0 +1,95 @@
+{
+  "audit_at_utc": "2026-12-03T13:14:13+00:00",
+  "commit": "d0f1fae8ceb0d0f63b3fdf36955d6adb1b8b8b19",
+  "snapshot_tag": "2026-12-03-1135",
+  "health": {
+    "status": "ok",
+    "data_available": true,
+    "snapshot_tag": "2026-12-03-1135",
+    "requested_snapshot_tag": "latest",
+    "artifact_source": "minio",
+    "n_techs_total": 167,
+    "n_clustered": 117,
+    "n_noise": 50,
+    "n_clusters": 12
+  },
+  "minio_objects": {
+    "ml-clustering/latest.json": {
+      "exists": true,
+      "size_bytes": 76,
+      "last_modified": "2026-12-03T04:43:41+00:00",
+      "etag": "8894ae00d83ec4eadd29beb534f35117"
+    },
+    "ml-clustering/models/2026-12-03-1135/best_labels.parquet": {
+      "exists": true,
+      "size_bytes": 5941,
+      "last_modified": "2026-12-03T04:40:37+00:00",
+      "etag": "215b897f8ddde54d0ad1f39361752901"
+    },
+    "ml-clustering/raw/snapshot_2026-12-03-1135/technologies.parquet": {
+      "exists": true,
+      "size_bytes": 12510,
+      "last_modified": "2026-12-03T04:40:37+00:00",
+      "etag": "8034adf5911241f824b10aa052611a0f"
+    },
+    "ml-clustering/labels/2026-12-03-1135/cluster_labels.json": {
+      "exists": true,
+      "size_bytes": 9073,
+      "last_modified": "2026-12-03T05:36:19+00:00",
+      "etag": "f124bd471b8dc248928f64810905774b"
+    },
+    "ml-clustering/models/2026-12-03-1135/near_clusters.json": {
+      "exists": true,
+      "size_bytes": 12524,
+      "last_modified": "2026-12-03T04:40:37+00:00",
+      "etag": "9e9f39e5c1d0ca1d7d81ecd9ac419e35"
+    },
+    "ml-clustering/metrics/2026-12-03-1135/best_metrics.json": {
+      "exists": false
+    },
+    "ml-clustering/features/2026-12-03-1135/feature_meta.json": {
+      "exists": false
+    },
+    "ml-clustering/metrics/2026-12-03-1135/label_metrics.json": {
+      "exists": false
+    },
+    "ml-clustering/models/2026-12-03-1220/best_labels.parquet": {
+      "exists": false
+    },
+    "ml-clustering/raw/snapshot_2026-12-03-1220/technologies.parquet": {
+      "exists": false
+    },
+    "ml-clustering/labels/2026-12-03-1220/cluster_labels.json": {
+      "exists": false
+    }
+  },
+  "missing_minio_objects": [
+    "ml-clustering/metrics/2026-12-03-1135/best_metrics.json",
+    "ml-clustering/features/2026-12-03-1135/feature_meta.json",
+    "ml-clustering/metrics/2026-12-03-1135/label_metrics.json",
+    "ml-clustering/models/2026-12-03-1220/best_labels.parquet",
+    "ml-clustering/raw/snapshot_2026-12-03-1220/technologies.parquet",
+    "ml-clustering/labels/2026-12-03-1220/cluster_labels.json"
+  ],
+  "member_rows": 167,
+  "technology_source_rows": 381,
+  "cluster_count": 12,
+  "coherent_llm_labels": 9,
+  "mixed_noise_llm_labels": 3,
+  "membership_counts": {
+    "-1": 50,
+    "0": 12,
+    "1": 7,
+    "2": 9,
+    "3": 5,
+    "4": 11,
+    "5": 12,
+    "6": 13,
+    "7": 9,
+    "8": 12,
+    "9": 7,
+    "10": 12,
+    "11": 8
+  },
+  "clustering_registry_versions": 21
+}

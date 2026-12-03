@@ -1,0 +1,168 @@
+﻿tech_id,name,cluster_id,membership_probability,outlier_score,cluster_label,is_coherent
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:67,AI,1,1.0,0.0,Stack MLOps,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:44,Python,1,1.0,0.0,Stack MLOps,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:299,SQL,7,0.9907163860698617,0.009283613930138348,Ngăn Xếp AI & Dữ liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:192,AWS,2,0.9182021377758094,0.0817978622241906,Nền tảng DevOps Đám mây,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:69,Machine Learning,7,1.0,0.0,Ngăn Xếp AI & Dữ liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:498,CI/CD,1,1.0,0.0,Stack MLOps,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:309,Java,-1,0.0,0.14997333676110675,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:152,Docker,1,1.0,0.0,Stack MLOps,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:308,DevOps,1,1.0,0.0,Stack MLOps,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:835,Azure,2,0.9621437811500846,0.03785621884991537,Nền tảng DevOps Đám mây,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:297,Kubernetes,1,1.0,0.0,Stack MLOps,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:310,PostgreSQL,0,0.8887035895723926,0.11129641042760736,Ngăn Xếp Backend Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:294,GCP,2,0.9182021377758094,0.0817978622241906,Nền tảng DevOps Đám mây,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:42,JavaScript,5,1.0,0.0,Ngăn Xếp Web Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4522,English,-1,0.0,0.07390030577269217,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:841,MySQL,0,0.8887035895723926,0.11129641042760736,Ngăn Xếp Backend Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:854,Data Science,7,1.0,0.0,Ngăn Xếp AI & Dữ liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:149,React,5,1.0,0.0,Ngăn Xếp Web Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:270,Oracle,4,0.908587468543786,0.09141253145621397,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:43,Kafka,0,0.9050445228975919,0.09495547710240818,Ngăn Xếp Backend Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:596,Microservices,0,0.9050445228975919,0.09495547710240818,Ngăn Xếp Backend Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:38,TypeScript,5,0.9848411605212848,0.015158839478715205,Ngăn Xếp Web Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:156,LLM,7,0.9485928388149419,0.05140716118505811,Ngăn Xếp AI & Dữ liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:79,Claude,-1,0.0,0.24725111727435906,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:128,Cloud,2,1.0,0.0,Nền tảng DevOps Đám mây,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:182,Go,-1,0.0,0.0007117939021239157,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:82,Cybersecurity,10,0.8939948551448432,0.10600514485515676,Bảo mật doanh nghiệp,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:839,CSS,5,1.0,0.0,Ngăn Xếp Web Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:833,C#,-1,0.0,0.05687512758212266,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:83,Digital Transformation,-1,0.0,0.0773061105830064,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:478,C++,-1,0.0,0.09016531391968861,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:675,HTML,5,1.0,0.0,Ngăn Xếp Web Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:843,Terraform,2,0.9483820725055438,0.051617927494456164,Nền tảng DevOps Đám mây,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:834,.NET,-1,0.0,0.05687512758212266,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:830,Redis,0,0.9924457045978928,0.00755429540210717,Ngăn Xếp Backend Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:312,Spring,-1,0.0,0.14997333676110675,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:850,GitHub Actions,-1,0.0,0.07100242317535421,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:171,Android,6,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:842,Jenkins,1,1.0,0.0,Stack MLOps,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:109,GPT,-1,0.0,0.24725111727435906,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:154,MongoDB,0,1.0,0.0,Ngăn Xếp Backend Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4700,Project Management,9,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:313,Spring Boot,-1,0.0,0.14997333676110675,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:531,FastAPI,3,1.0,0.0,Ngăn Xếp Backend AI,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:836,NoSQL,0,0.9924457045978928,0.00755429540210717,Ngăn Xếp Backend Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:837,Node.js,0,1.0,0.0,Ngăn Xếp Backend Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:394,Security,10,0.9792331325503942,0.020766867449605726,Bảo mật doanh nghiệp,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:6401,AutoCAD,4,0.9777313702386037,0.022268629761396333,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:295,GitLab,2,1.0,0.0,Nền tảng DevOps Đám mây,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:838,Angular,5,0.9155152508726744,0.08448474912732556,Ngăn Xếp Web Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:133,Spark,8,0.8911103037708024,0.10888969622919764,Stack Kỹ Thuật Dữ Liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:140,PHP,5,1.0,0.0,Ngăn Xếp Web Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:468,API,-1,0.0,0.09093963078140675,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:595,Ansible,2,1.0,0.0,Nền tảng DevOps Đám mây,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:832,TensorFlow,7,0.9485928388149419,0.05140716118505811,Ngăn Xếp AI & Dữ liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:100,iOS,6,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:134,RabbitMQ,-1,0.0,0.032006824776441296,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:296,Grafana,2,1.0,0.0,Nền tảng DevOps Đám mây,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:298,Prometheus,2,1.0,0.0,Nền tảng DevOps Đám mây,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:846,Flutter,6,0.9216490517750519,0.07835094822494809,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:847,Next.js,-1,0.0,0.03613294635574858,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4487,Business Analysis,4,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:292,Airflow,8,0.8911103037708024,0.10888969622919764,Stack Kỹ Thuật Dữ Liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:449,Automation,4,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:849,gRPC,-1,0.0,0.0007117939021239157,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:851,Power BI,8,1.0,0.0,Stack Kỹ Thuật Dữ Liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:852,Tableau,8,1.0,0.0,Stack Kỹ Thuật Dữ Liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:1324,Kotlin,6,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4743,Linux,11,1.0,0.0,Kiến trúc mạng bảo mật,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:10,NLP,7,0.9485928388149419,0.05140716118505811,Ngăn Xếp AI & Dữ liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:68,Deep Learning,7,1.0,0.0,Ngăn Xếp AI & Dữ liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:530,Elasticsearch,-1,0.0,0.0007117939021239157,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:840,Vue,5,1.0,0.0,Ngăn Xếp Web Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4684,Tester,4,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:143,GraphQL,0,1.0,0.0,Ngăn Xếp Backend Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:233,Computer Vision,7,1.0,0.0,Ngăn Xếp AI & Dữ liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:1321,Rust,3,1.0,0.0,Ngăn Xếp Backend AI,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4670,Team Management,-1,0.0,0.07105054577198626,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4683,QA QC,4,0.9405718617528269,0.05942813824717303,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:103,IoT,-1,0.0,0.03029378058491614,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:343,Swift,6,0.7981657542869955,0.2018342457130045,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4640,Japanese,-1,0.0,0.022189687473789257,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4682,Database,-1,0.0,0.02078282602315155,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4676,Networking,11,1.0,0.0,Kiến trúc mạng bảo mật,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4787,Cisco,11,0.9540360124150186,0.045963987584981485,Kiến trúc mạng bảo mật,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:520,Risk Management,10,1.0,0.0,Bảo mật doanh nghiệp,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4860,Data Engineer,8,1.0,0.0,Stack Kỹ Thuật Dữ Liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4933,Leadership,-1,0.0,0.06296498044110475,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:301,dbt,8,1.0,0.0,Stack Kỹ Thuật Dữ Liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:1322,Flask,3,1.0,0.0,Ngăn Xếp Backend AI,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4540,Hadoop,7,1.0,0.0,Ngăn Xếp AI & Dữ liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:45,Django,3,1.0,0.0,Ngăn Xếp Backend AI,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:72,Gemini,-1,0.0,0.057764280798151886,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:243,Ruby,5,0.9199309868562235,0.0800690131437765,Ngăn Xếp Web Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:497,BigQuery,-1,0.0,0.04867928605006202,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4712,Git,-1,0.0,0.0617815942458242,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4811,DevSecOps,-1,0.0,0.019121113717489497,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:63,Software Architecture,-1,0.0,0.13931022030279536,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:147,jQuery,5,1.0,0.0,Ngăn Xếp Web Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:853,WebSocket,6,0.9052309249833509,0.09476907501664913,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:1783,NestJS,0,1.0,0.0,Ngăn Xếp Backend Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4677,System Admin,-1,0.0,0.01786301364730985,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4701,UI-UX,-1,0.0,0.022189687473789257,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4756,Scala,-1,0.0,0.010669638396170853,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4848,Embedded,-1,0.0,0.07879112993898423,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:81,Blockchain,-1,0.0,0.03029378058491614,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:176,Databricks,8,0.9093133778802456,0.09068662211975446,Stack Kỹ Thuật Dữ Liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:471,ERP,4,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:542,Cloud Security,10,1.0,0.0,Bảo mật doanh nghiệp,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:579,Rails,5,0.9199309868562235,0.0800690131437765,Ngăn Xếp Web Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4489,Product Owner,-1,0.0,0.024271781999508055,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4694,Bridge Engineer,-1,0.0,0.05343003048757005,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4699,Product Management,9,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4726,System Architecture,11,1.0,0.0,Kiến trúc mạng bảo mật,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4733,Design,-1,0.0,0.022189687473789257,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4789,Juniper,11,1.0,0.0,Kiến trúc mạng bảo mật,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:293,Flink,8,0.969698456430715,0.03030154356928502,Stack Kỹ Thuật Dữ Liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:360,Data Analysis,8,0.9309132482405613,0.06908675175943865,Stack Kỹ Thuật Dữ Liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4641,Japanese IT Communication,9,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4725,Solution Architecture,11,1.0,0.0,Kiến trúc mạng bảo mật,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4798,ISO 27001,10,1.0,0.0,Bảo mật doanh nghiệp,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4800,IT Governance,10,1.0,0.0,Bảo mật doanh nghiệp,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:5127,Mobile Apps,6,0.8672345314703926,0.13276546852960733,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:177,Snowflake,8,1.0,0.0,Stack Kỹ Thuật Dữ Liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4755,Fresher Accepted,-1,0.0,0.06714160418810355,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4795,Penetration Testing,10,0.9792331325503942,0.020766867449605726,Bảo mật doanh nghiệp,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4799,IT Audit,10,1.0,0.0,Bảo mật doanh nghiệp,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4853,Information Security,-1,0.0,0.05543978482585067,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:532,MLOps,-1,0.0,0.11160776183988703,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:845,Dart,6,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:2280,RPA,8,0.9093133778802456,0.09068662211975446,Stack Kỹ Thuật Dữ Liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4647,Fullstack,-1,0.0,0.14997333676110675,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4744,VMware,-1,0.0,0.12372550436216981,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4773,Firewall,11,0.9706752194724674,0.029324780527532655,Kiến trúc mạng bảo mật,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4774,SIEM,10,0.873772552761088,0.12622744723891205,Bảo mật doanh nghiệp,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4810,Application Security,-1,0.0,0.019121113717489497,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4924,Design Systems,-1,0.0,0.022189687473789257,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:5100,Playwright,-1,0.0,0.09093963078140675,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:5141,Quản Lý Dự Án,-1,0.0,0.024271781999508055,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:6396,F5,11,0.9540360124150186,0.045963987584981485,Kiến trúc mạng bảo mật,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:6397,Fortinet,-1,0.0,0.03707575461584117,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:76,Express,0,1.0,0.0,Ngăn Xếp Backend Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:138,Laravel,5,0.9332871500365982,0.06671284996340177,Ngăn Xếp Web Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:323,Troubleshooting,-1,0.0,0.0691792208647993,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:450,Customer Service,4,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:451,FinOps,4,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:535,Qdrant,3,1.0,0.0,Ngăn Xếp Backend AI,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:848,Nuxt,6,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:2778,Cassandra,0,1.0,0.0,Ngăn Xếp Backend Toàn Diện,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4762,CRM,4,0.9777313702386037,0.022268629761396333,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4763,Microsoft Dynamics 365,-1,0.0,0.02078282602315155,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4782,CompTIA Security+,10,0.9792331325503942,0.020766867449605726,Bảo mật doanh nghiệp,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4812,Incident Response,-1,0.0,0.019121113717489497,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4840,C language,9,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4875,Business Intelligence,-1,0.0,0.06481408904548716,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4900,Identity & Access Management,10,1.0,0.0,Bảo mật doanh nghiệp,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4985,Clean Architecture,6,0.8672345314703926,0.13276546852960733,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:4986,MVVM,6,0.8672345314703926,0.13276546852960733,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:5006,Embedded C,9,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:5069,Selenium,4,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:5140,Công Nghệ Thông Tin,-1,0.0,0.024271781999508055,Noise,
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:5190,JSON,6,0.8672345314703926,0.13276546852960733,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:5193,Wordpress,6,0.7961884076832937,0.20381159231670634,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:5203,ETL,8,0.7348079245683544,0.2651920754316456,Stack Kỹ Thuật Dữ Liệu,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:5661,Adobe,9,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:6395,Checkpoint,10,0.8752795513529504,0.12472044864704952,Bảo mật doanh nghiệp,True
+4:afe4fd31-f324-452a-8a48-3d41c7b70b94:6400,Mastercam,9,1.0,0.0,Cụm Hỗn Hợp / Nhiễu,False

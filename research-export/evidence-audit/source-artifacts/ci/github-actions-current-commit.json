@@ -1,0 +1,60 @@
+{
+  "source": "GitHub Actions REST API: repository workflow-runs and run-jobs endpoints",
+  "observation_date": "2026-12-03",
+  "head_sha": "d0f1fae8ceb0d0f63b3fdf36955d6adb1b8b8b19",
+  "runs": [
+    {
+      "workflow": "Data Platform CI",
+      "run_id": 47101205629,
+      "created_at_utc": "2026-12-03T11:59:33Z",
+      "status": "completed",
+      "conclusion": "success",
+      "job": "test",
+      "failed_step": null
+    },
+    {
+      "workflow": "AI RAG Core CI",
+      "run_id": 47101205613,
+      "created_at_utc": "2026-12-03T11:59:33Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "job": "test",
+      "failed_step": "Run tests"
+    },
+    {
+      "workflow": "Python Lint",
+      "run_id": 47101205640,
+      "created_at_utc": "2026-12-03T11:59:33Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "job": "lint",
+      "failed_step": "Ruff check"
+    },
+    {
+      "workflow": "ML Clustering CI",
+      "run_id": 47101205753,
+      "created_at_utc": "2026-12-03T11:59:33Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "job": "test",
+      "failed_step": "Run tests"
+    },
+    {
+      "workflow": "Backend CI",
+      "run_id": 47101205680,
+      "created_at_utc": "2026-12-03T11:59:33Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "job": "test",
+      "failed_step": "Run tests"
+    }
+  ],
+  "log_access": "Run log archive endpoints returned HTTP 403; test counts and underlying failure details are not available. Check-run annotations only showed process exit codes.",
+  "latest_prior_web_ci": {
+    "workflow": "Web CI",
+    "head_sha": "1e1b6c126265a816b6e388dff2bff083841cc0fc",
+    "created_at_utc": "2026-08-28T09:46:23Z",
+    "conclusion": "success",
+    "current_commit_run": "NOT_FOUND"
+  }
+}

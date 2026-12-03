@@ -1,0 +1,3 @@
+No source changes were applied in Checkpoint 2.
+
+Reason: the current runner has defects that require a dedicated, reviewable research-only patch, but this checkpoint's requested stop point requires draft evidence and runner validation, and the runner is not yet eligible for any execution. No production source or behavior was changed. Remediation requirements are enumerated in SOFTWARE-REMEDIATION.md and PILOT-RUNNER-VALIDATION.md.

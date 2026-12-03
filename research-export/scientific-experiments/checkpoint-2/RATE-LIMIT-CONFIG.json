@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "prepared_at": "2026-12-04",
+  "timezone": "Asia/Saigon",
+  "provider": "groq",
+  "plan_required": "free",
+  "model": "openai/gpt-oss-120b",
+  "api_budget_usd": 0,
+  "api_calls_enabled": false,
+  "fail_closed_until_account_limits_verified": true,
+  "public_free_plan_reference": {
+    "rpm": 30,
+    "rpd": 1000,
+    "tpm": 8000,
+    "tpd": 200000,
+    "source": "https://console.groq.com/docs/rate-limits",
+    "checked_at": "2026-12-04",
+    "scope": "Published Free Plan reference values; not account-verified"
+  },
+  "account_effective_limits": {
+    "plan_confirmed": null,
+    "rpm": null,
+    "rpd": null,
+    "tpm": null,
+    "tpd": null,
+    "itpm": null,
+    "otpm": null,
+    "remaining_requests": null,
+    "remaining_tokens": null,
+    "reset_requests": null,
+    "reset_tokens": null,
+    "retry_after_seconds": null,
+    "verified_at": null,
+    "verification_method": "Not verified; no API/account access performed"
+  },
+  "scheduler": {
+    "concurrency": 1,
+    "requests_per_minute_ceiling": 1,
+    "requests_per_day_ceiling": 0,
+    "tokens_per_minute_ceiling": 0,
+    "tokens_per_day_ceiling": 0,
+    "note": "No API requests are enabled. After approved account verification, update local ceilings to the minimum of actual account values and the public reference; retain concurrency=1."
+  },
+  "response_headers_to_capture": [
+    "retry-after",
+    "x-ratelimit-limit-requests",
+    "x-ratelimit-limit-tokens",
+    "x-ratelimit-remaining-requests",
+    "x-ratelimit-remaining-tokens",
+    "x-ratelimit-reset-requests",
+    "x-ratelimit-reset-tokens"
+  ],
+  "header_semantics": {
+    "requests": "Groq documents these request headers as requests per day (RPD)",
+    "tokens": "Groq documents these token headers as tokens per minute (TPM)",
+    "retry_after": "Capture when returned with HTTP 429; stop until reset rather than retrying around quota"
+  },
+  "stop_on": [
+    "HTTP 401",
+    "HTTP 403",
+    "HTTP 429",
+    "Retry-After present",
+    "remaining quota unknown",
+    "account plan not confirmed Free",
+    "empty completion content",
+    "model or experiment fingerprint mismatch"
+  ],
+  "credential_policy": {
+    "source": "Ignored local .env only",
+    "never_log_or_export": true,
+    "previously_chat_exposed_key": "Treat as compromised and rotate at provider; do not reuse",
+    "request_new_key_from_user": false,
+    "multi_key_quota_circumvention": false
+  }
+}

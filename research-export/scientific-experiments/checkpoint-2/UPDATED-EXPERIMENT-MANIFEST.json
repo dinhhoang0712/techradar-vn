@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "checkpoint": "2",
+  "prepared_at": "2026-12-04",
+  "timezone": "Asia/Saigon",
+  "source_baseline_commit": "0fb1bc7f4786c7c094869442f9a643dbe8c280c2",
+  "export_changes_commit": null,
+  "working_tree_changes_in_scope": true,
+  "api_budget_usd": 0,
+  "api_calls_made_this_checkpoint": 0,
+  "api_calls_enabled": false,
+  "provider_policy": {
+    "provider": "groq",
+    "plan": "free_only",
+    "model": "openai/gpt-oss-120b",
+    "public_catalog_listed": true,
+    "account_availability_verified": false,
+    "provider_fallback": false
+  },
+  "benchmark_design": {
+    "candidate_questions": 60,
+    "development_questions": 12,
+    "held_out_questions": 48,
+    "categories": 6,
+    "variants": ["A", "B", "C", "D", "E", "F"],
+    "primary_repeats": 1,
+    "status": "DESIGN_PRESERVED_GROUND_TRUTH_DRAFT"
+  },
+  "checkpoint_state": "PREPARATION_INCOMPLETE_PENDING_HUMAN_REVIEW_AND_RUNNER_REMEDIATION",
+  "ground_truth": {
+    "human_reviewed_count": 0,
+    "machine_verified_pending_human_review_count": 0,
+    "draft_count": 60,
+    "note": "No rows were elevated to machine-verified because the evidence captured here is partial and/or not row-level sufficient."
+  },
+  "corpus_snapshot": {
+    "prior_label": "2026-12-03-1135",
+    "current_runtime_timestamp_observed": "2026-12-03T17:26:15.196805Z",
+    "snapshot_frozen": false,
+    "fingerprint": null,
+    "note": "The timestamp is the PostgreSQL server clock, one day behind the local checkpoint date. A frozen full corpus manifest was not established."
+  },
+  "experiment_status": {
+    "EXP-01": "PARTIAL; inherited baseline, no tests rerun",
+    "EXP-02": "DRAFT; evidence preparation only",
+    "EXP-03": "historical pilots preserved; new pilot not run",
+    "EXP-04": "NOT_RUN",
+    "EXP-05": "DESIGN_ONLY; no fit or grid search",
+    "EXP-06": "prior read-only audit; no new mutation"
+  },
+  "rate_limit_config": "RATE-LIMIT-CONFIG.json",
+  "resume_validation": "DESIGN_ONLY_NOT_EXECUTED",
+  "human_approval": "PENDING"
+}

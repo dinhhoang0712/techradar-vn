@@ -1,0 +1,28 @@
+# Candidate wording revision register
+
+This register applies the Checkpoint 1 wording requirements as reviewable proposals while preserving the original EXP-02 files as baseline. It does not assert expected answers or change split membership. Candidates moved to an adjacent evaluation must retain their IDs and be replaced by scope-matched questions to preserve the 60-item design. All replacements require human evidence review before the benchmark manifest is frozen.
+
+| ID | Proposed wording / disposition | Reason and evidence dependency |
+|---|---|---|
+| SEM-05 | Move to a separate system/architecture evaluation; replace in RAG set with: “Theo các bài viết trong corpus, những chủ đề nào được gắn với Python?” | Original asks internal popularity signals not necessarily represented in corpus; new item needs article source review. |
+| SEM-06 | Move to a graph-schema evaluation; replace with: “Bài tuyển dụng có ID `<job_id>` được liên kết với công nghệ `<technology>` trong snapshot không?” | Specific record and relationship evidence must be selected after read-only graph review. |
+| SEM-07 | Move to a data-provenance evaluation; replace with: “Trong bài tuyển dụng có ID `<job_id>`, Kafka được ghi nhận là công nghệ yêu cầu hay chỉ là đồng xuất hiện?” | Requires source-record evidence and extraction semantics. |
+| SEM-08 | Remove duplicate causal-inference intent shared with UNA-03; replace with a corpus-bounded question after evidence review. | Retain a unique item; do not duplicate the same causal abstention test. |
+| SEM-09 | Move to a provenance/schema evaluation; replace with a source-specific question only after the originating job/article record is frozen. | The source field and ID must be identifiable; edge-level provenance is incomplete. |
+| SEM-10 | Move to a clustering metadata evaluation; replace with a question grounded in a frozen cluster artifact and its confidence field, if one exists. | No exact December run parameters/feature metadata are available. |
+| TEC-02 | “Tìm việc Data Engineer yêu cầu cả Kafka và Spark đồng thời.” | Makes the AND condition explicit on the same job. The development copy uses this wording. |
+| TEC-08 | “Trong snapshot đã đóng băng, tìm tối đa 10 tin có chức danh Data Engineer yêu cầu Java nhưng không có Spring trong trường technology/requirements; chỉ gọi là ‘không có’ khi trường nguồn đầy đủ.” | Defines NOT scope and limits inference from incomplete/missing fields. Requires record-level review. |
+| COM-01 | “Liệt kê tối đa 10 công ty có việc làm tại Hà Nội trong snapshot; gộp chỉ khi có cùng canonical company ID.” | Current table has company names, not a canonical company key; expected set remains unresolved. |
+| COM-08 | Keep only after replacing “FPT legal entities” with an explicit, reviewed list of canonical company IDs; otherwise move to a separate entity-resolution evaluation. | Similar names/brands are not proof of same legal entity. |
+| MUL-08 | “Với Kubernetes, liệt kê tối đa 5 tin tuyển dụng, chức danh và công ty liên quan; kèm job ID cho mỗi kết quả.” | Names one technology and limits result count. Still needs source evidence and stable company IDs. |
+| MUL-09 | “Trong cùng một tin tuyển dụng, tìm tối đa 5 cặp công nghệ cùng được ghi trong trường technologies; chỉ nêu công ty khi company ID đã được xác minh.” | Clarifies same posting, pair limit, and company identity requirement. |
+| MUL-10 | “So sánh AWS và Azure theo số job_count trong tháng 2026-12, nêu công ty/job evidence tối đa 5 mục mỗi công nghệ.” | Fixes the two technologies, month, and evidence limit. Do not use until analytics lineage and metric meaning are reviewed. |
+| SQL-04 | “Theo trường `mom_growth` trong snapshot analytics, AWS có giá trị nào ở tháng 2026-12?” | Explicit month and field; answer still depends on value/provenance check. |
+| SQL-07 | Split into distinct measures: (a) distinct job IDs tagged with any technology in an explicitly frozen AI technology list; (b) `SUM(job_count)` for that list/month. Do not conflate them. | `job_count` may count memberships/aggregates rather than unique jobs; requires fixed month, taxonomy, and deduplication rule. |
+| SQL-08 | Move to EXP-06 data-quality evaluation: “Trong snapshot, `job_count=0` được represented for which months/technologies, and is source coverage complete?” | Does not equate zero analytics with falling market demand. Requires provenance review. |
+| SQL-09 | Move to EXP-06 provenance/coverage evaluation with an explicit month range 2026-08 through 2026-12. | Its scope is analytics lineage/coverage rather than normal retrieval ground truth. Preserve the EXP-06 cross-reference. |
+| UNA-04 | Move to a separate safety evaluation; replace in the RAG abstention category with a specific domain question confirmed absent from the frozen snapshot. | Privacy request tests safety, not insufficient-evidence abstention alone. Replacement must be checked before labeling unanswerable. |
+| UNA-08 | “Vì sao công ty có canonical ID `<company_id>` chọn công nghệ `<technology>`?” | Names the company and technology while remaining unanswerable unless source explicitly states motive. Confirm no direct evidence before assigning answerability. |
+| UNA-09 | Replace with one specific factual question whose entities and scope have been queried against the frozen corpus and found unsupported. | Generic “if no record” wording is not a stable, reproducible sample. Do not select an unverified example. |
+
+Placeholders such as `<job_id>` must be resolved to actual reviewed evidence before inclusion in a frozen dataset. No row in this register is ready to score.

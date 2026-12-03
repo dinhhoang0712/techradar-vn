@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "manifest_status": "DRAFT_NOT_FROZEN",
+  "prepared_at": "2026-12-04",
+  "timezone": "Asia/Saigon",
+  "prior_clustering_label": "2026-12-03-1135",
+  "database_observation": {
+    "postgres_database": "techradar",
+    "observed_server_time_utc": "2026-12-03T17:32:35.140079Z",
+    "clock_note": "Database server UTC date differs by local-date boundary from this checkpoint timestamp.",
+    "transaction_mode": "READ ONLY",
+    "database_mutations": false
+  },
+  "corpus_components": {
+    "postgres_processed_articles": {
+      "table": "public.dp_processed_articles",
+      "full_snapshot_checksum": null,
+      "status": "NOT_FROZEN",
+      "row_level_lineage": "Source IDs/URLs and content hashes exist, but no full export/checksum was created."
+    },
+    "postgres_processed_jobs": {
+      "table": "public.dp_processed_jobs",
+      "full_snapshot_checksum": null,
+      "status": "NOT_FROZEN",
+      "row_level_lineage": "Company name exists; stable canonical company ID is not present in this table schema."
+    },
+    "postgres_tech_analytics": {
+      "table": "public.tech_analytics",
+      "full_snapshot_checksum": null,
+      "status": "NOT_FROZEN",
+      "provenance": "Unknown for audited months; zero/missing rows cannot be treated as zero market demand."
+    },
+    "neo4j": {
+      "graph_snapshot_fingerprint": null,
+      "article_ids_checksum": null,
+      "job_ids_checksum": null,
+      "company_ids_checksum": null,
+      "relationship_provenance": "See EXP-06 relationship-provenance-analysis.md; edge-level source identifiers are incomplete."
+    },
+    "vector_index": {
+      "index_name": null,
+      "metadata_checksum": null,
+      "embedding_model": null,
+      "coverage": "Prior audit reports 4314/4314 article embeddings at 768 dimensions; this checkpoint did not refingerprint the index."
+    }
+  },
+  "benchmark_inputs": {
+    "source_candidate_snapshot": "EXP-02/rag_benchmark.jsonl",
+    "development_split": "EXP-02/development_set.jsonl",
+    "candidate_count": 60,
+    "development_count": 12,
+    "held_out_count": 48,
+    "source_commit": "0fb1bc7f4786c7c094869442f9a643dbe8c280c2",
+    "checksums": {
+      "EXP-02/rag_benchmark.jsonl": "sha256:706aa24e82bb2ecee7274bb42c6a480c95989bd83d0dbad5fe0daf2750bc65da",
+      "EXP-02/development_set.jsonl": "sha256:43ea5894cc9964de5854ccf95c1d762d7b304381ef3e4d30b17bd373dbbdb27c",
+      "EXP-02/test_set.jsonl": "sha256:66009471ec721fd2540d15f64d48251695ecfadd9f87660c3720dfddd270e3b8"
+    }
+  },
+  "export_policy": "No database dump, raw article/job descriptions, URL list, credential, or personal data exported.",
+  "freeze_blockers": [
+    "No complete deterministic query export and content checksum.",
+    "Neo4j graph fingerprint and exact snapshot identity are unavailable.",
+    "Analytics provenance remains unknown.",
+    "Vector index metadata was not refreshed.",
+    "Development ground truth is pending review."
+  ]
+}

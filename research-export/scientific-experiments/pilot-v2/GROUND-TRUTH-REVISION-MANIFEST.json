@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "revision": 2,
+  "question_ids": [
+    "SEM-01",
+    "TEC-01",
+    "COM-01",
+    "MUL-01",
+    "SQL-01",
+    "UNA-01"
+  ],
+  "questions_changed": false,
+  "rubrics_changed": true,
+  "source_path": "scientific-experiments\\checkpoint-3\\PILOT-GROUND-TRUTH.jsonl",
+  "source_sha256": "ee42b1bfc59d9eba3b91b92b4c89ea008d005428b05125c978851da2405f916e",
+  "revision_path": "PILOT-GROUND-TRUTH-REVISION.jsonl",
+  "revision_sha256": "eda725a92331b0cbecf92f7ba57f602e19122da2f490c897adb46f8f2a27b593",
+  "human_reviewed": 0,
+  "status": "MACHINE_VERIFIED_PENDING_HUMAN_REVIEW"
+}

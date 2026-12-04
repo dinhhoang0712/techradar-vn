@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "tests": 18,
+  "passed": 18,
+  "failed": 0,
+  "network_calls": 0,
+  "api_key_used": false,
+  "cases": [
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_atomic_persistence_leaves_no_temp_file",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_auth_failure_checkpoints_then_stops_without_retry",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_changed_candidate_set_rejects_resume_before_provider_call",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_changed_corpus_and_config_are_rejected",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_context_capture_redacts_pii_and_preserves_candidate_evidence",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_corpus_fingerprint_comes_from_actual_manifest_component_checksum",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_empty_output_checkpoints_then_stops",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_ground_truth_requires_answer_and_reviewed_evidence",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_interrupted_request_is_persisted_and_not_duplicated_on_resume",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_partial_in_progress_row_is_not_reissued",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_quota_exhaustion_stops_before_second_generation",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_rate_limit_failure_checkpoints_then_stops_without_retry",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_result_checksum_mismatch_is_rejected",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_retrieval_failure_is_checkpointed_without_provider_call",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_runtime_fingerprint_change_after_question_batch_checkpoints_and_stops",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_runtime_fingerprint_is_checked_before_resume_requests",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_runtime_vector_index_metadata_mismatch_is_rejected",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.PersistenceAndResumeTests.test_valid_nonempty_run_is_sequential_and_preserves_answer",
+      "status": "PASSED"
+    }
+  ]
+}

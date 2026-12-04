@@ -69,7 +69,9 @@ bundled), nên một `.env` kiểu cloud không thể làm hỏng kết nối. C
 | `JWT_SECRET` | (đổi khi prod) | Khoá ký JWT (≥ 256-bit cho production) |
 | `INTERNAL_API_TOKEN` | `techradar-internal-secret` | Shared secret `X-Internal-Auth` giữa gateway và ai-rag-core — **inject vào cả hai** |
 | `LLM_PROVIDER` | `openai` | `openai` \| `gemini` \| `groq` |
-| `OPENAI_API_KEY` / `GEMINI_API_KEY` / `GROQ_API_KEY` | rỗng | Thiếu thì stack vẫn chạy nhưng chat trả lời lỗi |
+| `LLM_API_KEY` | rỗng | Key dùng chung cho provider đang chọn |
+| `LLM_MODEL` | `gpt-6.2-sol` | Model dùng chung cho RAG, Tech Dedup và ML Clustering |
+| `LLM_MAX_OUTPUT_TOKENS` | `1024` | Giới hạn output-token dùng chung |
 | `CORS_ORIGINS` | `*` | CORS gateway |
 | `WEB_RESET_URL` | `http://localhost:5173/login` | Link trong email reset mật khẩu — **prod đổi thành domain frontend thật** |
 | `MAIL_HOST` / `MAIL_PORT` | `mailhog` / `1025` | SMTP server. Prod đổi sang SMTP thật (Gmail, SendGrid, SES...) |
@@ -80,7 +82,6 @@ bundled), nên một `.env` kiểu cloud không thể làm hỏng kết nối. C
 | `EMBED_SECRET` | `changeme` | Header `X-Embed-Secret` giữa crawler và `ai-rag-core` `/embed/trigger` |
 | `CRAWL_INTERVAL_HOURS` | `6` | Chu kỳ crawl khi bật profile `crawl` |
 | `RUN_JOBS_ON_START` | `false` | `true` = `data-platform` chạy ngay các job đồng bộ/rebuild thay vì đợi lịch đêm |
-| `TECH_DEDUP_LLM_PROVIDER` | `gemini` | `gemini` \| `openai` \| `groq` — provider riêng cho job gộp Technology trùng lặp |
 | `GITHUB_TOKEN` | rỗng | Cho GitHub crawler (tuỳ chọn) |
 | `GRAFANA_PASSWORD` | (đổi khi prod) | Mật khẩu admin Grafana, profile `observability` |
 | `MODEL_WARMUP` | — | Có tải sẵn model HuggingFace lúc container start hay lazy-load |

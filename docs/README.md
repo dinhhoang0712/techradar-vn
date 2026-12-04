@@ -199,9 +199,10 @@ PYTHON_ML_CLUSTERING_BASE_URL=http://ml-clustering:8001
 INTERNAL_API_TOKEN=techradar-internal-secret
 
 # AI Services
-OPENAI_API_KEY=your-key
-GEMINI_API_KEY=your-key
 LLM_PROVIDER=openai
+LLM_MODEL=gpt-6.2-sol
+LLM_API_KEY=your-provider-api-key
+LLM_MAX_OUTPUT_TOKENS=1024
 
 # Frontend (không thực sự dùng lúc runtime — apiClient.ts hard-code path tương đối /api/v1,
 # vite.config.ts hard-code dev-proxy target http://localhost:8080; biến này chỉ có ý nghĩa

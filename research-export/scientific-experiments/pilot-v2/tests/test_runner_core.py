@@ -2,10 +2,11 @@ from __future__ import annotations
 
 import json
 import asyncio
+import hashlib
 import tempfile
 import unittest
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, Mock
+from unittest.mock import AsyncMock, Mock, patch
 from pathlib import Path
 
 from runner_core import (
@@ -19,6 +20,7 @@ from runner_core import (
     StopRun,
     fingerprint_inputs,
     estimate_prompt_tokens,
+    estimate_prompt_input_tokens,
     is_semantic_abstention,
     sanitize,
     load_resume_state,
@@ -30,6 +32,11 @@ from runner_core import (
     validate_ground_truth,
 )
 import run_rag_pilot_v2 as pilot_adapter
+
+
+class WordTokenEncoding:
+    def encode(self, text, disallowed_special=()):
+        return text.split()
 
 
 def valid_config() -> dict:
@@ -165,6 +172,28 @@ class GateTests(unittest.TestCase):
         with self.assertRaises(GateError):
             validate_account_config(config)
 
+    def test_conservative_mode_accepts_unknown_account_tpd_without_fabricating_it(self):
+        raw = json.loads((Path(__file__).parents[1] / "RATE-LIMIT-CONFIG.json").read_text(encoding="utf-8"))
+        mapped = pilot_adapter._runtime_config(raw)
+        self.assertEqual(mapped["quota_mode"], "conservative_pilot")
+        self.assertEqual(mapped["limits"]["rpm"], 1)
+        self.assertIsNone(mapped["limits"]["tpd"])
+        self.assertIsNone(mapped["limits"]["remaining_tpd"])
+        validate_account_config(mapped)
+
+    def test_conservative_mode_requires_local_budget_and_rpm_ceiling(self):
+        config = valid_config()
+        config.update({"quota_mode": "conservative_pilot", "limits_page_verified": False})
+        config["limits"].update({
+            "rpm": 1, "tpd": None, "remaining_tpd": None,
+            "local_session_token_budget": 200000,
+        })
+        validate_account_config(config)
+        for key, value in (("rpm", 2), ("local_session_token_budget", 200001)):
+            invalid = {**config, "limits": config["limits"] | {key: value}}
+            with self.subTest(key=key), self.assertRaises(GateError):
+                validate_account_config(invalid)
+
     def test_unverified_model_availability_is_rejected(self):
         config = valid_config()
         config["model_available"] = False
@@ -212,14 +241,16 @@ class GateTests(unittest.TestCase):
         })
         raw["account_effective_limits"].update({
             "plan_confirmed": True, "limits_page_verified": True,
-            "rpm": 30, "rpd": 1000, "tpm": 8000, "tpd": 200000,
-            "remaining_requests": 10, "remaining_tpm": 8000, "remaining_tpd": 200000,
+            "rpm": None, "rpd": 1000, "tpm": 8000, "tpd": None,
+            "remaining_requests": 10, "remaining_tpm": 8000, "remaining_tpd": None,
+            "local_rpm_ceiling": 1, "local_session_token_budget": 50000,
         })
         mapped = pilot_adapter._runtime_config(raw)
         self.assertEqual(mapped["concurrency"], 1)
         validate_account_config(mapped)
         shipped = json.loads((Path(__file__).parents[1] / "RATE-LIMIT-CONFIG.json").read_text(encoding="utf-8"))
-        self.assertFalse(shipped["api_calls_enabled"])
+        self.assertTrue(shipped["api_calls_enabled"])
+        self.assertEqual(shipped["quota_mode"], "conservative_pilot")
 
 
 class ResponseAndQuotaTests(unittest.TestCase):
@@ -243,10 +274,25 @@ class ResponseAndQuotaTests(unittest.TestCase):
         response = ProviderResponse("Partial response", "length", {}, {})
         self.assertEqual(response.finish_reason, "length")
 
-    def test_multilingual_token_reservation_is_not_characters_divided_by_four(self):
+    def test_prompt_token_reservation_uses_encoding_and_harmony_headroom(self):
+        class FakeEncoding:
+            def encode(self, text, disallowed_special=()):
+                return text.split()
+
         text = "Việc làm kỹ sư AI tại Hà Nội"
         messages = [{"role": "user", "content": text}]
-        self.assertGreaterEqual(estimate_prompt_tokens(messages), len(text.encode("utf-8")) + 1024)
+        with patch("runner_core._prompt_token_encoding", return_value=FakeEncoding()):
+            estimate = estimate_prompt_tokens(messages)
+            input_estimate = estimate_prompt_input_tokens(messages)
+        expected_input = 1 + len(text.split()) + 3 + 128
+        expected = expected_input + MAX_COMPLETION_TOKENS
+        self.assertEqual(estimate, expected)
+        self.assertEqual(input_estimate, expected_input)
+
+    def test_prompt_token_reservation_fails_closed_without_tokenizer(self):
+        with patch("runner_core._prompt_token_encoding", side_effect=GateError("missing tokenizer")):
+            with self.assertRaises(GateError):
+                estimate_prompt_tokens([{"role": "user", "content": "hello"}])
 
     def test_context_sanitizer_redacts_credentials_before_provider_payload(self):
         cleaned = sanitize("mail a@example.com key gsk_abcdefghijklmnopqrstuv")
@@ -294,14 +340,54 @@ class ResponseAndQuotaTests(unittest.TestCase):
     def test_multiple_requests_obey_rpm_and_minute_boundary(self):
         now = [6000.0]
         limits = valid_config()["limits"] | {"rpm": 2, "rpd": 5, "remaining_requests": 5}
-        quota = QuotaTracker(limits, clock=lambda: now[0])
+        quota = QuotaTracker(
+            limits,
+            clock=lambda: now[0],
+            sleeper=lambda seconds: now.__setitem__(0, now[0] + seconds),
+        )
         quota.reserve(10)
         quota.reserve(10)
-        with self.assertRaises(StopRun):
-            quota.reserve(10)
-        now[0] += 61
         quota.reserve(10)
         self.assertEqual(quota.day_request_count, 3)
+
+    def test_remaining_tpm_refreshes_after_waiting_for_new_minute(self):
+        now = [59.0]
+        limits = valid_config()["limits"] | {
+            "rpm": 1,
+            "tpm": 1000,
+            "remaining_tpm": 800,
+            "remaining_requests": 5,
+        }
+        quota = QuotaTracker(
+            limits,
+            clock=lambda: now[0],
+            sleeper=lambda seconds: now.__setitem__(0, now[0] + seconds),
+        )
+        quota.reserve(700)
+        quota.remaining_tpm = 100
+        quota.reserve(700)
+        self.assertEqual(now[0], 119.1)
+        self.assertEqual(quota.remaining_tpm, 1000)
+
+    def test_unknown_tpd_uses_local_session_budget_and_stays_unknown(self):
+        now = [6000.0]
+        limits = {
+            "rpm": 1, "rpd": 1000, "tpm": 8000, "tpd": None,
+            "remaining_requests": 999, "remaining_tpm": 7401, "remaining_tpd": None,
+            "local_session_token_budget": 100,
+        }
+        quota = QuotaTracker(
+            limits,
+            clock=lambda: now[0],
+            sleeper=lambda seconds: now.__setitem__(0, now[0] + seconds),
+        )
+        quota.reserve(60)
+        quota.record_response({}, {"estimated_tokens": 60, "total_tokens": 25})
+        self.assertIsNone(quota.remaining_tpd)
+        self.assertEqual(quota.local_session_tokens_used, 25)
+        quota.reserve(60)
+        with self.assertRaises(StopRun):
+            quota.reserve(16)
 
     def test_quota_exhaustion_prevents_request_reservation(self):
         limits = valid_config()["limits"] | {"remaining_requests": 0}
@@ -320,6 +406,8 @@ class ResponseAndQuotaTests(unittest.TestCase):
 
 class PersistenceAndResumeTests(unittest.TestCase):
     def setUp(self):
+        self.encoding_patcher = patch("runner_core._prompt_token_encoding", return_value=WordTokenEncoding())
+        self.encoding_patcher.start()
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         self.result_path = self.root / "rows.jsonl"
@@ -328,6 +416,7 @@ class PersistenceAndResumeTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+        self.encoding_patcher.stop()
 
     def _run(self, generate, quota=None, hook=None):
         return run_rows(
@@ -362,6 +451,33 @@ class PersistenceAndResumeTests(unittest.TestCase):
         self.assertFalse(rows[0]["completion_truncated"])
         self.assertIsNone(manifest["cold_start_latency_seconds"])
         self.assertIsNone(manifest["model_warmup_latency_seconds"])
+
+    def test_successful_run_persists_before_during_and_after_fingerprint_checks(self):
+        manifest = run_rows(
+            candidates=candidates(self.corpus),
+            account_config=valid_config(),
+            corpus_fingerprint=self.corpus,
+            config_fingerprint=self.config,
+            result_path=self.result_path,
+            manifest_path=self.manifest_path,
+            quota=QuotaTracker(valid_config()["limits"]),
+            retrieve=fake_retrieval,
+            generate=lambda messages, cap: fake_response(),
+            current_corpus_fingerprint=lambda: self.corpus,
+        )
+        checks = manifest["corpus_fingerprint_checks"]
+        self.assertEqual(len(checks), 38)
+        self.assertEqual(checks[0]["stage"], "before_run")
+        self.assertEqual(checks[-1]["stage"], "after_run")
+        self.assertEqual(
+            [row["stage"] for row in checks[1:-1]],
+            [
+                f"during_after_generation:{candidate['question_id']}:{variant['name']}"
+                for candidate in candidates(self.corpus)
+                for variant in VARIANTS
+            ],
+        )
+        self.assertTrue(all(row["matches_expected"] for row in checks))
 
     def test_empty_output_checkpoints_then_stops(self):
         with self.assertRaises(StopRun):
@@ -465,7 +581,7 @@ class PersistenceAndResumeTests(unittest.TestCase):
         with self.assertRaises(StopRun):
             load_resume_state(self.result_path, self.manifest_path, self.corpus, "changed")
 
-    def test_runtime_fingerprint_change_after_question_batch_checkpoints_and_stops(self):
+    def test_runtime_fingerprint_change_after_generation_checkpoints_and_stops(self):
         observed = [self.corpus, "changed-corpus"]
         calls = []
         with self.assertRaises(StopRun):
@@ -481,10 +597,14 @@ class PersistenceAndResumeTests(unittest.TestCase):
                 generate=lambda messages, cap: calls.append(1) or fake_response(),
                 current_corpus_fingerprint=lambda: observed.pop(0),
             )
-        self.assertEqual(len(calls), 6)
+        self.assertEqual(len(calls), 1)
         manifest = json.loads(self.manifest_path.read_text(encoding="utf-8"))
         self.assertEqual(manifest["stop_reason"], "RUNTIME_CORPUS_CHANGED")
         self.assertEqual(manifest["observed_corpus_fingerprint"], "changed-corpus")
+        self.assertEqual(
+            manifest["corpus_fingerprint_checks"][-1]["stage"],
+            "during_after_generation:SEM-01:A",
+        )
 
     def test_runtime_fingerprint_is_checked_before_resume_requests(self):
         calls = []
@@ -599,6 +719,13 @@ class PersistenceAndResumeTests(unittest.TestCase):
 
 
 class ActualAdapterIntegrationTests(unittest.TestCase):
+    def setUp(self):
+        self.encoding_patcher = patch("runner_core._prompt_token_encoding", return_value=WordTokenEncoding())
+        self.encoding_patcher.start()
+
+    def tearDown(self):
+        self.encoding_patcher.stop()
+
     def _dependencies(self):
         return {
             "settings": SimpleNamespace(sql_analytics_months=12, graph_max_hops=2, rerank_top_k=5),
@@ -643,6 +770,142 @@ class ActualAdapterIntegrationTests(unittest.TestCase):
         self.assertTrue(state["selected_branches"]["vector"])
         self.assertEqual(state["branches"]["vector"][0]["id"], "article-1")
         self.assertIn("prompt_build", state["stage_latencies_seconds"])
+
+    def test_prompt_budget_trims_low_priority_graph_tail_and_preserves_question(self):
+        deps = self._dependencies()
+        deps["graph_search"].return_value = {
+            "jobs": [
+                {"id": "job-high", "description": "high " * 3500},
+                {"id": "job-low", "description": "low " * 3500},
+            ],
+            "companies": [],
+            "entities": [],
+            "job_titles": [],
+            "related_tech": [],
+        }
+
+        def build_prompt(query, articles, graph_data, **kwargs):
+            jobs = "\n".join(f"{job['id']} {job['description']}" for job in graph_data["jobs"])
+            return [
+                {"role": "system", "content": "System instructions preserved"},
+                {"role": "user", "content": f"Question: {query}\n{jobs}\nInstructions preserved"},
+            ]
+
+        deps["build_messages"] = Mock(side_effect=build_prompt)
+        retrieve = pilot_adapter._build_retriever(deps)
+        state = asyncio.run(retrieve({"question": "Which role?"}, VARIANTS[1]))
+        prompt = "\n".join(message["content"] for message in state["messages"])
+
+        self.assertIn("Question: Which role?", prompt)
+        self.assertIn("Instructions preserved", prompt)
+        self.assertIn("job-high", prompt)
+        self.assertNotIn("job-low", prompt)
+        self.assertEqual(state["context_truncation"]["dropped_context_counts"]["graph_jobs"], 1)
+        dropped_job = state["context_truncation"]["dropped_context_records"]["graph_jobs"][0]
+        self.assertEqual(dropped_job["id"], "job-low")
+        self.assertTrue(dropped_job["record_sha256"])
+        self.assertLessEqual(
+            state["context_truncation"]["estimated_prompt_input_tokens_after"],
+            state["context_truncation"]["max_prompt_input_tokens"],
+        )
+        self.assertEqual(state["prompt_evidence_ids"], ["job-high"])
+
+    def test_seed_row_requires_exact_prompt_hash_and_is_counted_toward_request_cap(self):
+        corpus = "fixture-corpus"
+        candidate = candidates(corpus)[0]
+        source_messages = fake_retrieval(candidate, VARIANTS[0])["messages"]
+        sanitized_context = "\n".join(
+            sanitize(message["content"]) for message in source_messages
+        )
+        seed_row = {
+            "provider": "groq",
+            "model": MODEL,
+            "variant": "A",
+            "variant_config": VARIANTS[0],
+            "repeat_id": 1,
+            "question_id": candidate["question_id"],
+            "question": candidate["question"],
+            "expected_answer": candidate["expected_answer"],
+            "answerable": candidate["answerable"],
+            "ground_truth_status": candidate["review_status"],
+            "relevant_evidence_ids": candidate["relevant_evidence_ids"],
+            "context_capture": {
+                "context_sha256": hashlib.sha256(sanitized_context.encode("utf-8")).hexdigest(),
+            },
+            "usage": {"total_tokens": 15},
+            "rate_limit_headers": {"x-ratelimit-remaining-requests": 99},
+            "completed_at": "2026-12-04T02:00:00+00:00",
+            "corpus_fingerprint": corpus,
+            "config_fingerprint": "historical-config",
+            "status": "ABSTAINED",
+            "stop_run": False,
+            "generated_answer": "I cannot determine this from the evidence.",
+        }
+        source_manifest = {
+            "run_id": "historical-run",
+            "provider": "groq",
+            "provider_plan": "free",
+            "model": MODEL,
+            "api_budget_usd": 0,
+            "api_cost_usd": 0,
+            "results_sha256": "source-results-checksum",
+        }
+        seed = {
+            "row": seed_row,
+            "source_manifest": source_manifest,
+            "source_results_sha256": source_manifest["results_sha256"],
+            "source_row_sha256": sha256_json(seed_row),
+        }
+        retrieve = lambda row, variant: fake_retrieval(row, variant)
+
+        calls = []
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            bad_seed_row = {
+                **seed_row,
+                "context_capture": {"context_sha256": "wrong"},
+            }
+            with self.assertRaises(GateError):
+                run_rows(
+                    candidates=candidates(corpus),
+                    account_config=valid_config(),
+                    corpus_fingerprint=corpus,
+                    config_fingerprint="fixture-config",
+                    result_path=root / "mismatch.jsonl",
+                    manifest_path=root / "mismatch.json",
+                    quota=QuotaTracker(valid_config()["limits"]),
+                    retrieve=retrieve,
+                    generate=lambda messages, cap: calls.append(messages) or fake_response(),
+                    seed_rows=[
+                        {
+                            **seed,
+                            "row": bad_seed_row,
+                            "source_row_sha256": sha256_json(bad_seed_row),
+                        }
+                    ],
+                )
+            self.assertEqual(calls, [])
+
+            result = run_rows(
+                candidates=candidates(corpus),
+                account_config=valid_config(),
+                corpus_fingerprint=corpus,
+                config_fingerprint="fixture-config",
+                result_path=root / "valid.jsonl",
+                manifest_path=root / "valid.json",
+                quota=QuotaTracker(valid_config()["limits"]),
+                retrieve=retrieve,
+                generate=lambda messages, cap: calls.append(messages) or fake_response(),
+                seed_rows=[seed],
+            )
+            rows = [
+                json.loads(line)
+                for line in (root / "valid.jsonl").read_text(encoding="utf-8").splitlines()
+            ]
+            reused = next(row for row in rows if row["question_id"] == "SEM-01" and row["variant"] == "A")
+            self.assertEqual(len(calls), 35)
+            self.assertTrue(reused["seed_provenance"]["prompt_hash_match"])
+            self.assertEqual(result["generation_requests_reserved"], 36)
 
     def test_actual_adapter_dry_run_with_mocked_provider_all_variants(self):
         deps = self._dependencies()

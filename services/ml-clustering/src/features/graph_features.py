@@ -341,6 +341,7 @@ def build_client_node2vec_embedding(
         graph.add_edges_from(zip(us, vs))
 
     connected_tech_nodes = [n for n in graph.nodes if n.startswith("tech:") and graph.degree(n) > 0]
+    connected_tech_ids = {node.removeprefix("tech:") for node in connected_tech_nodes}
     if not connected_tech_nodes:
         logger.warning("build_client_node2vec_embedding: không có tech nào có cạnh — trả toàn zero-vector.")
         df_zero = pd.DataFrame(0.0, index=tech_ids, columns=cols)
@@ -362,7 +363,7 @@ def build_client_node2vec_embedding(
     rows = []
     for tech_id in tech_ids:
         node_key = f"tech:{tech_id}"
-        if node_key in model.wv:
+        if tech_id in connected_tech_ids and node_key in model.wv:
             vec = np.asarray(model.wv[node_key], dtype=np.float32)
         else:
             vec = np.zeros(embedding_dim, dtype=np.float32)

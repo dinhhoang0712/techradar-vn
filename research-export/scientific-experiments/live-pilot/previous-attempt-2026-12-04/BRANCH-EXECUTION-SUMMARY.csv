@@ -1,0 +1,7 @@
+variant,variant_name,planned_rows,executed_rows,vector_executions,graph_executions,sql_executions,expansion_executions,rerank_executions,successful_branch_results,non_empty_branch_results
+A,Vector-only,6,0,0,0,0,0,0,0,0
+B,Graph-only,6,0,0,0,0,0,0,0,0
+C,Static Hybrid,6,0,0,0,0,0,0,0,0
+D,Adaptive Hybrid,6,0,0,0,0,0,0,0,0
+E,Adaptive + Expansion,6,0,0,0,0,0,0,0,0
+F,Full Adaptive Hybrid Graph RAG,6,0,0,0,0,0,0,0,0

@@ -3,10 +3,15 @@ import { render, screen, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import LiveMetricsPanel from './LiveMetricsPanel';
 import { streamAdminLiveMetrics } from '../../api/adminService';
+import { getUnreadCount } from '../../api/notificationService';
 import type { AdminLiveMetrics } from '../../types/admin';
 
 vi.mock('../../api/adminService', () => ({
     streamAdminLiveMetrics: vi.fn(),
+}));
+
+vi.mock('../../api/notificationService', () => ({
+    getUnreadCount: vi.fn(),
 }));
 
 const mockNavigate = vi.fn();
@@ -36,6 +41,7 @@ describe('LiveMetricsPanel', () => {
 
     beforeEach(() => {
         vi.clearAllMocks();
+        vi.mocked(getUnreadCount).mockResolvedValue(0);
         abortFn = vi.fn();
         mockedStream.mockImplementation((onSnapshot, onError) => {
             liveHandler = onSnapshot;
@@ -48,7 +54,7 @@ describe('LiveMetricsPanel', () => {
         render(<LiveMetricsPanel />);
 
         expect(screen.getByText('Đang kết nối...')).toBeInTheDocument();
-        expect(screen.getAllByText('—')).toHaveLength(4); // crawler, new-tech, ai-requests, pending-reports counts
+        expect(screen.getAllByText('—')).toHaveLength(5); // four unknown metrics plus the job-failure count
         expect(screen.getByText('Ổn định')).toBeInTheDocument(); // pipeline defaults to healthy until proven otherwise
     });
 

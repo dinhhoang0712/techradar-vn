@@ -2,7 +2,7 @@
 Cấu hình cho module ml-clustering.
 
 Chiến lược:
-  - Tái dùng `.env` ở project root (đã có NEO4J_URI / GEMINI_API_KEY).
+  - Tái dùng `.env` ở project root cho secrets và cấu hình LLM chung.
   - Nạp `params.yaml` (DVC-tracked) cho hyperparameters.
   - Tách rõ secret (env) vs hyperparameter (yaml) — DVC chỉ track yaml.
 """
@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     Secret + connection từ `.env`. KHÔNG track DVC, KHÔNG commit git.
 
     Yêu cầu:
-      - Nạp các biến: NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, GEMINI_API_KEY.
+      - Nạp các biến Neo4j và LLM_PROVIDER / LLM_MODEL / LLM_API_KEY từ `.env`.
       - Hỗ trợ `USE_LOCAL_NEO4J=true` để chuyển sang Neo4j local khi dev.
       - Convert `neo4j+s://` → `neo4j+ssc://` cho AuraDB trên macOS (chiến lược đã
         dùng ở `src/ai-rag-core/app/db/neo4j_client.py`).
@@ -43,9 +43,10 @@ class Settings(BaseSettings):
     neo4j_local_password: str = "localpassword"
     use_local_neo4j: bool = False
 
-    gemini_api_key: str = ""
-    openai_api_key: str = ""
-    groq_api_key: str = ""
+    llm_provider: str = "openai"
+    llm_model: str = "gpt-6.2-sol"
+    llm_api_key: str = ""
+    llm_max_output_tokens: int = 1024
 
     model_config = SettingsConfigDict(
         env_file=str(ENV_FILE),
@@ -235,6 +236,9 @@ def get_settings() -> Settings:
 def load_params(path: str | Path = MODULE_ROOT / "params.yaml") -> Params:
     with open(path, encoding="utf-8") as f:
         raw = yaml.safe_load(f)
+    settings = get_settings()
+    raw["labeling"]["provider"] = settings.llm_provider
+    raw["labeling"][f"{settings.llm_provider}_model"] = settings.llm_model
     return Params.model_validate(raw)
 
 

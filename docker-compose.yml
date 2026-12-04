@@ -117,10 +117,9 @@ services:
       INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-techradar-internal-secret}
       CORS_ORIGINS: ${CORS_ORIGINS:-*}
       LLM_PROVIDER: ${LLM_PROVIDER:-openai}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GROQ_API_KEY: ${GROQ_API_KEY:-}
-      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-6.2-sol}
+      LLM_MAX_OUTPUT_TOKENS: ${LLM_MAX_OUTPUT_TOKENS:-1024}
       MODEL_WARMUP: ${MODEL_WARMUP:-background}
       # Must match data-platform's EMBED_SECRET (POST /embed/trigger)
       EMBED_SECRET: ${EMBED_SECRET:-changeme}
@@ -164,9 +163,10 @@ services:
       NEO4J_USERNAME: neo4j
       NEO4J_PASSWORD: password
       USE_LOCAL_NEO4J: "false"
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_MODEL: ${LLM_MODEL:-gpt-6.2-sol}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MAX_OUTPUT_TOKENS: ${LLM_MAX_OUTPUT_TOKENS:-1024}
       MLCLUSTER_MINIO_CACHE_DIR: /tmp/ml-clustering-cache
       # Pre-trained artifacts (snapshot parquet + cluster_labels.json) cached on the bundled
       # MinIO — leave MLCLUSTER_MINIO_BUCKET blank to skip and always cluster from Neo4j directly.
@@ -323,11 +323,10 @@ services:
       INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-techradar-internal-secret}
       RUN_JOBS_ON_START: ${RUN_JOBS_ON_START:-false}
       # gold/tech_dedup.py — Giai đoạn B (LLM discovery), thiếu key thì tự skip, không lỗi.
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GROQ_API_KEY: ${GROQ_API_KEY:-}
-      LLM_PROVIDER: ${LLM_PROVIDER:-groq}
-      LLM_MODEL: ${LLM_MODEL:-llama3-70b}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_MODEL: ${LLM_MODEL:-gpt-6.2-sol}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MAX_OUTPUT_TOKENS: ${LLM_MAX_OUTPUT_TOKENS:-1024}
       # common/job_trigger_listener.py — nhận lệnh "chạy ngay" từ admin (Java) qua Pub/Sub.
       REDIS_URL: redis://redis:6379
     depends_on:

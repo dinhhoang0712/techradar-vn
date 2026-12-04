@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "status": "BLOCKED",
+  "observed_at": "2026-12-04T02:24:11.550465+00:00",
+  "corpus_fingerprint": "2006995e35e7ea9c674fe44e93d62b36c9604bf08e9bd66ec8e79e76e6cfbdd2",
+  "vector_index_metadata_checksum": "82196351f1675b33991ba6345815d338054a9ff477e2553bab6f88b386a96a41",
+  "corpus_stable_during_preflight": true,
+  "active_writer_sessions_before": 0,
+  "active_writer_sessions_after": 0,
+  "generation_requests_made": 0,
+  "tokenizer": {
+    "name": "o200k_base",
+    "official_model_repo": "openai/gpt-oss-120b",
+    "official_revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "base_vocabulary_exact_match": true,
+    "pretokenizer_regex_exact_match": true,
+    "harmony_framing_tokens_per_message": 3,
+    "provider_formatting_headroom_tokens": 128
+  },
+  "completion_cap_tokens": 1024,
+  "tpm_limit_used_for_preflight": 8000,
+  "maximum_total_reservation_tokens_per_request": 10760,
+  "total_reservation_tokens_if_all_caps_hit": 203498,
+  "rows": [
+    {
+      "question_id": "SEM-01",
+      "variant": "A",
+      "prompt_token_estimate": 691,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 1715
+    },
+    {
+      "question_id": "SEM-01",
+      "variant": "B",
+      "prompt_token_estimate": 4966,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 5990
+    },
+    {
+      "question_id": "SEM-01",
+      "variant": "C",
+      "prompt_token_estimate": 4989,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 6013
+    },
+    {
+      "question_id": "SEM-01",
+      "variant": "D",
+      "prompt_token_estimate": 4966,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 5990
+    },
+    {
+      "question_id": "SEM-01",
+      "variant": "E",
+      "prompt_token_estimate": 6254,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 7278
+    },
+    {
+      "question_id": "SEM-01",
+      "variant": "F",
+      "prompt_token_estimate": 2027,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 3051
+    },
+    {
+      "question_id": "TEC-01",
+      "variant": "A",
+      "prompt_token_estimate": 691,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 1715
+    },
+    {
+      "question_id": "TEC-01",
+      "variant": "B",
+      "prompt_token_estimate": 8448,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 9472
+    },
+    {
+      "question_id": "TEC-01",
+      "variant": "C",
+      "prompt_token_estimate": 8471,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 9495
+    },
+    {
+      "question_id": "TEC-01",
+      "variant": "D",
+      "prompt_token_estimate": 8448,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 9472
+    },
+    {
+      "question_id": "TEC-01",
+      "variant": "E",
+      "prompt_token_estimate": 9736,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 10760
+    },
+    {
+      "question_id": "TEC-01",
+      "variant": "F",
+      "prompt_token_estimate": 2913,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 3937
+    },
+    {
+      "question_id": "COM-01",
+      "variant": "A",
+      "prompt_token_estimate": 694,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 1718
+    },
+    {
+      "question_id": "COM-01",
+      "variant": "B",
+      "prompt_token_estimate": 6572,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 7596
+    },
+    {
+      "question_id": "COM-01",
+      "variant": "C",
+      "prompt_token_estimate": 6572,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 7596
+    },
+    {
+      "question_id": "COM-01",
+      "variant": "D",
+      "prompt_token_estimate": 6572,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 7596
+    },
+    {
+      "question_id": "COM-01",
+      "variant": "E",
+      "prompt_token_estimate": 6572,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 7596
+    },
+    {
+      "question_id": "COM-01",
+      "variant": "F",
+      "prompt_token_estimate": 694,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 1718
+    },
+    {
+      "question_id": "MUL-01",
+      "variant": "A",
+      "prompt_token_estimate": 699,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 1723
+    },
+    {
+      "question_id": "MUL-01",
+      "variant": "B",
+      "prompt_token_estimate": 4974,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 5998
+    },
+    {
+      "question_id": "MUL-01",
+      "variant": "C",
+      "prompt_token_estimate": 4997,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 6021
+    },
+    {
+      "question_id": "MUL-01",
+      "variant": "D",
+      "prompt_token_estimate": 4974,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 5998
+    },
+    {
+      "question_id": "MUL-01",
+      "variant": "E",
+      "prompt_token_estimate": 6262,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 7286
+    },
+    {
+      "question_id": "MUL-01",
+      "variant": "F",
+      "prompt_token_estimate": 2248,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 3272
+    },
+    {
+      "question_id": "SQL-01",
+      "variant": "A",
+      "prompt_token_estimate": 704,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 1728
+    },
+    {
+      "question_id": "SQL-01",
+      "variant": "B",
+      "prompt_token_estimate": 4979,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 6003
+    },
+    {
+      "question_id": "SQL-01",
+      "variant": "C",
+      "prompt_token_estimate": 5002,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 6026
+    },
+    {
+      "question_id": "SQL-01",
+      "variant": "D",
+      "prompt_token_estimate": 5002,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 6026
+    },
+    {
+      "question_id": "SQL-01",
+      "variant": "E",
+      "prompt_token_estimate": 6290,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 7314
+    },
+    {
+      "question_id": "SQL-01",
+      "variant": "F",
+      "prompt_token_estimate": 2063,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 3087
+    },
+    {
+      "question_id": "UNA-01",
+      "variant": "A",
+      "prompt_token_estimate": 700,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 1724
+    },
+    {
+      "question_id": "UNA-01",
+      "variant": "B",
+      "prompt_token_estimate": 5957,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 6981
+    },
+    {
+      "question_id": "UNA-01",
+      "variant": "C",
+      "prompt_token_estimate": 5980,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 7004
+    },
+    {
+      "question_id": "UNA-01",
+      "variant": "D",
+      "prompt_token_estimate": 5957,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 6981
+    },
+    {
+      "question_id": "UNA-01",
+      "variant": "E",
+      "prompt_token_estimate": 7389,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 8413
+    },
+    {
+      "question_id": "UNA-01",
+      "variant": "F",
+      "prompt_token_estimate": 2181,
+      "completion_reservation_tokens": 1024,
+      "total_reservation_tokens": 3205
+    }
+  ],
+  "total_estimated_prompt_tokens": 166634,
+  "local_session_token_budget_current": 50000,
+  "rows_over_tpm_limit": 5,
+  "blockers": [
+    "At least one request reservation exceeds the verified 8000 TPM limit, even after minute-window refresh.",
+    "Estimated input tokens across 36 requests exceed the current 50000-token local session budget."
+  ],
+  "calibration_reference": {
+    "source_run_id": "groq-free-20261204T020048Z",
+    "question_id": "SEM-01",
+    "variant": "A",
+    "provider_reported_prompt_tokens": 629,
+    "estimate_with_64_headroom": 627,
+    "estimate_with_128_headroom": 691,
+    "calibration_margin_tokens": 62
+  }
+}

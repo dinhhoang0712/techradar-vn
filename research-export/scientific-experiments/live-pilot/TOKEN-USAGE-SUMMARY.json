@@ -1,0 +1,16 @@
+{
+  "provider_requests_for_matrix": 36,
+  "new_provider_requests_this_run": 35,
+  "reused_prior_rows": 1,
+  "smoke_requests_this_run": 0,
+  "pilot_requests_this_run": 35,
+  "prompt_tokens": 155721,
+  "completion_tokens": 5337,
+  "reasoning_tokens": 1025,
+  "total_tokens": 161058,
+  "usage_metadata_received": true,
+  "api_cost_usd": 0,
+  "preflight_estimated_session_reservation_tokens": 193759,
+  "local_session_token_budget": 200000,
+  "note": "Totals include the one exact-prompt-hash-matched SEM-01/A result reused from the prior partial run. No smoke request was made for this run."
+}

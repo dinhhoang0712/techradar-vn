@@ -1,0 +1,11 @@
+{
+  "provider_requests": 1,
+  "smoke_requests": 0,
+  "pilot_requests": 1,
+  "input_tokens": 629,
+  "output_tokens": 28,
+  "reasoning_tokens": 4,
+  "total_tokens": 657,
+  "usage_metadata_received": true,
+  "note": "Prior same-model smoke result was reused and is not included in pilot token totals."
+}

@@ -257,16 +257,17 @@ def render_prompt(
 
 
 def _call_llm_raw(prompt: str, params: LabelingParams) -> str:
-    """Gọi LLM (OpenAI, Gemini hoặc Groq) và trả về raw text."""
-    provider = getattr(params, "provider", "gemini")
+    """Call the provider/model/key selected by the repository-root .env."""
+    settings = get_settings()
+    provider = settings.llm_provider
 
     if provider == "openai":
         from openai import OpenAI
 
-        client = OpenAI(api_key=get_settings().openai_api_key)
+        client = OpenAI(api_key=settings.llm_api_key)
         response = client.chat.completions.create(
-            model=params.openai_model,
-            temperature=params.temperature,
+            model=settings.llm_model,
+            max_completion_tokens=settings.llm_max_output_tokens,
             response_format={"type": "json_object"},
             messages=[{"role": "user", "content": prompt}],
         )
@@ -274,9 +275,10 @@ def _call_llm_raw(prompt: str, params: LabelingParams) -> str:
     elif provider == "groq":
         from groq import Groq
 
-        client = Groq(api_key=get_settings().groq_api_key)
+        client = Groq(api_key=settings.llm_api_key)
         response = client.chat.completions.create(
-            model=params.groq_model,
+            model=settings.llm_model,
+            max_tokens=settings.llm_max_output_tokens,
             temperature=params.temperature,
             response_format={"type": "json_object"},
             messages=[{"role": "user", "content": prompt}],
@@ -285,12 +287,12 @@ def _call_llm_raw(prompt: str, params: LabelingParams) -> str:
     else:
         import google.generativeai as genai
 
-        api_key = get_settings().gemini_api_key
-        genai.configure(api_key=api_key)
+        genai.configure(api_key=settings.llm_api_key)
         model = genai.GenerativeModel(
-            model_name=params.gemini_model,
+            model_name=settings.llm_model,
             generation_config=genai.GenerationConfig(
                 temperature=params.temperature,
+                max_output_tokens=settings.llm_max_output_tokens,
                 response_mime_type="application/json",
             ),
         )
@@ -322,7 +324,7 @@ def call_gemini(
     else:
         cache_path = None
 
-    provider = getattr(params, "provider", "gemini")
+    provider = get_settings().llm_provider
     last_exc: Exception | None = None
     for attempt in range(4):
         if attempt > 0:
@@ -401,7 +403,8 @@ def label_all_clusters(
         top_k=params.max_members_in_prompt,
     )
     cluster_ids = sorted(cid for cid in cluster_to_members if cid != -1)
-    logger.info("Bắt đầu gán nhãn {} cụm với {} ...", len(cluster_ids), params.provider.upper())
+    provider = get_settings().llm_provider
+    logger.info("Bắt đầu gán nhãn {} cụm với {} ...", len(cluster_ids), provider.upper())
 
     result: dict[int, ClusterLabel] = {}
     for cluster_id in cluster_ids:
@@ -416,7 +419,7 @@ def label_all_clusters(
                 top_members=top_names,
             )
             data = call_gemini(prompt, params, cache_dir=params.cache_dir)
-            delay = _inter_cluster_delay_seconds(params.provider)
+            delay = _inter_cluster_delay_seconds(provider)
             if delay > 0:
                 time.sleep(delay)
             is_coherent = data["is_coherent"]

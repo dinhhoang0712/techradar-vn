@@ -469,9 +469,10 @@ CLUSTERING_RETRAIN_DAY_OF_WEEK=sun
 
 **LLM cho Tech Dedup** (Giai đoạn B — case chưa có trong alias map):
 ```bash
-TECH_DEDUP_LLM_PROVIDER=gemini   # "gemini" | "openai" | "groq" (mặc định model groq: llama-3.3-70b-versatile)
-GEMINI_API_KEY=...
-OPENAI_API_KEY=...
+LLM_PROVIDER=openai
+LLM_MODEL=gpt-6.2-sol
+LLM_API_KEY=...
+LLM_MAX_OUTPUT_TOKENS=1024
 ```
 
 ---

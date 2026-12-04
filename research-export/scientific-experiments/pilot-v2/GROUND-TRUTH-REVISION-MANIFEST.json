@@ -14,7 +14,9 @@
   "source_path": "scientific-experiments\\checkpoint-3\\PILOT-GROUND-TRUTH.jsonl",
   "source_sha256": "ee42b1bfc59d9eba3b91b92b4c89ea008d005428b05125c978851da2405f916e",
   "revision_path": "PILOT-GROUND-TRUTH-REVISION.jsonl",
-  "revision_sha256": "eda725a92331b0cbecf92f7ba57f602e19122da2f490c897adb46f8f2a27b593",
-  "human_reviewed": 0,
-  "status": "MACHINE_VERIFIED_PENDING_HUMAN_REVIEW"
+  "revision_sha256": "8e8797c4a0878a52ae927d4ceb90e747c20ab96f911ad8e4835c84874c8c406f",
+  "human_reviewed": 6,
+  "status": "HUMAN_REVIEWED",
+  "human_reviewer": "Project owner (name not provided in conversation)",
+  "human_review_date": "2026-12-04"
 }

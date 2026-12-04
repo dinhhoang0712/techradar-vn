@@ -3,8 +3,8 @@
   "status": "FINGERPRINTED",
   "snapshot_type": "component_checksums_only_not_restorable",
   "corpus_id": "rag-corpus-2026-12-04-c480c37bf2ade518",
-  "started_at": "2026-12-04T00:03:55.573852+00:00",
-  "completed_at": "2026-12-04T00:04:07.121205+00:00",
+  "started_at": "2026-12-04T00:11:18.262750+00:00",
+  "completed_at": "2026-12-04T00:11:29.234905+00:00",
   "collection_consistency": "PostgreSQL tables share one REPEATABLE READ READ ONLY transaction; Neo4j components share one read transaction; no cross-database atomic snapshot guarantee.",
   "write_operations": 0,
   "provider_api_calls": 0,
@@ -83,15 +83,15 @@
     },
     "rate_limit_configuration": {
       "path": "research-export\\scientific-experiments\\pilot-v2\\RATE-LIMIT-CONFIG.json",
-      "sha256": "db475ae554b953e719d65192c68d084650911d5157ca33ac351421abd3369402"
+      "sha256": "989e93d9217ce73acb78f3a8f539b71fc232bb603c8a96bfc45123a0cb422b8a"
     },
     "runner_core": {
       "path": "research-export\\scientific-experiments\\pilot-v2\\runner_core.py",
-      "sha256": "c069124a39bf1a717b0e7e6486bf3533fd8abd885f1f061e0575c8a4d95e006d"
+      "sha256": "42f295ea98cf38ccb0cdef9be14a5bfca75569b2089263aec8b21733680ec409"
     },
     "pilot_runner": {
       "path": "research-export\\scientific-experiments\\pilot-v2\\run_rag_pilot_v2.py",
-      "sha256": "8669bf9ddec48315ff17555a494aaefc50205c44450566f5c03a420da39c0c7b"
+      "sha256": "778bd1a372517d6bd1d8521231e4509582b11c6f217b8cc1b51a1fb8dbcf4151"
     },
     "fingerprint_tool": {
       "path": "research-export\\scientific-experiments\\pilot-v2\\fingerprint_corpus.py",
@@ -99,7 +99,7 @@
     },
     "offline_test_code": {
       "path": "research-export\\scientific-experiments\\pilot-v2\\tests\\test_runner_core.py",
-      "sha256": "ac89cf620db9927c8d88fba2c53c37765fbcc1eb88982f0ec3388dc7e0569a0c"
+      "sha256": "234c7b87318b0ceb078713ddbbc402a36e3d1d355b31ba24e5e20bf41142099e"
     },
     "retriever_vector": {
       "path": "services\\ai-rag-core\\app\\core\\retriever.py",

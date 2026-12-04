@@ -1,0 +1,2 @@
+status,planned_questions,planned_variants,planned_generation_requests,smoke_requests_this_run,new_provider_requests_this_run,reused_prior_rows,total_provider_requests_for_matrix,completed_rows,generated_rows,abstained_rows,empty_rows,error_rows,not_run_rows,api_cost_usd
+COMPLETED,6,6,36,0,35,1,36,36,17,19,0,0,0,0

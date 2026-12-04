@@ -72,7 +72,10 @@ Pipeline chạy **ngầm** (background thread) — API vẫn serving trong khi r
 ```env
 NEO4J_URI=neo4j+s://...
 NEO4J_PASSWORD=...
-OPENAI_API_KEY=...        # Stage 4 — LLM labeling
+LLM_PROVIDER=openai       # Shared with RAG and Data Platform
+LLM_MODEL=gpt-6.2-sol
+LLM_API_KEY=...
+LLM_MAX_OUTPUT_TOKENS=1024
 INTERNAL_API_TOKEN=...    # Bảo vệ /pipeline/trigger
 ```
 

@@ -1,0 +1,2 @@
+status,planned_questions,planned_variants,planned_generation_requests,smoke_requests,pilot_requests,completed_rows,generated_rows,abstained_rows,empty_rows,error_rows,not_run_rows,api_cost_usd
+PARTIAL_QUOTA_STOP,6,6,36,0,1,1,0,1,0,0,35,0

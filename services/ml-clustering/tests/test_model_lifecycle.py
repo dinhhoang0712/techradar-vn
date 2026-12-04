@@ -71,7 +71,7 @@ def test_llm_labeling_automatic_retry_logic():
     with patch("src.labeling.llm_labeler._call_llm_raw") as mock_raw:
         mock_raw.side_effect = [
             "error",
-            '{"label": "Cloud", "label_en": "Cloud", "description": "D", "domain": "IT", "confidence": 1.0, "outliers": []}',
+            '{"label": "Cloud", "label_en": "Cloud", "description": "D", "domain": "IT", "confidence": 1.0, "is_coherent": true, "coherence_reason": "Members share cloud infrastructure concepts.", "outliers": []}',
         ]
         with patch("time.sleep", return_value=None):
             res = call_gemini("prompt", LabelingParams(provider="gemini"))

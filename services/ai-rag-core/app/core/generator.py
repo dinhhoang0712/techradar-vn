@@ -12,7 +12,7 @@ _RETRY_DELAY = 5  # seconds
 
 @lru_cache(maxsize=1)
 def get_llm():
-    """Khởi tạo LLM một lần duy nhất — tuỳ LLM_PROVIDER trong config (openai | gemini | groq)."""
+    """Create the selected provider client from the shared root .env settings."""
     settings = get_settings()
 
     if settings.llm_provider == "openai":
@@ -20,24 +20,26 @@ def get_llm():
 
         return ChatOpenAI(
             model=settings.llm_model,
-            openai_api_key=settings.openai_api_key,
-            temperature=0.2,
+            api_key=settings.llm_api_key,
+            model_kwargs={"max_completion_tokens": settings.llm_max_output_tokens},
         )
     elif settings.llm_provider == "groq":
         from langchain_groq import ChatGroq
 
         return ChatGroq(
             model=settings.llm_model,
-            groq_api_key=settings.groq_api_key,
+            groq_api_key=settings.llm_api_key,
             temperature=0.2,
+            max_tokens=settings.llm_max_output_tokens,
         )
     else:
         from langchain_google_genai import ChatGoogleGenerativeAI
 
         return ChatGoogleGenerativeAI(
             model=settings.llm_model,
-            google_api_key=settings.gemini_api_key,
+            google_api_key=settings.llm_api_key,
             temperature=0.2,
+            max_output_tokens=settings.llm_max_output_tokens,
         )
 
 
@@ -52,17 +54,28 @@ async def generate(messages: list[dict]) -> str:
     from langchain_core.messages import HumanMessage, SystemMessage
 
     settings = get_settings()
-    llm = get_llm()
-
-    lc_messages = []
-    for m in messages:
-        if m["role"] == "system":
-            lc_messages.append(SystemMessage(content=m["content"]))
-        else:
-            lc_messages.append(HumanMessage(content=m["content"]))
 
     for attempt in range(1, _MAX_RETRIES + 1):
         try:
+            if settings.llm_provider == "openai":
+                from openai import OpenAI
+
+                client = OpenAI(api_key=settings.llm_api_key)
+                response = await asyncio.to_thread(
+                    client.chat.completions.create,
+                    model=settings.llm_model,
+                    messages=messages,
+                    max_completion_tokens=settings.llm_max_output_tokens,
+                )
+                return response.choices[0].message.content or ""
+
+            llm = get_llm()
+            lc_messages = []
+            for m in messages:
+                if m["role"] == "system":
+                    lc_messages.append(SystemMessage(content=m["content"]))
+                else:
+                    lc_messages.append(HumanMessage(content=m["content"]))
             response = await llm.ainvoke(lc_messages)
             return response.content
 

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "FINGERPRINTED_NOT_FROZEN",
+  "corpus_id": "rag-corpus-2026-12-04-2006995e35e7ea9c",
+  "fingerprint_sha256": "2006995e35e7ea9c674fe44e93d62b36c9604bf08e9bd66ec8e79e76e6cfbdd2",
+  "corpus_fingerprint_sha256": "2006995e35e7ea9c674fe44e93d62b36c9604bf08e9bd66ec8e79e76e6cfbdd2",
+  "observed_at": "2026-12-04T01:52:17.043934+00:00",
+  "snapshot_type": "component_checksums_only_not_restorable",
+  "collection_consistency": "PostgreSQL components share a REPEATABLE READ READ ONLY transaction; Neo4j components share a read transaction; no cross-database atomic snapshot guarantee.",
+  "fingerprint_method": {
+    "postgresql": "SELECT ordered rows by id; serialize each row using to_jsonb(row)::text; hash UTF-8 bytes plus LF per row using SHA-256. COPY CSV output is parsed before hashing to normalize transport escaping.",
+    "neo4j": "Execute ordered read queries in one READ_ACCESS transaction; JSON encode records with ensure_ascii=false, sort_keys=true, separators=(',', ':'), default=str; hash UTF-8 bytes plus LF per record using SHA-256.",
+    "corpus": "SHA-256 of compact UTF-8 JSON for the name-sorted component map, excluding neo4j_vector_index_metadata.",
+    "validated_against_runner_runtime": true
+  },
+  "components": {
+    "postgres_articles": {
+      "row_count": 4266,
+      "sha256": "60c6bcdc1644ffc9ada250d7cff990634525d8ae8cecec79545aca4f87207b9b"
+    },
+    "postgres_jobs": {
+      "row_count": 947,
+      "sha256": "a173d679ccf082c26eedd9d515235a946372422babc5c1d25ece79c1d91ba7d5"
+    },
+    "postgres_analytics": {
+      "row_count": 2039,
+      "sha256": "9182db36f6a57d218ac9752d5b966e898416dbf3d796eb74d2a587beb6a11f28"
+    },
+    "neo4j_article_embeddings": {
+      "row_count": 4314,
+      "sha256": "f3d9d411fba12cc9f4ec8beca8995bdff9413a1457574b1a0ba986bc2f7153f8"
+    },
+    "neo4j_articles": {
+      "row_count": 4314,
+      "sha256": "fb50b756ed8caa790e36adb49501276f8f4608ce8bca4b66c92e263705e07060"
+    },
+    "neo4j_companies": {
+      "row_count": 424,
+      "sha256": "ae4a4bcd76f3fa6d9f7b8b19e6b952f736309c36e7b8fa490420d97f4a3cc513"
+    },
+    "neo4j_jobs": {
+      "row_count": 860,
+      "sha256": "e6c37840c87adc10084e76e099aad79da07cede496b5933e03129e2b4723b14a"
+    },
+    "neo4j_relationships": {
+      "row_count": 19142,
+      "sha256": "c0dc6a7be35c6038d7f037c1253393ab78f9e7bd057e418510c4d0535b47f9d0"
+    },
+    "neo4j_vector_index_metadata": {
+      "row_count": 9,
+      "sha256": "82196351f1675b33991ba6345815d338054a9ff477e2553bab6f88b386a96a41"
+    }
+  },
+  "vector_index_metadata_checksum": "82196351f1675b33991ba6345815d338054a9ff477e2553bab6f88b386a96a41",
+  "historical_comparison": {
+    "checkpoint_corpus_id": "rag-corpus-2026-12-04-c480c37bf2ade518",
+    "checkpoint_fingerprint_sha256": "c480c37bf2ade518a9e1ac0a5a37e07cf2d7a14939ce90ac20212d0b9a495b61",
+    "original_algorithm_matches_all_historical_component_hashes": true,
+    "current_algorithm_aggregate_differs_only_by_serialization": true
+  },
+  "write_operations": 0,
+  "provider_api_calls": 0,
+  "api_cost_usd": 0,
+  "recoverable_snapshot": false,
+  "recoverability_note": "Checksums cannot restore rows or embeddings; raw data was not exported.",
+  "sensitive_data_policy": "No database rows, descriptions, URLs, embedding vectors, or credentials are written to this manifest."
+}

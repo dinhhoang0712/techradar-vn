@@ -1,0 +1,7 @@
+variant,sample_count,new_samples,reused_samples,mean_retrieval_seconds,median_retrieval_seconds,mean_generation_seconds,median_generation_seconds,mean_end_to_end_sequential_seconds,median_end_to_end_sequential_seconds,cold_start_seconds,model_warmup_seconds
+A,6,5,1,11.376985,2.379599,0.864776,0.897936,49.606184,50.235219,,
+B,6,6,0,0.259488,0.173971,1.386051,1.515226,42.843276,51.0453,,
+C,6,6,0,2.506658,2.02674,1.54062,1.300153,50.714483,50.890135,,
+D,6,6,0,2.249343,2.202152,1.751046,1.523323,50.391525,50.772616,,
+E,6,6,0,2.894228,2.367374,1.633467,1.482403,50.011025,50.490337,,
+F,6,6,0,16.113018,12.377715,1.11427,1.164176,49.719233,49.630429,,

@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "status": "REVALIDATED_MATCHES_REVISION_2",
+  "observed_at": "2026-12-04T01:56:32.598528+00:00",
+  "corpus_fingerprint_before": "2006995e35e7ea9c674fe44e93d62b36c9604bf08e9bd66ec8e79e76e6cfbdd2",
+  "corpus_fingerprint_after": "2006995e35e7ea9c674fe44e93d62b36c9604bf08e9bd66ec8e79e76e6cfbdd2",
+  "corpus_stable_during_evidence_queries": true,
+  "prior_approval": {
+    "reviewed_commit": "6907fb8a5d57e44412474eba17756b8aec0797b6",
+    "revision": 2,
+    "review_date": "2026-12-04",
+    "human_reviewer": "Project owner",
+    "human_approval_preserved": true,
+    "approval_artifact": "live-pilot/HUMAN-REVIEW-RECORD.md"
+  },
+  "questions": {
+    "SEM-01": {
+      "answer_unchanged": true,
+      "articles": [
+        {
+          "article_id": "4946c0ba092e503d4e3de89dad6fb795",
+          "source_platform": "VNExpress",
+          "sql_graph_content_match": true,
+          "content_sha256": "e856709cd7c3ee44b91794796abb9a352fd588382a00deead7da0e2a98066224",
+          "content_hash_present": true,
+          "body_term_support": {
+            "docker": true,
+            "kubernetes": true,
+            "devops": false,
+            "python": true
+          }
+        },
+        {
+          "article_id": "dff036760baf3610ef32d6c5b723c5b2",
+          "source_platform": "DanTri",
+          "sql_graph_content_match": true,
+          "content_sha256": "1fef88a8436e354600efde50cbe0a6c0e861945f3dc7fdb76201f226157a4718",
+          "content_hash_present": true,
+          "body_term_support": {
+            "python": true,
+            "pytorch": true,
+            "tensorflow": true,
+            "hugging face": false,
+            "fastapi": true,
+            "django": true
+          }
+        }
+      ],
+      "supported_themes": {
+        "container_orchestration": true,
+        "ai_data_science": true,
+        "backend_web": true
+      },
+      "excluded_demo_article": {
+        "article_id": "e8b4feeb80b4d584e1226f84b5114a48",
+        "present": true,
+        "content_hash_present": false
+      }
+    },
+    "TEC-01": {
+      "answer_unchanged": true,
+      "job_id": "177c7d82d746926a226d725e78efef5a",
+      "status": null,
+      "company_name": "VNG Corporation",
+      "requirement_sha256": "f0dc450203dfccb3694ec004af3211fad30a5298bc4ad7b8458f823344f3fe58",
+      "python_requirement_text": true,
+      "graph_requires_python": true,
+      "graph_posted_by_company_ids": [
+        "vng-corporation"
+      ]
+    },
+    "COM-01": {
+      "answer_unchanged": true,
+      "validated_pairs": [
+        {
+          "job_id": "0e3493c63d11281635182ab800ee9e4b",
+          "company_id": "anvui",
+          "company_name": "ANVUI",
+          "job_location_contains_hanoi": true,
+          "posted_by_relationship": "POSTED_BY",
+          "location_text_sha256": "6ac69af836de8007fe7da283ce10821ab484ae1af98a30ae13b0b23914a0bb79"
+        },
+        {
+          "job_id": "ecfba890e3b4e06533b6f6fc32051b78",
+          "company_id": "c-ng-ty-tnhh-gear-inc-vn",
+          "company_name": "Công Ty TNHH Gear Inc Vn",
+          "job_location_contains_hanoi": true,
+          "posted_by_relationship": "POSTED_BY",
+          "location_text_sha256": "6ac69af836de8007fe7da283ce10821ab484ae1af98a30ae13b0b23914a0bb79"
+        },
+        {
+          "job_id": "e5a98d148b906db41787036c73ecc043",
+          "company_id": "t-ng-c-ng-ty-c-ng-nghi-p-c-ng-ngh-cao-viettel",
+          "company_name": "TỔNG CÔNG TY CÔNG NGHIỆP CÔNG NGHỆ CAO VIETTEL",
+          "job_location_contains_hanoi": true,
+          "posted_by_relationship": "POSTED_BY",
+          "location_text_sha256": "4bef07346b943548288044bb9e91b8c6b1698861020f3b7a9de6bfdf23f72ddb"
+        }
+      ]
+    },
+    "MUL-01": {
+      "answer_unchanged": true,
+      "job_id": "0e3493c63d11281635182ab800ee9e4b",
+      "company_name": "ANVUI",
+      "requirements_sha256": "5ecf5a2f79d6662b05bfb13d983715afae39c923847e2941a658f3f9aa10b467",
+      "technology_edges": [
+        "fullstack",
+        "java",
+        "javascript",
+        "mysql",
+        "oop",
+        "oracle",
+        "python",
+        "spring",
+        "sql",
+        "websocket"
+      ]
+    },
+    "SQL-01": {
+      "answer_unchanged": true,
+      "values": {
+        "2026-07-01": {
+          "analytics_row_id": 1637,
+          "technology_name": "Python",
+          "job_count": 145,
+          "article_count": 44
+        },
+        "2026-12-01": {
+          "analytics_row_id": 13297,
+          "technology_name": "Python",
+          "job_count": 145,
+          "article_count": 0
+        }
+      }
+    },
+    "UNA-01": {
+      "answer_unchanged": true,
+      "earliest_analytics_month": "2013-04-01",
+      "latest_analytics_month": "2026-12-01",
+      "observed_month_count": 106,
+      "future_intent_column_names_found": [],
+      "future_intent_graph_property_keys_found": []
+    }
+  },
+  "changed_question_ids": [],
+  "raw_article_content_or_job_descriptions_saved": false
+}

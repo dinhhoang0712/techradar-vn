@@ -1,0 +1,7 @@
+question_id,category,answerable,ground_truth_review_status,pilot_status,variants_completed,new_provider_calls,generated_rows,abstained_rows,reviewer_assessment
+COM-01,company_location_retrieval,true,HUMAN_REVIEWED,COMPLETED,6,6,4,2,NOT HUMAN SCORED; no new HUMAN_REVIEWED decision was created.
+MUL-01,multi_hop_comparison,true,HUMAN_REVIEWED,COMPLETED,6,6,5,1,NOT HUMAN SCORED; no new HUMAN_REVIEWED decision was created.
+SEM-01,semantic_knowledge,true,HUMAN_REVIEWED,COMPLETED,6,5,1,5,NOT HUMAN SCORED; no new HUMAN_REVIEWED decision was created.
+SQL-01,sql_time_series,true,HUMAN_REVIEWED,COMPLETED,6,6,2,4,NOT HUMAN SCORED; no new HUMAN_REVIEWED decision was created.
+TEC-01,technology_job_retrieval,true,HUMAN_REVIEWED,COMPLETED,6,6,1,5,NOT HUMAN SCORED; no new HUMAN_REVIEWED decision was created.
+UNA-01,unanswerable_insufficient_evidence,false,HUMAN_REVIEWED,COMPLETED,6,6,4,2,NOT HUMAN SCORED; no new HUMAN_REVIEWED decision was created.

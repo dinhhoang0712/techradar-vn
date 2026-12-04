@@ -9,6 +9,6 @@
   "database_mutations": false,
   "provider_api_calls": 0,
   "api_cost_usd": 0,
-  "observed_at": "2026-12-04T00:04:07.121205+00:00",
+  "observed_at": "2026-12-04T00:11:29.234905+00:00",
   "cross_database_atomicity": false
 }

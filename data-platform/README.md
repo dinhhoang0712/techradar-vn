@@ -368,7 +368,7 @@ Gộp các node `:Technology` bị trùng do khác cách viết (`Go`/`Golang`, 
 
 - **Giai đoạn A — Apply alias map đã biết:** Đọc toàn bộ `dp_tech_alias_map`, với mỗi cặp `(alias, canonical)` mà cả 2 node cùng tồn tại trong Neo4j, gọi `_merge_duplicate_node()`: chuyển hướng các quan hệ incoming (`MENTIONS`, `REQUIRES`, `USES`, `IS_TECHNOLOGY`) và `RELATED_TO` 2 chiều từ node trùng sang node canonical, rồi `DETACH DELETE` node trùng.
   > **Lưu ý:** APOC plugin (`apoc.refactor.mergeNodes`) **không có sẵn** trên Neo4j Docker local của project — `_merge_duplicate_node` dùng Cypher thuần với danh sách relationship type liệt kê tường minh, không phải APOC.
-- **Giai đoạn B — LLM discovery:** Với các tên công nghệ chưa khớp alias map nào, gửi cho LLM (Gemini hoặc OpenAI, cấu hình qua `TECH_DEDUP_LLM_PROVIDER`) để tìm các nhóm đồng nghĩa mà string-matching không phát hiện được (vd "K8s"/"Kubernetes"). Kết quả confidence cao → merge trực tiếp + lưu vào `dp_tech_alias_map` (source=`llm_auto`) để lần sau không cần hỏi LLM lại; confidence thấp → ghi vào `dp_tech_alias_review_queue` chờ người duyệt thủ công.
+- **Giai đoạn B — LLM discovery:** Với các tên công nghệ chưa khớp alias map nào, dùng provider/model/key chung từ root `.env` (`LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`) để tìm các nhóm đồng nghĩa mà string-matching không phát hiện được (vd "K8s"/"Kubernetes"). Kết quả confidence cao → merge trực tiếp + lưu vào `dp_tech_alias_map` (source=`llm_auto`) để lần sau không cần hỏi LLM lại; confidence thấp → ghi vào `dp_tech_alias_review_queue` chờ người duyệt thủ công.
 
 Job log qua `dp_pipeline_runs` (`job_name='tech_dedup'`) giống các job Gold khác.
 
@@ -551,9 +551,10 @@ CREATE TABLE dp_tech_alias_review_queue (
 | `ML_CLUSTERING_BASE_URL` | `http://localhost:8001` | ml-clustering base URL |
 | `RUN_JOBS_ON_START` | `false` | Trigger tất cả jobs khi start |
 | `TECH_DEDUP_HOUR` / `TECH_DEDUP_MINUTE` | `5` / `30` | Giờ chạy job `tech_dedup` |
-| `TECH_DEDUP_LLM_PROVIDER` | `gemini` | `gemini` hoặc `openai` — dùng cho Giai đoạn B (LLM discovery) |
-| `OPENAI_API_KEY` / `GEMINI_API_KEY` | _(empty)_ | API key cho LLM provider tương ứng — thiếu key thì Giai đoạn B tự skip, không lỗi |
-| `TECH_DEDUP_OPENAI_MODEL` / `TECH_DEDUP_GEMINI_MODEL` | `gpt-4o-mini` / `gemini-2.5-flash` | Model dùng để phát hiện tên công nghệ đồng nghĩa |
+| `LLM_PROVIDER` | `openai` | Provider chung cho RAG, Tech Dedup và ML Clustering |
+| `LLM_MODEL` | `gpt-6.2-sol` | Model chung cho mọi LLM request |
+| `LLM_API_KEY` | _(empty)_ | Key chung của provider đang chọn |
+| `LLM_MAX_OUTPUT_TOKENS` | `1024` | Giới hạn output-token dùng chung |
 
 **Crawler env vars** (`services/crawler/`):
 

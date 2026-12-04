@@ -8,6 +8,8 @@ container. This records a fingerprint, not a restorable snapshot.
 from __future__ import annotations
 
 import hashlib
+import csv
+import io
 import json
 import subprocess
 import sys
@@ -93,7 +95,7 @@ def fingerprint_postgres() -> dict[str, dict[str, Any]]:
             + name
             + "',to_jsonb(x)::text FROM ("
             + select
-            + ") AS x) TO STDOUT;"
+            + ") AS x) TO STDOUT WITH (FORMAT CSV, DELIMITER E'\\t', QUOTE '\"', ESCAPE '\"');"
         )
     script.append("COMMIT;")
     process = subprocess.Popen(
@@ -110,14 +112,14 @@ def fingerprint_postgres() -> dict[str, dict[str, Any]]:
     process.stdin.close()
     digests = {name: hashlib.sha256() for name in PG_COMPONENTS}
     counts = dict.fromkeys(PG_COMPONENTS, 0)
-    for raw_line in process.stdout:
-        if not raw_line.strip():
+    stdout = io.TextIOWrapper(process.stdout, encoding="utf-8", newline="")
+    for fields in csv.reader(stdout, delimiter="\t", quotechar='"', doublequote=True):
+        if not fields:
             continue
-        fields = raw_line.rstrip(b"\r\n").split(b"\t", 1)
         if len(fields) != 2:
             raise RuntimeError("Unexpected PostgreSQL COPY record shape; row values were not logged.")
-        name = fields[0].decode("utf-8")
-        digests[name].update(fields[1])
+        name = fields[0]
+        digests[name].update(fields[1].encode("utf-8"))
         digests[name].update(b"\n")
         counts[name] += 1
     stderr = process.stderr.read().decode("utf-8", errors="replace") if process.stderr else ""

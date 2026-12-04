@@ -16,7 +16,7 @@ def mock_env_vars(monkeypatch):
     monkeypatch.setenv("NEO4J_URI", "bolt://localhost:7687")
     monkeypatch.setenv("NEO4J_USERNAME", "neo4j")
     monkeypatch.setenv("NEO4J_PASSWORD", "password")
-    monkeypatch.setenv("GEMINI_API_KEY", "fake_key")
+    monkeypatch.setenv("LLM_API_KEY", "fake_key")
     monkeypatch.setenv("POSTGRES_HOST", "localhost")
     monkeypatch.setenv("POSTGRES_DB", "test_db")
 

@@ -1,0 +1,7 @@
+question_id,category,answerable,review_status,pilot_status,variants_completed,generated_answer,reviewer_assessment
+SEM-01,semantic_knowledge,true,HUMAN_REVIEWED,ABSTAINED,1,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.,NOT SCORED; stopped at TPM safety gate; no human answer review recorded.
+TEC-01,technology_job_retrieval,true,HUMAN_REVIEWED,NOT_RUN_QUOTA_STOP,0,,NOT RUN; quota safety gate stopped the pilot.
+COM-01,company_location_retrieval,true,HUMAN_REVIEWED,NOT_RUN_QUOTA_STOP,0,,NOT RUN; quota safety gate stopped the pilot.
+MUL-01,multi_hop_comparison,true,HUMAN_REVIEWED,NOT_RUN_QUOTA_STOP,0,,NOT RUN; quota safety gate stopped the pilot.
+SQL-01,sql_time_series,true,HUMAN_REVIEWED,NOT_RUN_QUOTA_STOP,0,,NOT RUN; quota safety gate stopped the pilot.
+UNA-01,unanswerable_insufficient_evidence,false,HUMAN_REVIEWED,NOT_RUN_QUOTA_STOP,0,,NOT RUN; quota safety gate stopped the pilot.

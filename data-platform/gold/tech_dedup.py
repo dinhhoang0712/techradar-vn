@@ -369,10 +369,10 @@ def _call_llm(names: list[str], settings: Settings) -> str:
     if provider == "openai":
         from openai import OpenAI
 
-        client = OpenAI(api_key=settings.openai_api_key)
+        client = OpenAI(api_key=settings.llm_api_key)
         response = client.chat.completions.create(
             model=settings.llm_model,
-            temperature=0.0,
+            max_completion_tokens=settings.llm_max_output_tokens,
             response_format={"type": "json_object"},
             messages=[{"role": "user", "content": prompt}],
         )
@@ -380,11 +380,12 @@ def _call_llm(names: list[str], settings: Settings) -> str:
     elif provider == "groq":
         from groq import Groq, RateLimitError
 
-        client = Groq(api_key=settings.groq_api_key, max_retries=0)
+        client = Groq(api_key=settings.llm_api_key, max_retries=0)
         for attempt in range(4):
             try:
                 response = client.chat.completions.create(
                     model=settings.llm_model,
+                    max_tokens=settings.llm_max_output_tokens,
                     temperature=0.0,
                     response_format={"type": "json_object"},
                     messages=[{"role": "user", "content": prompt}],
@@ -407,10 +408,14 @@ def _call_llm(names: list[str], settings: Settings) -> str:
     else:
         import google.generativeai as genai
 
-        genai.configure(api_key=settings.gemini_api_key)
+        genai.configure(api_key=settings.llm_api_key)
         model = genai.GenerativeModel(
             model_name=settings.llm_model,
-            generation_config=genai.GenerationConfig(temperature=0.0, response_mime_type="application/json"),
+            generation_config=genai.GenerationConfig(
+                temperature=0.0,
+                max_output_tokens=settings.llm_max_output_tokens,
+                response_mime_type="application/json",
+            ),
         )
         return model.generate_content(prompt).text
 

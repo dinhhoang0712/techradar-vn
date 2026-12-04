@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-04",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "method": "Authenticated GET /openai/v1/models/openai/gpt-oss-120b",
+  "status_code": 200,
+  "model_id": "openai/gpt-oss-120b",
+  "active": true,
+  "generation_request": false,
+  "token_usage": null,
+  "rate_limit_headers": {},
+  "api_key_recorded": false
+}

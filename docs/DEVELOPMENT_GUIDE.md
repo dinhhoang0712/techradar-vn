@@ -168,7 +168,9 @@ POSTGRES_USER=postgres
 POSTGRES_PASSWORD=postgres
 REDIS_URL=redis://localhost:6379
 LLM_PROVIDER=openai
-OPENAI_API_KEY=your-openai-api-key
+LLM_MODEL=gpt-6.2-sol
+LLM_API_KEY=your-provider-api-key
+LLM_MAX_OUTPUT_TOKENS=1024
 INTERNAL_API_TOKEN=techradar-internal-secret
 CORS_ORIGINS=*
 ```
@@ -271,9 +273,10 @@ python main.py
 # Copy example env
 cp .env.docker.example .env
 
-# Edit .env with your API keys
-# OPENAI_API_KEY=your-key
-# GEMINI_API_KEY=your-key
+# Edit the shared LLM settings in .env
+# LLM_PROVIDER=openai
+# LLM_MODEL=gpt-6.2-sol
+# LLM_API_KEY=your-provider-api-key
 
 # Start all services
 docker compose up --build
@@ -964,7 +967,7 @@ curl http://localhost:8080/api/v1/health
 
 ```bash
 # Check HuggingFace connection
-# Verify OPENAI_API_KEY or GEMINI_API_KEY
+# Verify LLM_PROVIDER, LLM_MODEL and LLM_API_KEY are set in the root .env
 # Check model warmup logs
 docker logs techradar-rag
 ```
@@ -1147,9 +1150,10 @@ PYTHON_INTERNAL_TOKEN=techradar-internal-secret   # phải khớp INTERNAL_API_T
 VITE_API_BASE_URL=http://localhost:8080/api/v1
 
 # AI Services
-OPENAI_API_KEY=your-key
-GEMINI_API_KEY=your-key
 LLM_PROVIDER=openai
+LLM_MODEL=gpt-6.2-sol
+LLM_API_KEY=your-provider-api-key
+LLM_MAX_OUTPUT_TOKENS=1024
 ```
 
 ### Default Credentials

@@ -378,7 +378,6 @@ async def _run_local_eval(rows: list[dict], valid_rows: list[dict], variant: str
 
 async def _run_ragas_eval(rows: list[dict], valid_rows: list[dict], variant: str, settings) -> None:
     from langchain_community.embeddings import HuggingFaceEmbeddings
-    from langchain_groq import ChatGroq
     from ragas import evaluate
     from ragas.embeddings import LangchainEmbeddingsWrapper
     from ragas.llms import LangchainLLMWrapper
@@ -387,8 +386,8 @@ async def _run_ragas_eval(rows: list[dict], valid_rows: list[dict], variant: str
     from ragas.metrics._context_recall import context_recall as context_recall_metric
     from ragas.metrics._faithfulness import faithfulness as faithfulness_metric
 
-    if not settings.groq_api_key:
-        print("Lỗi: GROQ_API_KEY chưa được đặt trong .env")
+    if not settings.llm_api_key:
+        print("Lỗi: LLM_API_KEY chưa được đặt trong .env")
         return
 
     # 2. Chuẩn bị RAGAS dataset — context_precision/recall chỉ tính được khi có ground_truth
@@ -410,12 +409,13 @@ async def _run_ragas_eval(rows: list[dict], valid_rows: list[dict], variant: str
     ]
     dataset = Dataset.from_list(dataset_rows)
 
-    # 3. Cấu hình RAGAS dùng Groq (judge) + sentence-transformers local (embeddings — Groq
-    # không có embeddings API, nên answer_relevancy dùng lại chính embedding model của service).
-    print("\nCấu hình RAGAS với Groq...")
+    # 3. Reuse the shared provider/model for judging; embeddings remain local.
+    print(f"\nCấu hình RAGAS với {settings.llm_provider}...")
     judge_model_name = settings.llm_model
+    from app.core.generator import get_llm
+
     judge_llm = LangchainLLMWrapper(
-        ChatGroq(model=judge_model_name, api_key=settings.groq_api_key, temperature=0)
+        get_llm()
     )
     judge_emb = LangchainEmbeddingsWrapper(HuggingFaceEmbeddings(model_name=settings.embedding_model))
     faithfulness_metric.llm = judge_llm
@@ -429,7 +429,7 @@ async def _run_ragas_eval(rows: list[dict], valid_rows: list[dict], variant: str
         metrics.extend([context_precision_metric, context_recall_metric])
 
     # 4. Chạy RAGAS
-    print("Chạy RAGAS evaluation (gọi Groq)...")
+    print(f"Chạy RAGAS evaluation (gọi {settings.llm_provider})...")
     t0 = time.time()
     ragas_result = evaluate(dataset, metrics=metrics)
     eval_time = time.time() - t0

@@ -1,11 +1,14 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=str(_ENV_FILE),
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=False,
@@ -37,12 +40,11 @@ class Settings(BaseSettings):
     # ml-clustering (retrain trigger)
     ml_clustering_base_url: str = "http://localhost:8001"
 
-    # Tech Dedup (LLM judge cho case chưa có trong dp_tech_alias_map)
-    openai_api_key: str = ""
-    gemini_api_key: str = ""
-    groq_api_key: str = ""
-    llm_provider: str = "groq"  # "gemini" | "openai" | "groq"
-    llm_model: str = "llama3-70b"  # "gpt-4o-mini" | "gemini-2.5-flash" | "llama-3.3-70b-versatile"
+    # Shared LLM configuration; provider/model/key are resolved from the root .env.
+    llm_provider: str = "openai"
+    llm_model: str = "gpt-6.2-sol"
+    llm_api_key: str = ""
+    llm_max_output_tokens: int = 1024
 
     # Scheduler cron (hour, minute in Asia/Ho_Chi_Minh)
     article_sync_hour: int = 0

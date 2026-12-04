@@ -384,16 +384,15 @@ thái duyệt hiện tại.
 | Env var                     | Default       | Mô tả                                                                                                        |
 | --------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------ |
 | `NEO4J_URI`                 | —             | URI Neo4j (self-hosted qua docker-compose — dự án từng chạy AuraDB, đã migrate)                              |
-| `OPENAI_API_KEY`            | —             | API key OpenAI                                                                                               |
-| `GEMINI_API_KEY`            | —             | API key Gemini                                                                                               |
-| `GROQ_API_KEY`              | —             | API key Groq                                                                                                 |
+| `LLM_API_KEY`               | —             | API key của provider đang chọn                                                                              |
 | `LLM_PROVIDER`              | `openai`      | `"openai"` \| `"gemini"` \| `"groq"`                                                                         |
-| `LLM_MODEL`                 | `gpt-4o-mini` | Model LLM                                                                                                    |
+| `LLM_MODEL`                 | `gpt-6.2-sol` | Model dùng chung cho mọi service LLM                                                                        |
+| `LLM_MAX_OUTPUT_TOKENS`     | `1024`        | Giới hạn output-token chung                                                                                 |
 | `POSTGRES_HOST`             | `localhost`   | PostgreSQL host                                                                                              |
 | `INTERNAL_API_TOKEN`        | `""`          | Token kiểm tra từ Spring                                                                                     |
 | `EMBED_SECRET`              | `changeme`    | Secret cho `/embed/trigger`                                                                                  |
 | `EVAL_ENABLED`              | `false`       | Bật RAGAS evaluation                                                                                         |
-| `EVAL_METRICS_MODE`         | `local`       | `"local"` (proxy, không LLM) \| `"ragas"` (RAGAS thật, cần Groq quota) — xem §2.6                            |
+| `EVAL_METRICS_MODE`         | `local`       | `"local"` (proxy, không LLM) \| `"ragas"` (RAGAS thật, dùng provider chung) — xem §2.6                      |
 | `SQL_ANALYTICS_MONTHS`      | `6`           | Khoảng thời gian đọc tech_analytics                                                                          |
 | `STRATEGY_SELECTOR_ENABLED` | `true`        | Bật Strategy Selector (adaptive); `false` = quay về hành vi cũ, luôn chạy mọi nhánh — dùng cho ablation §2.3 |
 | `GRAPH_EXPANSION_ENABLED`   | `true`        | Bật mở rộng đồ thị đa bước                                                                                   |
@@ -635,7 +634,9 @@ curl -X POST http://localhost:8001/pipeline/trigger \
 | ------------------------ | -------- | ---------------------------------------- |
 | `NEO4J_URI`              | —        | URI Neo4j (self-hosted)                  |
 | `NEO4J_PASSWORD`         | —        | Mật khẩu Neo4j                           |
-| `OPENAI_API_KEY`         | —        | API key GPT-4o-mini (stage 4)            |
+| `LLM_API_KEY`            | —        | API key dùng chung cho Stage 4 labeling  |
+| `LLM_PROVIDER`           | `openai` | Provider chung                            |
+| `LLM_MODEL`              | `gpt-6.2-sol` | Model chung                           |
 | `INTERNAL_API_TOKEN`     | `""`     | Token kiểm tra `/pipeline/trigger`       |
 | `MLCLUSTER_MINIO_BUCKET` | `""`     | MinIO bucket artifacts (local nếu trống) |
 | `MLCLUSTER_SNAPSHOT_TAG` | `latest` | Tag snapshot để load                     |
@@ -846,7 +847,7 @@ docker compose --profile crawl --profile vector up
 ```bash
 # 1. Copy và điền .env
 cp .env.docker.example .env
-# Điền: OPENAI_API_KEY, JWT_SECRET, INTERNAL_API_TOKEN
+# Điền: LLM_PROVIDER, LLM_MODEL, LLM_API_KEY, JWT_SECRET, INTERNAL_API_TOKEN
 
 # 2. Build và start
 docker compose up --build -d

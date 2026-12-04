@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "PILOT_STOPPED_QUOTA_CORPUS_STABLE",
+  "corpus_id": "rag-corpus-2026-12-04-2006995e35e7ea9c",
+  "expected_fingerprint": "2006995e35e7ea9c674fe44e93d62b36c9604bf08e9bd66ec8e79e76e6cfbdd2",
+  "runtime_fingerprint_before_evidence": "2006995e35e7ea9c674fe44e93d62b36c9604bf08e9bd66ec8e79e76e6cfbdd2",
+  "runtime_fingerprint_after_evidence": "2006995e35e7ea9c674fe44e93d62b36c9604bf08e9bd66ec8e79e76e6cfbdd2",
+  "runtime_fingerprint_before_run": "2006995e35e7ea9c674fe44e93d62b36c9604bf08e9bd66ec8e79e76e6cfbdd2",
+  "runtime_fingerprint_after_stop": "2006995e35e7ea9c674fe44e93d62b36c9604bf08e9bd66ec8e79e76e6cfbdd2",
+  "after_stop_verified_at": "2026-12-04T02:07:03.881947+00:00",
+  "stable_during_ground_truth_queries": true,
+  "stable_from_pre_run_to_after_stop": true,
+  "matches_new_canonical_manifest": true,
+  "matches_runner_runtime_fingerprint": true,
+  "matches_checkpoint_using_original_serialization": true,
+  "vector_index_metadata_checksum": "82196351f1675b33991ba6345815d338054a9ff477e2553bab6f88b386a96a41",
+  "active_data_writers_detected": false,
+  "read_only_transactions": true,
+  "database_writes": 0,
+  "provider_generation_requests": 1,
+  "pilot_execution": {
+    "started": true,
+    "run_id": "groq-free-20261204T020048Z",
+    "completed_generation_rows": 1,
+    "stop_reason": "TOKEN_PER_MINUTE_QUOTA_EXCEEDED",
+    "before_check": "runner recorded and matched the expected fingerprint",
+    "during_check": "The run stopped inside the first question's variant batch before its batch-boundary check. A read-only post-stop fingerprint immediately after the run matched the pre-run fingerprint; no mid-batch check is claimed.",
+    "after_check": "read-only fingerprint verified at 2026-12-04T02:07:03.881947+00:00"
+  },
+  "evidence": {
+    "ground_truth_revalidation": "GROUND-TRUTH-REVALIDATION.json",
+    "change_analysis": "CORPUS-CHANGE-ANALYSIS.md",
+    "new_corpus_manifest": "NEW-CORPUS-MANIFEST.json",
+    "ground_truth_queries": [
+      "checkpoint-3/evidence-queries/SEM-01.sql",
+      "checkpoint-3/evidence-queries/SEM-01.cypher",
+      "checkpoint-3/evidence-queries/TEC-01.sql",
+      "checkpoint-3/evidence-queries/TEC-01.cypher",
+      "checkpoint-3/evidence-queries/COM-01.sql",
+      "checkpoint-3/evidence-queries/COM-01.cypher",
+      "checkpoint-3/evidence-queries/MUL-01.sql",
+      "checkpoint-3/evidence-queries/MUL-01.cypher",
+      "checkpoint-3/evidence-queries/SQL-01.sql",
+      "checkpoint-3/evidence-queries/UNA-01.sql",
+      "checkpoint-3/evidence-queries/UNA-01.cypher"
+    ]
+  }
+}

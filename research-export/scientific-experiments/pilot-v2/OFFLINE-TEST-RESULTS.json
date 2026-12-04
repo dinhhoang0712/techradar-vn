@@ -1,10 +1,10 @@
 {
   "test_command": "python run_offline_tests.py",
-  "tests": 48,
-  "passed": 48,
+  "tests": 51,
+  "passed": 51,
   "failed": 0,
   "skipped": 0,
-  "duration_seconds": 5.679013,
+  "duration_seconds": 2.188298,
   "network_calls": 0,
   "api_key_used": false,
   "results": [
@@ -26,6 +26,14 @@
     },
     {
       "test": "test_runner_core.VariantIsolationTests.test_d_e_f_require_explicit_adaptive_selection",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.GateTests.test_conservative_mode_accepts_unknown_account_tpd_without_fabricating_it",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.GateTests.test_conservative_mode_requires_local_budget_and_rpm_ceiling",
       "status": "PASSED"
     },
     {
@@ -114,6 +122,10 @@
     },
     {
       "test": "test_runner_core.ResponseAndQuotaTests.test_semantic_abstention_variants_are_detected",
+      "status": "PASSED"
+    },
+    {
+      "test": "test_runner_core.ResponseAndQuotaTests.test_unknown_tpd_uses_local_session_budget_and_stays_unknown",
       "status": "PASSED"
     },
     {

@@ -74,7 +74,10 @@ query
 ```env
 NEO4J_URI=neo4j+s://...
 NEO4J_PASSWORD=...
-OPENAI_API_KEY=...   # hoặc GEMINI_API_KEY nếu LLM_PROVIDER=gemini
+LLM_PROVIDER=openai
+LLM_MODEL=gpt-6.2-sol
+LLM_API_KEY=...
+LLM_MAX_OUTPUT_TOKENS=1024
 ```
 
 Xem đầy đủ tại [docs/AI_PLATFORM.md § 2.13](../../docs/AI_PLATFORM.md#213-cấu-hình-môi-trường).

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checkpoint": "pilot-v2",
-  "status": "INTEGRATION_FIXES_COMPLETE_PILOT_LOCKED",
+  "status": "HUMAN_REVIEW_COMPLETE_LIVE_PREFLIGHT_PENDING",
   "created_at": "2026-12-04",
   "source_scope": "research-export/scientific-experiments/pilot-v2",
   "source_sha256": {
@@ -11,18 +11,18 @@
     "run_offline_tests.py": "21bc6457d139181c889d9e5546a042ed237071e9330dbb9a14daddcb0ee4bf58",
     "prepare_ground_truth_revision.py": "6c8b26b8d471076d16798d9f1f8bd9179d4215f793f8553b4790c7a5bfe651d9",
     "tests/test_runner_core.py": "ac89cf620db9927c8d88fba2c53c37765fbcc1eb88982f0ec3388dc7e0569a0c",
-    "PILOT-GROUND-TRUTH-REVISION.jsonl": "eda725a92331b0cbecf92f7ba57f602e19122da2f490c897adb46f8f2a27b593",
-    "GROUND-TRUTH-REVISION-MANIFEST.json": "a6a8bd9d2b1f2a3b8fec0c0f9ed53f3b677919e9c3eb1c79bfb35cd2db732957",
-    "RATE-LIMIT-CONFIG.json": "db475ae554b953e719d65192c68d084650911d5157ca33ac351421abd3369402",
+    "PILOT-GROUND-TRUTH-REVISION.jsonl": "8e8797c4a0878a52ae927d4ceb90e747c20ab96f911ad8e4835c84874c8c406f",
+    "GROUND-TRUTH-REVISION-MANIFEST.json": "2e9ed0ba7b86d7a66f7c72f4869d115285a0a56619bae38909da1d7d1796b15b",
+    "RATE-LIMIT-CONFIG.json": "bf3f0619f44463fe2812b7b9b747a03f56603b595e12ee17191868865383ebd1",
     "VARIANT-CONFIGS.json": "c476ad8c0a65a2792621897de01d97ae34b60ef3bfa050d2f26cd8e0622b3005",
-    "CORPUS-MANIFEST.json": "0c8324d759aeabaa797de2c595cc25763f09e7c1247d7c64e5e97e607fcc612d",
-    "CORPUS-CHECKSUMS.json": "fb4e8df6aa1eced09d56b3d7da0cc648de71884a586fa99c9cc18739fcc23159",
+    "CORPUS-MANIFEST.json": "043101847532651c297a46b72f47e7a812bd99fee6d4b04fea6daaf2612b90b7",
+    "CORPUS-CHECKSUMS.json": "374c514fb8bc377f154c25c3025e8cd09b6a07e5100fcbcb750a3f223d373c83",
     "SQL-01-RUNTIME-CHECK.md": "2d201302c27416df586face66336bb801df2673cef1f84e17d027235069f7a31",
     "OFFLINE-TEST-RESULTS.json": "e24dca05d98ad5f7e55a20f6cc17ff92adf94f5a71b4dc7b3e0ad961f19ea95f",
     "OFFLINE-TEST-RESULTS.xml": "a5278288b43a9010e943305cf8c10ef69d9d510f422b50bfd5345567125b3690",
     "OFFLINE-TEST-SUMMARY.csv": "573926a6f82a00f51d81c0d227338a4121caa09152bcc3d8c93cffb21d0c0ed1",
     "RESUME-TEST-RESULTS.json": "db662d4fc7e4491ae650368cfa29466650d27ccb6f21d26d88d3e4239b629002",
-    "GROUND-TRUTH-REVIEW-SHEET.md": "be6ca03ee899990dc110840d76a809ab350e0c12c540fada1369989a643281f0",
+    "GROUND-TRUTH-REVIEW-SHEET.md": "fe8b258e1b54fbf14bccf26d5a7f853fdba14a4eabe8c995e227018d476102c6",
     "IMPLEMENTATION-RESULTS.md": "b2dc1061ad801ded0b28eb3a85c90b17f3ca837a37b1bd0ee8b9763991730d39"
   },
   "offline_tests": {
@@ -45,15 +45,15 @@
     "revision": 2,
     "questions_changed": false,
     "rubrics_changed": true,
-    "human_reviewed": 0,
-    "status": "MACHINE_VERIFIED_PENDING_HUMAN_REVIEW"
+    "human_reviewed": 6,
+    "status": "HUMAN_REVIEWED"
   },
   "pilot": {
     "provider": "groq",
     "model": "openai/gpt-oss-120b",
     "api_budget_usd": 0,
     "api_calls": 0,
-    "status": "LOCKED_PENDING_HUMAN_REVIEW_FREE_PLAN_LIMITS_AND_EXPLICIT_APPROVAL"
+    "status": "LOCKED_PENDING_ACCOUNT_EFFECTIVE_LIMIT_VALUES"
   },
   "sql_01": {
     "stored_values_match_evidence": true,

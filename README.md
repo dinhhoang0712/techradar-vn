@@ -580,7 +580,8 @@ cd tech-radar
 
 # 2. Điền environment variables
 cp .env.docker.example .env
-# Edit .env và điền OPENAI_API_KEY hoặc GEMINI_API_KEY cho chatbot
+# Chỉnh LLM_PROVIDER, LLM_MODEL và LLM_API_KEY trong .env
+# Cấu hình chung cho mọi service: docs/LLM_CONFIGURATION.md
 
 # 3. Khởi động toàn bộ hệ thống + bật crawler + seed dữ liệu ngay (khuyến nghị)
 RUN_JOBS_ON_START=true COMPOSE_PROFILES=crawl,vector docker compose up --build -d
@@ -660,11 +661,11 @@ APP_ENV=dev
 JWT_SECRET=your-secret-key-change-in-production
 INTERNAL_API_TOKEN=your-internal-token-for-python-services
 
-# LLM Provider (chọn một)
-LLM_PROVIDER=openai  # "openai" | "gemini" | "groq"
-OPENAI_API_KEY=sk-...
-GEMINI_API_KEY=...
-GROQ_API_KEY=...
+# Shared LLM configuration (RAG, data-platform and clustering)
+LLM_PROVIDER=openai
+LLM_MODEL=gpt-6.2-sol
+LLM_API_KEY=your-provider-api-key
+LLM_MAX_OUTPUT_TOKENS=1024
 
 # CORS
 CORS_ORIGINS=http://localhost:5173,http://localhost:3000

@@ -1,0 +1,7 @@
+variant,sample_count,mean_retrieval_seconds,median_retrieval_seconds,mean_generation_seconds,median_generation_seconds,mean_end_to_end_sequential_seconds,median_end_to_end_sequential_seconds,cold_start_seconds,model_warmup_seconds
+A,0,,,,,,,,
+B,0,,,,,,,,
+C,0,,,,,,,,
+D,0,,,,,,,,
+E,0,,,,,,,,
+F,0,,,,,,,,

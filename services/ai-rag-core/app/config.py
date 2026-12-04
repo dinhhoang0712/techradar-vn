@@ -21,11 +21,11 @@ class Settings(BaseSettings):
     # Chọn local hay AuraDB — đặt USE_LOCAL_NEO4J=true trong .env khi dev
     use_local_neo4j: bool = False
 
-    # LLM
-    gemini_api_key: str = ""
-    openai_api_key: str = ""
-    groq_api_key: str = ""
+    # Shared LLM configuration is supplied by the repository-root .env.
     llm_provider: str = "openai"  # "openai" | "gemini" | "groq"
+    llm_api_key: str = ""
+    llm_model: str = "gpt-6.2-sol"
+    llm_max_output_tokens: int = 1024
 
     # PostgreSQL
     postgres_host: str = "localhost"
@@ -42,7 +42,6 @@ class Settings(BaseSettings):
     reranker_backend: str = "onnx"  # "cross_encoder" | "onnx"
     reranker_model: str = "woxpas-ai/bge-reranker-v2-m3-onnx"
     reranker_onnx_file: str = "onnx/model_quantized.onnx"
-    llm_model: str = "gpt-4o-mini"
     embedding_dim: int = 768
     model_warmup: str = "blocking"  # "none" | "background" | "blocking"
     warmup_ner_model: bool = True

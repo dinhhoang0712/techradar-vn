@@ -1,0 +1,7 @@
+question_id,category,answerable,review_status,pilot_status,variants_completed,generated_answer,reviewer_assessment
+SEM-01,semantic_knowledge,true,MACHINE_VERIFIED_PENDING_HUMAN_REVIEW,NOT_RUN,0,,
+TEC-01,technology_job_retrieval,true,MACHINE_VERIFIED_PENDING_HUMAN_REVIEW,NOT_RUN,0,,
+COM-01,company_location_retrieval,true,MACHINE_VERIFIED_PENDING_HUMAN_REVIEW,NOT_RUN,0,,
+MUL-01,multi_hop_comparison,true,MACHINE_VERIFIED_PENDING_HUMAN_REVIEW,NOT_RUN,0,,
+SQL-01,sql_time_series,true,MACHINE_VERIFIED_PENDING_HUMAN_REVIEW,NOT_RUN,0,,
+UNA-01,unanswerable_insufficient_evidence,false,MACHINE_VERIFIED_PENDING_HUMAN_REVIEW,NOT_RUN,0,,

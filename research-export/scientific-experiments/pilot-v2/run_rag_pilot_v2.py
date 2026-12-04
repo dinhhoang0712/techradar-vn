@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import os
 import sys
 import time
 import inspect
@@ -17,29 +18,59 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path.insert(0, str(ROOT / "services" / "ai-rag-core"))
+AI_RAG_SOURCE_ROOT = ROOT / "services" / "ai-rag-core"
+if not (AI_RAG_SOURCE_ROOT / "app" / "core" / "prompt_builder.py").is_file():
+    AI_RAG_SOURCE_ROOT = ROOT
+sys.path.insert(0, str(AI_RAG_SOURCE_ROOT))
 sys.path.insert(0, str(HERE))
 
 from runner_core import (  # noqa: E402
+    MAX_PROMPT_INPUT_TOKENS,
     MODEL,
     QuotaTracker,
     ProviderError,
     ProviderResponse,
+    StopRun,
     VARIANTS,
+    estimate_prompt_input_tokens,
     fingerprint_inputs,
     load_jsonl,
     run_rows,
     sha256_json,
+    sanitize,
     _run_rows_async,
     validate_account_config,
     validate_ground_truth,
 )
 from fingerprint_corpus import PG_COMPONENTS
 
-RATE_CONFIG_PATH = HERE / "RATE-LIMIT-CONFIG.json"
-GROUND_TRUTH_PATH = HERE / "PILOT-GROUND-TRUTH-REVISION.jsonl"
-RESULT_PATH = HERE / "pilot-results-groq-v2.jsonl"
-RUN_MANIFEST_PATH = HERE / "pilot-run-manifest-groq-v2.json"
+OUTPUT_DIR = Path(os.environ.get("PILOT_OUTPUT_DIR", str(HERE))).resolve()
+RATE_CONFIG_PATH = Path(
+    os.environ.get("PILOT_RATE_CONFIG_PATH", str(HERE / "RATE-LIMIT-CONFIG.json"))
+).resolve()
+GROUND_TRUTH_PATH = Path(
+    os.environ.get("PILOT_GROUND_TRUTH_PATH", str(HERE / "PILOT-GROUND-TRUTH-REVISION.jsonl"))
+).resolve()
+CORPUS_MANIFEST_PATH = Path(
+    os.environ.get("PILOT_CORPUS_MANIFEST_PATH", str(HERE / "CORPUS-MANIFEST.json"))
+).resolve()
+CORPUS_CHECKSUMS_PATH = Path(
+    os.environ.get("PILOT_CORPUS_CHECKSUMS_PATH", str(HERE / "CORPUS-CHECKSUMS.json"))
+).resolve()
+SEED_RESULT_PATH = (
+    Path(os.environ["PILOT_SEED_RESULT_PATH"]).resolve()
+    if os.environ.get("PILOT_SEED_RESULT_PATH")
+    else None
+)
+SEED_MANIFEST_PATH = (
+    Path(os.environ["PILOT_SEED_MANIFEST_PATH"]).resolve()
+    if os.environ.get("PILOT_SEED_MANIFEST_PATH")
+    else None
+)
+RESULT_PATH = OUTPUT_DIR / os.environ.get("PILOT_RESULT_FILENAME", "pilot-results-groq-v2.jsonl")
+RUN_MANIFEST_PATH = OUTPUT_DIR / os.environ.get(
+    "PILOT_MANIFEST_FILENAME", "pilot-run-manifest-groq-v2.json"
+)
 
 NEO4J_FINGERPRINT_QUERIES = (
     ("neo4j_articles", "MATCH (a:Article) RETURN a.id AS id,a.title AS title,a.content AS content,a.url AS url,a.source_url AS source_url,a.source_platform AS source_platform,a.published_date AS published_date ORDER BY id"),
@@ -118,15 +149,20 @@ def _runtime_config(raw: dict[str, Any]) -> dict[str, Any]:
         "zero_cost_confirmed": raw.get("zero_cost_confirmed") is True,
         "pilot_approved": raw.get("pilot_approved") is True,
         "api_calls_enabled": raw.get("api_calls_enabled") is True,
+        "quota_mode": raw.get("quota_mode"),
         "limits": {
-            "rpm": effective.get("rpm"),
+            "rpm": effective.get("local_rpm_ceiling")
+            if raw.get("quota_mode") == "conservative_pilot"
+            else effective.get("rpm"),
             "rpd": effective.get("rpd"),
             "tpm": effective.get("tpm"),
             "tpd": effective.get("tpd"),
             "remaining_requests": effective.get("remaining_requests"),
             "remaining_tpm": effective.get("remaining_tpm"),
             "remaining_tpd": effective.get("remaining_tpd"),
+            "local_session_token_budget": effective.get("local_session_token_budget"),
         },
+        "max_prompt_input_tokens": raw.get("prompt_input_token_cap"),
     }
 
 
@@ -166,6 +202,39 @@ def _build_retriever(dependencies: dict[str, Any] | None = None):
         else:
             value = fn(*args, **kwargs)
         return await value if inspect.isawaitable(value) else value
+
+    def safe_messages(messages: list[dict[str, Any]]) -> list[dict[str, str]]:
+        return [
+            {
+                "role": str(message.get("role", "user")),
+                "content": sanitize(str(message.get("content", ""))),
+            }
+            for message in messages
+        ]
+
+    def context_record_reference(item: Any) -> dict[str, str]:
+        fields = (
+            "id",
+            "article_id",
+            "job_id",
+            "company_id",
+            "technology_name",
+            "related_tech",
+        )
+        reference = {}
+        if isinstance(item, dict):
+            identifier = next((item[field] for field in fields if item.get(field)), None)
+            if identifier is not None:
+                reference["id"] = sanitize(str(identifier))[:200]
+        encoded = json.dumps(
+            item,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+            default=str,
+        ).encode("utf-8")
+        reference["record_sha256"] = hashlib.sha256(encoded).hexdigest()
+        return reference
 
     async def retrieve(candidate: dict[str, Any], variant: dict[str, Any]) -> dict[str, Any]:
         stage_latencies: dict[str, float] = {}
@@ -256,16 +325,60 @@ def _build_retriever(dependencies: dict[str, Any] | None = None):
                 )
             if selected["vector"]:
                 branches["rerank"] = articles
-        messages = await measured(
-            "prompt_build",
-            "build_messages",
-            query,
-            articles,
-            graph_data,
-            sql_data=branches.get("sql", []),
-            subgraph_triples=expansion,
-            threaded=True,
+        prompt_articles = list(articles)
+        prompt_graph_data = dict(graph_data)
+        for key in ("jobs", "companies", "related_tech"):
+            prompt_graph_data[key] = list(graph_data.get(key, []) or [])
+        prompt_sql_data = list(branches.get("sql", []) or [])
+        prompt_expansion = list(expansion)
+
+        async def build_prompt() -> list[dict[str, Any]]:
+            return await measured(
+                "prompt_build",
+                "build_messages",
+                query,
+                prompt_articles,
+                prompt_graph_data,
+                sql_data=prompt_sql_data,
+                subgraph_triples=prompt_expansion,
+                threaded=True,
+            )
+
+        messages = await build_prompt()
+        original_prompt_input_tokens = estimate_prompt_input_tokens(safe_messages(messages))
+        current_prompt_input_tokens = original_prompt_input_tokens
+        dropped_context = {
+            "expansion_triples": 0,
+            "graph_jobs": 0,
+            "graph_companies": 0,
+            "related_technologies": 0,
+            "analytics_rows": 0,
+            "vector_articles": 0,
+        }
+        dropped_context_records = {name: [] for name in dropped_context}
+        removable_contexts = (
+            ("expansion_triples", prompt_expansion),
+            ("graph_jobs", prompt_graph_data["jobs"]),
+            ("graph_companies", prompt_graph_data["companies"]),
+            ("related_technologies", prompt_graph_data["related_tech"]),
+            ("analytics_rows", prompt_sql_data),
+            ("vector_articles", prompt_articles),
         )
+        while current_prompt_input_tokens > MAX_PROMPT_INPUT_TOKENS:
+            for context_name, context_items in removable_contexts:
+                if context_items:
+                    removed_item = context_items.pop()
+                    dropped_context[context_name] += 1
+                    dropped_context_records[context_name].append(
+                        context_record_reference(removed_item)
+                    )
+                    break
+            else:
+                raise StopRun(
+                    "The fixed system prompt, question, and instructions exceed the approved prompt-token cap."
+                )
+            messages = await build_prompt()
+            current_prompt_input_tokens = estimate_prompt_input_tokens(safe_messages(messages))
         safe_contexts = [item.get("content", "") for item in articles if isinstance(item, dict)]
         source_ids = [
             str(item.get("id") or item.get("article_id") or item.get("job_id"))
@@ -278,6 +391,17 @@ def _build_retriever(dependencies: dict[str, Any] | None = None):
                     evidence_id = item.get("id") or item.get("job_id") or item.get("company_id")
                     if evidence_id:
                         source_ids.append(str(evidence_id))
+        prompt_source_ids = []
+        for items in (
+            prompt_articles,
+            prompt_graph_data["jobs"],
+            prompt_graph_data["companies"],
+        ):
+            for item in items:
+                if isinstance(item, dict):
+                    evidence_id = item.get("id") or item.get("article_id") or item.get("job_id") or item.get("company_id")
+                    if evidence_id:
+                        prompt_source_ids.append(str(evidence_id))
         return {
             "messages": messages,
             "contexts": safe_contexts,
@@ -285,6 +409,15 @@ def _build_retriever(dependencies: dict[str, Any] | None = None):
             "successful_branches": list(branches),
             "selected_branches": selected,
             "retrieved_evidence_ids": sorted(set(source_ids)),
+            "prompt_evidence_ids": sorted(set(prompt_source_ids)),
+            "context_truncation": {
+                "applied": any(dropped_context.values()),
+                "max_prompt_input_tokens": MAX_PROMPT_INPUT_TOKENS,
+                "estimated_prompt_input_tokens_before": original_prompt_input_tokens,
+                "estimated_prompt_input_tokens_after": current_prompt_input_tokens,
+                "dropped_context_counts": dropped_context,
+                "dropped_context_records": dropped_context_records,
+            },
             "stage_latencies_seconds": stage_latencies,
         }
 
@@ -344,23 +477,23 @@ def main() -> None:
             reasoning_effort="low",
         )
 
-    corpus_manifest = json.loads((HERE / "CORPUS-MANIFEST.json").read_text(encoding="utf-8"))
-    corpus_checksums = json.loads((HERE / "CORPUS-CHECKSUMS.json").read_text(encoding="utf-8"))
+    corpus_manifest = json.loads(CORPUS_MANIFEST_PATH.read_text(encoding="utf-8"))
+    corpus_checksums = json.loads(CORPUS_CHECKSUMS_PATH.read_text(encoding="utf-8"))
     corpus_fingerprint, config_fingerprint = fingerprint_inputs(corpus_manifest, VARIANTS)
     source_paths = [
         Path(__file__),
         Path(__file__).with_name("runner_core.py"),
-        ROOT / "services/ai-rag-core/app/core/prompt_builder.py",
-        ROOT / "services/ai-rag-core/app/prompts/system_prompt.txt",
-        ROOT / "services/ai-rag-core/app/prompts/rag_template.txt",
-        ROOT / "services/ai-rag-core/app/core/retriever.py",
-        ROOT / "services/ai-rag-core/app/core/retriever_graph.py",
-        ROOT / "services/ai-rag-core/app/core/retriever_sql.py",
-        ROOT / "services/ai-rag-core/app/core/retriever_graph_expand.py",
-        ROOT / "services/ai-rag-core/app/core/context_ranker.py",
-        ROOT / "services/ai-rag-core/app/core/reranker.py",
-        ROOT / "services/ai-rag-core/app/core/strategy_selector.py",
-        ROOT / "services/ai-rag-core/app/config.py",
+        AI_RAG_SOURCE_ROOT / "app/core/prompt_builder.py",
+        AI_RAG_SOURCE_ROOT / "app/prompts/system_prompt.txt",
+        AI_RAG_SOURCE_ROOT / "app/prompts/rag_template.txt",
+        AI_RAG_SOURCE_ROOT / "app/core/retriever.py",
+        AI_RAG_SOURCE_ROOT / "app/core/retriever_graph.py",
+        AI_RAG_SOURCE_ROOT / "app/core/retriever_sql.py",
+        AI_RAG_SOURCE_ROOT / "app/core/retriever_graph_expand.py",
+        AI_RAG_SOURCE_ROOT / "app/core/context_ranker.py",
+        AI_RAG_SOURCE_ROOT / "app/core/reranker.py",
+        AI_RAG_SOURCE_ROOT / "app/core/strategy_selector.py",
+        AI_RAG_SOURCE_ROOT / "app/config.py",
     ]
     source_hashes = {
         str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
@@ -385,6 +518,38 @@ def main() -> None:
     )
     limits = account_config["limits"]
     quota = QuotaTracker(limits)
+    seed_rows = []
+    if SEED_RESULT_PATH or SEED_MANIFEST_PATH:
+        if not SEED_RESULT_PATH or not SEED_MANIFEST_PATH:
+            raise RuntimeError("Both seed result and seed manifest paths must be configured.")
+        seed_payload = SEED_RESULT_PATH.read_bytes()
+        source_manifest = json.loads(SEED_MANIFEST_PATH.read_text(encoding="utf-8"))
+        source_results_sha256 = hashlib.sha256(seed_payload).hexdigest()
+        if source_manifest.get("results_sha256") != source_results_sha256:
+            raise RuntimeError("Seed result checksum differs from its historical manifest.")
+        historical_rows = [
+            json.loads(line)
+            for line in seed_payload.decode("utf-8").splitlines()
+            if line.strip()
+        ]
+        seed_row = next(
+            (
+                row
+                for row in historical_rows
+                if row.get("question_id") == "SEM-01" and row.get("variant") == "A"
+            ),
+            None,
+        )
+        if seed_row is None:
+            raise RuntimeError("Historical result does not contain SEM-01/A.")
+        seed_rows.append(
+            {
+                "row": seed_row,
+                "source_manifest": source_manifest,
+                "source_results_sha256": source_results_sha256,
+                "source_row_sha256": sha256_json(seed_row),
+            }
+        )
     run_rows(
         candidates=candidates,
         account_config=account_config,
@@ -397,6 +562,8 @@ def main() -> None:
         generate=generate,
         current_corpus_fingerprint=_runtime_corpus_fingerprint,
         vector_index_metadata_fingerprint=corpus_checksums["vector_index_metadata_checksum"],
+        seed_rows=seed_rows,
+        run_id=os.environ.get("PILOT_RUN_ID"),
     )
 
 

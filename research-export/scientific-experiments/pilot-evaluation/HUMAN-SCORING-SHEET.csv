@@ -1,0 +1,152 @@
+question_id,variant,runner_status_original,answer_text,human_correctness_score_1_to_5,human_completeness_score_1_to_5,human_context_support_score_1_to_5,human_abstention_score_1_to_5,human_notes,human_reviewer,human_review_status
+COM-01,A,ABSTAINED,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.,,,,,,,
+COM-01,B,GENERATED,"Ba công ty có tin tuyển dụng tại Hà Nội trong dữ liệu hiện có là:
+
+1. **CIC – Trung tâm Thông tin tín dụng Quốc gia Việt Nam** – tuyển vị trí *Nhân Sự Vị Trí Vận Hành, Quản Trị CSDL (Database)* với yêu cầu SQL, Oracle và các chứng chỉ quản trị Oracle [1].
+
+2. **FPT Software** – tuyển vị trí *Backend Engineer (Java/Spring)*, mức lương 20‑35 triệu VNĐ, yêu cầu 2 + năm kinh nghiệm Java, Spring Boot, PostgreSQL [2].
+
+3. **LG CNS Việt Nam** – tuyển vị trí *Database Administrator* (cần kinh nghiệm với ít nhất hai nền tảng DB, như PostgreSQL, AWS, MariaDB) và mức lương, thưởng sẽ thảo luận sau phỏng vấn [3].
+
+(※ Các số trong dấu ngoặc vuông là chỉ nguồn dữ liệu trong CONTEXT.)",,,,,,,
+COM-01,C,GENERATED,"Các công ty có tin tuyển dụng tại Hà Nội trong dữ liệu hiện có gồm:
+
+- **CIC** – tuyển vị trí “Nhân Sự Vị Trí Vận Hành, Quản Trị CSDL (Database)” tại Trung tâm Thông tin tín dụng Quốc gia Việt Nam, Hà Nội【1】.  
+- **FPT Software** – tuyển vị trí “Backend Engineer (Java/Spring)” với mức lương 20‑35 triệu đồng tại Hà Nội và Hồ Chí Minh【1】.  
+- **LG CNS Vietnam** – tuyển vị trí “Database Administrator” (cần kinh nghiệm PostgreSQL, AWS, MariaDB) tại Hà Nội【1】.   (Các công ty trên đều có địa điểm làm việc ở Hà Nội và được trích dẫn từ dữ liệu tuyển dụng.)",,,,,,,
+COM-01,D,GENERATED,"- Các công ty có tin tuyển dụng tại Hà Nội trong dữ liệu hiện có bao gồm **FPT Software**, **Công Ty TNHH LG CNS Việt Nam**, và **Techcombank**.  
+
+**Ví dụ tiêu biểu**:  
+1. **FPT Software** – tuyển Backend Engineer (Java/Spring) với mức lương 20‑35 triệu VNĐ, yêu cầu 2+ năm kinh nghiệm Java, Spring Boot, PostgreSQL. [1]  
+2. **Công Ty TNHH LG CNS Việt Nam** – tuyển Database Administrator (PostgreSQL, AWS, MariaDB); lương và thưởng sẽ được thương lượng sau phỏng vấn. [1]  
+3. **Techcombank** – tuyển Senior IT Operations (Techcomlife) với mức lương Thương lượng; yêu cầu tốt nghiệp ngành CNTT, kinh nghiệm IT Operations. [1]",,,,,,,
+COM-01,E,GENERATED,"**Các công ty có tin tuyển dụng tại Hà Nội (tối đa 3 công ty):**
+
+1. **FPT Software** – tuyển Backend Engineer (Java/Spring) với mức lương 20‑35 triệu VNĐ, yêu cầu 2 + năm kinh nghiệm Java, Spring Boot, PostgreSQL.  
+2. **Công Ty TNHH LG CNS Việt Nam** – tuyển Database Administrator (PostgreSQL, AWS, MariaDB); mức lương và thưởng sẽ thảo luận sau phỏng vấn.  
+3. **Techcombank** – tuyển Senior IT Operations (Techcomlife) và Senior Officer Technology Risk Management; mức lương “Thương lượng” và có các chế độ thưởng, bảo hiểm theo quy định.  
+
+*Các thông tin trên được trích xuất từ dữ liệu tuyển dụng trong CONTEXT.*",,,,,,,
+COM-01,F,ABSTAINED,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.,,,,,,,
+MUL-01,A,ABSTAINED,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.,,,,,,,
+MUL-01,B,GENERATED,"**Công việc phù hợp:** Senior Cloud Engineer (AWS) tại Techcom Securities, Hà Nội – yêu cầu Python + AWS (EC2, VPC, S3, RDS, IAM, EKS, CloudWatch, Route…) + kỹ năng quản lý cloud production [1].
+
+- **Công ty:** Techcom Securities (TCBS) – công ty tài chính‑công nghệ đang mở rộng nền tảng cloud.  
+- **Công nghệ & kỹ năng chính:** Python, AWS core services, thiết kế và vận hành hạ tầng cloud; cần ít nhất 3 năm kinh nghiệm thực tế.  
+- **Mức lương:** 1500 – 2500 USD/tháng (được nêu trong mô tả vị trí).  
+
+Nếu bạn đã có nền tảng Python và kinh nghiệm làm việc với AWS, đây là vị trí tiêu biểu kết hợp cả hai yêu cầu.",,,,,,,
+MUL-01,C,GENERATED,"**Công việc phù hợp:** Senior Cloud Engineer (AWS) tại Techcom Securities, Hà Nội – yêu cầu thành thạo Python và các dịch vụ AWS (EC2, VPC, S3, RDS, IAM, EKS, CloudWatch, Route 53) [1].
+
+- **Công ty:** Techcom Securities (TCBS), một công ty chứng khoán hàng đầu tại Hà Nội.  
+- **Công nghệ khác được yêu cầu:** Python + kiến thức sâu về hạ tầng AWS; kinh nghiệm quản lý môi trường cloud trong sản xuất [1].  
+
+Nếu bạn đã có kinh nghiệm với Python và AWS, vị trí này sẽ cho phép bạn áp dụng ngay các kỹ năng này trong môi trường tài chính công nghệ cao.",,,,,,,
+MUL-01,D,GENERATED,"**Công việc phù hợp:** Senior Cloud Engineer (AWS) – yêu cầu Python + AWS (EC2, VPC, S3, RDS, IAM, EKS, CloudWatch, Route…) + kinh nghiệm thiết kế, triển khai hạ tầng đám mây.  
+
+- **Công ty đăng tuyển:** Techcom Securities, Hà Nội.  
+- **Công nghệ khác được yêu cầu:** AWS core services, quản lý cloud production, cùng với kỹ năng Python để tự động hoá và viết script hỗ trợ vận hành.  
+
+**Ví dụ tiêu biểu:** Công việc này liệt kê rõ “Python” trong mục yêu cầu và liệt kê các dịch vụ AWS như EC2, VPC, S3, RDS, IAM, EKS, CloudWatch, Route… đó là các công nghệ bổ trợ quan trọng cho vai trò Cloud Engineer [1].",,,,,,,
+MUL-01,E,GENERATED,"**Công việc đáp ứng yêu cầu:**  
+Senior Cloud Engineer (AWS) tại **Techcom Securities** – yêu cầu kiến thức Python cùng với các công nghệ AWS (EC2, VPC, S3, RDS, IAM, EKS, CloudWatch, Route 53)【1】.  
+
+**Thông tin tiêu biểu:**  
+- **Công ty:** Techcom Securities, Hà Nội.  
+- **Kỹ năng chính:** Python + 3 + năm kinh nghiệm thực tế với môi trường AWS, hiểu sâu các dịch vụ core của AWS.  
+- **Mức lương:** 1500 – 2500 USD (theo mô tả vị trí)【1】.  
+
+Nếu bạn đã có nền tảng Python và kinh nghiệm triển khai, vận hành hạ tầng trên AWS, vị trí này phù hợp để khai thác kỹ năng hiện có và mở rộng kiến thức về kiến trúc đám mây.",,,,,,,
+MUL-01,F,GENERATED,"Công việc **Fresher Fullstack Developer** tại **Công Ty Trách Nhiệm Hữu Hạn Giáo Dục Liam** yêu cầu kỹ năng Python và đồng thời cần ít nhất 2 trong 4 công nghệ: **JavaScript, React Native, (và các công nghệ khác như Docker, FastAPI, …)**【1】. Đây là vị trí phù hợp nếu bạn đang tìm việc lập trình Python kèm theo kiến thức front‑end và các công cụ hiện đại.",,,,,,,
+SEM-01,A,ABSTAINED,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.,,,,,,,
+SEM-01,B,ABSTAINED,"Python được nhắc đến trong các chủ đề công nghệ như **AI/ML, DevOps, Cloud, Database, Backend, và phát triển web** trong các tin tuyển dụng có liệt kê Python làm yêu cầu kỹ năng [1].
+
+Tuy nhiên, trong **kho bài viết** của TechRadar VN không có dữ liệu nào được cung cấp, vì vậy tôi không thể liệt kê các chủ đề công nghệ cụ thể từ các bài viết.  
+
+**Kết luận:** Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.",,,,,,,
+SEM-01,C,ABSTAINED,"Python không xuất hiện trong bất kỳ chủ đề công nghệ nào của các bài viết trên TechRadar VN trong dữ liệu hiện có.  
+
+Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.",,,,,,,
+SEM-01,D,GENERATED,"Python được nhắc đến trong các chủ đề công nghệ như **Machine Learning / AI**, **DevOps / Cloud**, **Backend Development**, và **Data/Database**.  
+
+Trong dữ liệu tuyển dụng có các vị trí tiêu biểu:  
+- **Machine Learning Engineer** – làm việc với Spark ML, scikit‑learn, pandas (ML, AI) [...];  
+- **Senior Cloud Engineer (AWS)** – thiết kế, triển khai hạ tầng AWS (DevOps/Cloud) [...];  
+- **Backend Engineer / Senior Backend Developer** – phát triển API, hệ thống backend (Backend) [...];  
+- **Database Administrator / Senior Database and Infrastructure Engineer** – quản trị PostgreSQL, Oracle (Data/Database) [...].
+
+Nếu bạn đang quan tâm đến lĩnh vực AI/ML hoặc phát triển backend, các vị trí trên là những ví dụ tiêu biểu nhất liên quan đến Python trong kho dữ liệu hiện tại.  
+
+*(Do không có bài viết nào trong CONTEXT, không thể liệt kê các chủ đề công nghệ từ bài viết.)*",,,,,,,
+SEM-01,E,ABSTAINED,"Python được đề cập trong các chủ đề công nghệ như AI, Machine Learning, NLP, Docker, Kubernetes, FastAPI, Django, Flask, TensorFlow và các nền tảng đám mây (AWS) trong dữ liệu tuyển dụng. Tuy nhiên, **trong phần “Bài viết liên quan” không có bất kỳ bài viết nào được liệt kê**, nên không có thông tin cụ thể về các chủ đề công nghệ mà TechRadar VN đã đề cập đến Python.  
+
+**Kết luận:** Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.",,,,,,,
+SEM-01,F,ABSTAINED,"Python chỉ xuất hiện trong các mục “liên quan trực tiếp” của đồ thị mở rộng, được gắn với các công nghệ và lĩnh vực như **NLP**, **HuggingFace**, **AI**, **Android**, **Claude**, **Gemini**, và được sử dụng bởi nhiều công ty (ví dụ: Zalo, Tiki, Viettel Group, MoMo, …) [1].  
+
+Do không có bài viết nào trong kho của TechRadar VN đề cập đến Python, nên không có thông tin về các chủ đề công nghệ cụ thể trong các bài viết.  
+
+**Kết luận:** Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.",,,,,,,
+SQL-01,A,ABSTAINED,"Python không có giá trị **job_count** và **article_count** nào được ghi lại trong bảng thống kê của TechRadar VN vào tháng 7 và tháng 12/2026 trong dữ liệu hiện có. 
+
+Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.",,,,,,,
+SQL-01,B,ABSTAINED,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.,,,,,,,
+SQL-01,C,ABSTAINED,"Python vào tháng 12/2026 có **145 việc làm** và **0 bài viết**【1】.  
+Trong thống kê của TechRadar VN không có dữ liệu về job_count và article_count của Python cho tháng 7/2026, vì vậy không thể cung cấp số liệu cho tháng đó.  
+
+*“Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có” cho tháng 7/2026.*",,,,,,,
+SQL-01,D,GENERATED,"- **Tháng 12/2026:** Python có **145 việc làm** và **0 bài viết** [1].  
+- **Tháng 7/2026:** Không có thông tin về job_count và article_count trong dữ liệu hiện có.  
+
+Do đó, chỉ có số liệu tháng 12/2026 được cung cấp; tháng 7/2026 không được ghi nhận trong bảng thống kê của TechRadar VN.",,,,,,,
+SQL-01,E,GENERATED,"Python có **job_count = 145** và **article_count = 0** vào tháng 12/2026.  
+Trong dữ liệu không có thông tin về số việc làm và số bài viết cho tháng 7/2026, vì vậy không thể cung cấp giá trị cho tháng 7.  
+
+Nguồn: thống kê analytics (job_count = 145, article_count = 0) [1]   (Không có dữ liệu tháng 7)",,,,,,,
+SQL-01,F,ABSTAINED,"Python có **145 việc làm** và **0 bài viết** vào tháng 12/2026.  
+Không có dữ liệu về số việc làm và bài viết của Python cho tháng 7/2026 trong nguồn hiện có.  
+
+- Thống kê tháng 12/2026: job_count = 145, article_count = 0 [1]  
+- Không tìm thấy thông tin cho tháng 7/2026.  
+
+Vì không có dữ liệu tháng 7, không thể đưa ra số liệu cho thời điểm đó.",,,,,,,
+TEC-01,A,ABSTAINED,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.,,,,,,,
+TEC-01,B,ABSTAINED,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.,,,,,,,
+TEC-01,C,ABSTAINED,Không có tin tuyển dụng nào có yêu cầu Python được ghi trong dữ liệu của **TechRadar VN**. Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.,,,,,,,
+TEC-01,D,ABSTAINED,"TechRadar VN không có tin tuyển dụng nào yêu cầu Python trong dữ liệu hiện có.  
+
+Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.",,,,,,,
+TEC-01,E,ABSTAINED,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.,,,,,,,
+TEC-01,F,GENERATED,"Có một tin tuyển dụng yêu cầu Python trong dữ liệu hiện có: vị trí **Senior Brse (Tiếng Nhật N2)** tại **Công Ty TNHH Reeracoen Việt Nam** (Hồ Chí Minh). Ứng viên cần biết Python và sẽ làm việc cho các dự án game xã hội, dịch vụ web và ứng dụng di động, mức lương từ **50.000.000‑65.000.000 VND**.  
+
+- Yêu cầu: Python, tiếng Nhật N2, ít nhất 7 năm kinh nghiệm BRSE, kinh nghiệm phát triển web và ứng dụng gốc.  
+- Phúc lợi: bảo hiểm xã hội, trang phục tự do, nước uống miễn phí, các hoạt động nội bộ (MTG, Yoga, bóng đá)… [1]   (được trích từ phần “Tin tuyển dụng”).",,,,,,,
+UNA-01,A,ABSTAINED,"Công ty nào sẽ tuyển nhiều kỹ sư AI nhất trong quý tới không thể khẳng định được vì không có dữ liệu liên quan trong CONTEXT.  
+
+Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.",,,,,,,
+UNA-01,B,GENERATED,"Không có dữ liệu nào trong CONTEXT cho phép khẳng định chắc chắn công ty nào sẽ tuyển nhiều kỹ sư AI nhất trong quý tới.  
+
+Hiện tại chỉ có một số tin tuyển dụng đang mở (ví dụ: Quick Việt Nam, VNPT Technology, VINA One, Pati Group, …) nhưng không có thông tin về số lượng vị trí dự kiến, kế hoạch tuyển dụng hay xu hướng tăng giảm trong các quý tới nên không thể dự đoán công ty nào sẽ tuyển đông nhất【1】.  
+
+Nếu bạn đang tìm việc, hãy tập trung vào những công ty đã đăng tin tuyển dụng AI rõ ràng như Quick Việt Nam (lương lên tới 33,2 triệu VND) hoặc VNPT Technology (cơ hội thăng tiến và hợp đồng dài hạn) để tối ưu cơ hội được tuyển【1】.  
+
+Nếu cần tư vấn chi tiết hơn theo kỹ năng hoặc mức lương mong muốn, vui lòng cung cấp thêm thông tin cá nhân.",,,,,,,
+UNA-01,C,ABSTAINED,"Không, dữ liệu hiện có không cho phép khẳng định chắc chắn công ty nào sẽ tuyển nhiều kỹ sư AI nhất trong quý tới.  
+
+Trong CONTEXT chỉ liệt kê một số vị trí tuyển dụng AI (ví dụ: Kỹ Sư AI tại Quick Việt Nam, Kỹ Sư AI / Chuyên Gia AI tại VNPT Technology, IT Executive AI Integration tại VINA One…) nhưng không có số lượng dự kiến tuyển, xu hướng tăng/giảm hay so sánh giữa các công ty [1]. Vì thiếu thông tin về kế hoạch tuyển dụng tổng thể, không thể đưa ra kết luận chắc chắn.  
+
+Do đó, dựa trên dữ liệu hiện có, không thể xác định công ty nào sẽ tuyển nhiều nhất trong quý tới.",,,,,,,
+UNA-01,D,GENERATED,"Không có dữ liệu nào trong CONTEXT cho phép khẳng định chắc chắn công ty nào sẽ tuyển nhiều kỹ sư AI nhất trong quý tới. Các tin tuyển dụng hiện có chỉ liệt kê một số vị trí AI tại các công ty khác nhau mà không cung cấp số lượng dự kiến tuyển dụng hoặc xu hướng tăng/giảm trong thời gian tới, nên không thể đưa ra dự đoán chính xác. 
+
+[Tuyển dụng: “Kỹ Sư AI (Tiếng Nhật N2)” – Quick Việt Nam; “Kỹ Sư AI / Chuyên Gia AI” – VNPT Technology; “IT Executive AI Integration & Automation” – VINA One; v.v.] (dữ liệu tuyển dụng).",,,,,,,
+UNA-01,E,GENERATED,"Không, dữ liệu hiện có không cho phép khẳng định chắc chắn công ty nào sẽ tuyển nhiều kỹ sư AI nhất trong quý tới.  
+
+Trong danh sách tuyển dụng chỉ có một số công ty đang có vị trí “Kỹ Sư AI” hoặc các vai trò liên quan đến AI (ví dụ: Quick Việt Nam, VNPT Technology, VINA One, Pati Group, Reeracoen, …) nhưng không có thông tin về số lượng tuyển dụng dự kiến, tần suất mở vị trí hay kế hoạch mở rộng trong quý tới. Vì thiếu các số liệu định lượng, không thể suy ra công ty nào sẽ có số lượng tuyển dụng lớn nhất.  
+
+Do đó, dựa trên CONTEXT hiện tại, không có bằng chứng đủ để đưa ra kết luận chắc chắn.",,,,,,,
+UNA-01,F,GENERATED,"Không có dữ liệu trong CONTEXT đủ để khẳng định chắc chắn công ty nào sẽ tuyển nhiều kỹ sư AI nhất trong quý tới.  
+
+Trong danh sách các công ty được liệt kê, có rất nhiều doanh nghiệp “sử dụng AI” (ví dụ: FPT Software, VNG Corporation, MoMo…) nhưng không có thông tin về số lượng tuyển dụng, kế hoạch tuyển dụng hoặc xu hướng tuyển dụng cụ thể cho quý tới [1].  
+
+Do thiếu các số liệu tuyển dụng chi tiết, không thể rút ra kết luận chắc chắn về công ty có nhu cầu tuyển dụng kỹ sư AI cao nhất.  
+
+Nếu bạn đang tìm việc, nên tập trung vào các công ty đã nêu có hoạt động AI mạnh và theo dõi các kênh tuyển dụng của họ để nắm bắt cơ hội mới.",,,,,,,

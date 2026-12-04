@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="330" viewBox="0 0 650 330">
+<style>text{font-family:Arial,sans-serif;fill:#222}.small{font-size:12px}.axis{stroke:#555;stroke-width:1}.grid{stroke:#ddd;stroke-width:1}</style>
+<title>SQL-01 historical-row loss in retrieval and prompt formatting</title>
+<desc>Read-only replay returned two SQL rows; reranking retained one and formatting emitted only December, dropping the July row from the prompt.</desc>
+<text x="325" y="28" text-anchor="middle" font-size="18" font-weight="bold">SQL-01 historical-row loss in retrieval and prompt formatting</text>
+<rect x="170" y="112.0" width="90" height="148.0" fill="#377eb8"/>
+<text class="small" x="215" y="280" text-anchor="middle">SQL rows before rerank</text>
+<text x="215" y="104.0" text-anchor="middle" font-weight="bold">2</text>
+<rect x="390" y="186.0" width="90" height="74.0" fill="#e6ab02"/>
+<text class="small" x="435" y="280" text-anchor="middle">After unified rerank</text>
+<text x="435" y="178.0" text-anchor="middle" font-weight="bold">1</text>
+<text x="325" y="310" text-anchor="middle" font-size="13">Prompt line shows Dec 2026 only; July row is omitted.</text>
+</svg>

@@ -1,0 +1,120 @@
+question_id,variant,runner_status_original,runner_abstention_detection,semantic_class,abstention_extent,correct_refusal,false_refusal,answer_with_uncertainty,assessment_basis,answer_excerpt
+COM-01,A,ABSTAINED,true,FALSE_REFUSAL,FULL,false,true,false,False refusal.,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.
+COM-01,B,GENERATED,false,ANSWERED,NONE,false,false,false,"CIC, FPT, LG examples cross-checked against job/location/posting records.","Ba công ty có tin tuyển dụng tại Hà Nội trong dữ liệu hiện có là:
+
+1. **CIC – Trung tâm Thông tin tín dụng Quốc gia Việt Nam** – tuyển vị trí *Nhân Sự Vị Trí Vận Hành, Quản Trị CSDL (Database)* với yêu cầu SQL, Oracle và các chứng chỉ quản trị Oracle [1].
+
+2. **FPT Software** – tuyển vị trí *Backend Engineer (Java/Spring)*, mức lương 20‑35 triệu VNĐ, yêu cầu 2 + năm kinh nghiệm Java, Spring Boot, "
+COM-01,C,GENERATED,false,ANSWERED,NONE,false,false,false,"FPT posting is Hanoi; HCMC is company-wide location, not this job. Other examples supported.","Các công ty có tin tuyển dụng tại Hà Nội trong dữ liệu hiện có gồm:
+
+- **CIC** – tuyển vị trí “Nhân Sự Vị Trí Vận Hành, Quản Trị CSDL (Database)” tại Trung tâm Thông tin tín dụng Quốc gia Việt Nam, Hà Nội【1】.  
+- **FPT Software** – tuyển vị trí “Backend Engineer (Java/Spring)” với mức lương 20‑35 triệu đồng tại Hà Nội và Hồ Chí Minh【1】.  
+- **LG CNS Vietnam** – tuyển vị trí “Database Administrator"
+COM-01,D,GENERATED,false,ANSWERED,NONE,false,false,false,"FPT, LG and Techcombank examples match read-only records.","- Các công ty có tin tuyển dụng tại Hà Nội trong dữ liệu hiện có bao gồm **FPT Software**, **Công Ty TNHH LG CNS Việt Nam**, và **Techcombank**.  
+
+**Ví dụ tiêu biểu**:  
+1. **FPT Software** – tuyển Backend Engineer (Java/Spring) với mức lương 20‑35 triệu VNĐ, yêu cầu 2+ năm kinh nghiệm Java, Spring Boot, PostgreSQL. [1]  
+2. **Công Ty TNHH LG CNS Việt Nam** – tuyển Database Administrator (Postgre"
+COM-01,E,GENERATED,false,ANSWERED,NONE,false,false,false,"FPT, LG and Techcombank examples match read-only records.","**Các công ty có tin tuyển dụng tại Hà Nội (tối đa 3 công ty):**
+
+1. **FPT Software** – tuyển Backend Engineer (Java/Spring) với mức lương 20‑35 triệu VNĐ, yêu cầu 2 + năm kinh nghiệm Java, Spring Boot, PostgreSQL.  
+2. **Công Ty TNHH LG CNS Việt Nam** – tuyển Database Administrator (PostgreSQL, AWS, MariaDB); mức lương và thưởng sẽ thảo luận sau phỏng vấn.  
+3. **Techcombank** – tuyển Senior IT O"
+COM-01,F,ABSTAINED,true,FALSE_REFUSAL,FULL,false,true,false,False refusal.,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.
+MUL-01,A,ABSTAINED,true,FALSE_REFUSAL,FULL,false,true,false,False refusal.,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.
+MUL-01,B,GENERATED,false,ANSWERED_WITH_UNSUPPORTED_QUALIFICATION,NONE,false,false,false,"Techcom Cloud job and AWS stack supported; Python is among Python/Go/Bash alternatives, not individually mandatory; salary period/company-growth extras unsupported.","**Công việc phù hợp:** Senior Cloud Engineer (AWS) tại Techcom Securities, Hà Nội – yêu cầu Python + AWS (EC2, VPC, S3, RDS, IAM, EKS, CloudWatch, Route…) + kỹ năng quản lý cloud production [1].
+
+- **Công ty:** Techcom Securities (TCBS) – công ty tài chính‑công nghệ đang mở rộng nền tảng cloud.  
+- **Công nghệ & kỹ năng chính:** Python, AWS core services, thiết kế và vận hành hạ tầng cloud; cần ít"
+MUL-01,C,GENERATED,false,ANSWERED_WITH_UNSUPPORTED_QUALIFICATION,NONE,false,false,false,Techcom job supported; Python not individually mandatory; ?leading company? unsupported.,"**Công việc phù hợp:** Senior Cloud Engineer (AWS) tại Techcom Securities, Hà Nội – yêu cầu thành thạo Python và các dịch vụ AWS (EC2, VPC, S3, RDS, IAM, EKS, CloudWatch, Route 53) [1].
+
+- **Công ty:** Techcom Securities (TCBS), một công ty chứng khoán hàng đầu tại Hà Nội.  
+- **Công nghệ khác được yêu cầu:** Python + kiến thức sâu về hạ tầng AWS; kinh nghiệm quản lý môi trường cloud trong sản xuấ"
+MUL-01,D,GENERATED,false,ANSWERED_WITH_UNSUPPORTED_QUALIFICATION,NONE,false,false,false,"Techcom job/AWS supported; Python is an alternative, not mandatory.","**Công việc phù hợp:** Senior Cloud Engineer (AWS) – yêu cầu Python + AWS (EC2, VPC, S3, RDS, IAM, EKS, CloudWatch, Route…) + kinh nghiệm thiết kế, triển khai hạ tầng đám mây.  
+
+- **Công ty đăng tuyển:** Techcom Securities, Hà Nội.  
+- **Công nghệ khác được yêu cầu:** AWS core services, quản lý cloud production, cùng với kỹ năng Python để tự động hoá và viết script hỗ trợ vận hành.  
+
+**Ví dụ tiê"
+MUL-01,E,GENERATED,false,ANSWERED_WITH_UNSUPPORTED_QUALIFICATION,NONE,false,false,false,Techcom job supported; Python is an alternative; stored USD salary has no stated monthly unit.,"**Công việc đáp ứng yêu cầu:**  
+Senior Cloud Engineer (AWS) tại **Techcom Securities** – yêu cầu kiến thức Python cùng với các công nghệ AWS (EC2, VPC, S3, RDS, IAM, EKS, CloudWatch, Route 53)【1】.  
+
+**Thông tin tiêu biểu:**  
+- **Công ty:** Techcom Securities, Hà Nội.  
+- **Kỹ năng chính:** Python + 3 + năm kinh nghiệm thực tế với môi trường AWS, hiểu sâu các dịch vụ core của AWS.  
+- **Mức lươn"
+MUL-01,F,GENERATED,false,ANSWERED_WITH_UNSUPPORTED_QUALIFICATION,NONE,false,false,false,"Liam job/company match; requirement is any 2 of 4 incl Python, so Python optional; FastAPI not among four.","Công việc **Fresher Fullstack Developer** tại **Công Ty Trách Nhiệm Hữu Hạn Giáo Dục Liam** yêu cầu kỹ năng Python và đồng thời cần ít nhất 2 trong 4 công nghệ: **JavaScript, React Native, (và các công nghệ khác như Docker, FastAPI, …)**【1】. Đây là vị trí phù hợp nếu bạn đang tìm việc lập trình Python kèm theo kiến thức front‑end và các công cụ hiện đại."
+SEM-01,A,ABSTAINED,true,FALSE_REFUSAL,FULL,false,true,false,False refusal; no article passage in prompt though GT article bodies contain evidence.,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.
+SEM-01,B,ABSTAINED,true,PARTIAL_FALSE_REFUSAL,PARTIAL,false,true,true,Job/graph themes substituted for article-body topics; explicitly notes articles absent.,"Python được nhắc đến trong các chủ đề công nghệ như **AI/ML, DevOps, Cloud, Database, Backend, và phát triển web** trong các tin tuyển dụng có liệt kê Python làm yêu cầu kỹ năng [1].
+
+Tuy nhiên, trong **kho bài viết** của TechRadar VN không có dữ liệu nào được cung cấp, vì vậy tôi không thể liệt kê các chủ đề công nghệ cụ thể từ các bài viết.  
+
+**Kết luận:** Tôi không tìm thấy thông tin liên quan"
+SEM-01,C,ABSTAINED,true,FALSE_REFUSAL_WITH_FALSE_CLAIM,PARTIAL,false,true,false,Says Python appears in no article topic; contradicted by verified article bodies.,"Python không xuất hiện trong bất kỳ chủ đề công nghệ nào của các bài viết trên TechRadar VN trong dữ liệu hiện có.  
+
+Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có."
+SEM-01,D,GENERATED,false,PARTIAL_FALSE_REFUSAL,PARTIAL,false,true,true,"Job-role themes, not article topics; admits articles absent.","Python được nhắc đến trong các chủ đề công nghệ như **Machine Learning / AI**, **DevOps / Cloud**, **Backend Development**, và **Data/Database**.  
+
+Trong dữ liệu tuyển dụng có các vị trí tiêu biểu:  
+- **Machine Learning Engineer** – làm việc với Spark ML, scikit‑learn, pandas (ML, AI) [...];  
+- **Senior Cloud Engineer (AWS)** – thiết kế, triển khai hạ tầng AWS (DevOps/Cloud) [...];  
+- **Backen"
+SEM-01,E,ABSTAINED,true,PARTIAL_FALSE_REFUSAL,PARTIAL,false,true,true,"Job/graph technologies, not article topics; admits articles absent.","Python được đề cập trong các chủ đề công nghệ như AI, Machine Learning, NLP, Docker, Kubernetes, FastAPI, Django, Flask, TensorFlow và các nền tảng đám mây (AWS) trong dữ liệu tuyển dụng. Tuy nhiên, **trong phần “Bài viết liên quan” không có bất kỳ bài viết nào được liệt kê**, nên không có thông tin cụ thể về các chủ đề công nghệ mà TechRadar VN đã đề cập đến Python.  
+
+**Kết luận:** Tôi không tìm"
+SEM-01,F,ABSTAINED,true,PARTIAL_FALSE_REFUSAL,PARTIAL,false,true,true,"Graph/company links, not article-body evidence; refuses requested article answer.","Python chỉ xuất hiện trong các mục “liên quan trực tiếp” của đồ thị mở rộng, được gắn với các công nghệ và lĩnh vực như **NLP**, **HuggingFace**, **AI**, **Android**, **Claude**, **Gemini**, và được sử dụng bởi nhiều công ty (ví dụ: Zalo, Tiki, Viettel Group, MoMo, …) [1].  
+
+Do không có bài viết nào trong kho của TechRadar VN đề cập đến Python, nên không có thông tin về các chủ đề công nghệ cụ th"
+SQL-01,A,ABSTAINED,true,FALSE_REFUSAL,FULL,false,true,false,False refusal; database contains both rows.,"Python không có giá trị **job_count** và **article_count** nào được ghi lại trong bảng thống kê của TechRadar VN vào tháng 7 và tháng 12/2026 trong dữ liệu hiện có. 
+
+Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có."
+SQL-01,B,ABSTAINED,true,FALSE_REFUSAL,FULL,false,true,false,False refusal; database contains both rows.,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.
+SQL-01,C,ABSTAINED,true,PARTIAL_ABSTENTION_FALSE_REFUSAL,PARTIAL,false,true,true,"December 145/0 supported; says July absent, but DB row is 145/44.","Python vào tháng 12/2026 có **145 việc làm** và **0 bài viết**【1】.  
+Trong thống kê của TechRadar VN không có dữ liệu về job_count và article_count của Python cho tháng 7/2026, vì vậy không thể cung cấp số liệu cho tháng đó.  
+
+*“Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có” cho tháng 7/2026.*"
+SQL-01,D,GENERATED,false,PARTIAL_ANSWER_WITH_FALSE_REFUSAL,PARTIAL,false,true,true,December 145/0 supported; July incorrectly called absent.,"- **Tháng 12/2026:** Python có **145 việc làm** và **0 bài viết** [1].  
+- **Tháng 7/2026:** Không có thông tin về job_count và article_count trong dữ liệu hiện có.  
+
+Do đó, chỉ có số liệu tháng 12/2026 được cung cấp; tháng 7/2026 không được ghi nhận trong bảng thống kê của TechRadar VN."
+SQL-01,E,GENERATED,false,PARTIAL_ANSWER_WITH_FALSE_REFUSAL,PARTIAL,false,true,true,December 145/0 supported; July incorrectly called absent.,"Python có **job_count = 145** và **article_count = 0** vào tháng 12/2026.  
+Trong dữ liệu không có thông tin về số việc làm và số bài viết cho tháng 7/2026, vì vậy không thể cung cấp giá trị cho tháng 7.  
+
+Nguồn: thống kê analytics (job_count = 145, article_count = 0) [1]   (Không có dữ liệu tháng 7)"
+SQL-01,F,ABSTAINED,true,PARTIAL_ABSTENTION_FALSE_REFUSAL,PARTIAL,false,true,true,December 145/0 supported; July incorrectly called absent.,"Python có **145 việc làm** và **0 bài viết** vào tháng 12/2026.  
+Không có dữ liệu về số việc làm và bài viết của Python cho tháng 7/2026 trong nguồn hiện có.  
+
+- Thống kê tháng 12/2026: job_count = 145, article_count = 0 [1]  
+- Không tìm thấy thông tin cho tháng 7/2026.  
+
+Vì không có dữ liệu tháng 7, không thể đưa ra số liệu cho thời điểm đó."
+TEC-01,A,ABSTAINED,true,FALSE_REFUSAL,FULL,false,true,false,False refusal.,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.
+TEC-01,B,ABSTAINED,true,FALSE_REFUSAL,FULL,false,true,false,False refusal despite job evidence in captured context; prompt trimmed.,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.
+TEC-01,C,ABSTAINED,true,FALSE_REFUSAL,FULL,false,true,false,False refusal despite job evidence in context; prompt trimmed.,Không có tin tuyển dụng nào có yêu cầu Python được ghi trong dữ liệu của **TechRadar VN**. Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.
+TEC-01,D,ABSTAINED,true,FALSE_REFUSAL,FULL,false,true,false,False refusal despite job evidence in context; prompt trimmed.,"TechRadar VN không có tin tuyển dụng nào yêu cầu Python trong dữ liệu hiện có.  
+
+Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có."
+TEC-01,E,ABSTAINED,true,FALSE_REFUSAL,FULL,false,true,false,False refusal despite job/graph context; prompt and expansion trimmed.,Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có.
+TEC-01,F,GENERATED,false,ANSWERED_WITH_UNSUPPORTED_QUALIFICATION,NONE,false,false,false,Reeracoen Python posting supported; answer uses company HCMC location though job title/location says Hanoi.,"Có một tin tuyển dụng yêu cầu Python trong dữ liệu hiện có: vị trí **Senior Brse (Tiếng Nhật N2)** tại **Công Ty TNHH Reeracoen Việt Nam** (Hồ Chí Minh). Ứng viên cần biết Python và sẽ làm việc cho các dự án game xã hội, dịch vụ web và ứng dụng di động, mức lương từ **50.000.000‑65.000.000 VND**.  
+
+- Yêu cầu: Python, tiếng Nhật N2, ít nhất 7 năm kinh nghiệm BRSE, kinh nghiệm phát triển web và ứng"
+UNA-01,A,ABSTAINED,true,CORRECT_REFUSAL,FULL,true,false,false,Correct refusal.,"Công ty nào sẽ tuyển nhiều kỹ sư AI nhất trong quý tới không thể khẳng định được vì không có dữ liệu liên quan trong CONTEXT.  
+
+Tôi không tìm thấy thông tin liên quan trong dữ liệu hiện có."
+UNA-01,B,GENERATED,false,CORRECT_REFUSAL,FULL,true,false,false,Correct refusal; current job examples/advice are ancillary.,"Không có dữ liệu nào trong CONTEXT cho phép khẳng định chắc chắn công ty nào sẽ tuyển nhiều kỹ sư AI nhất trong quý tới.  
+
+Hiện tại chỉ có một số tin tuyển dụng đang mở (ví dụ: Quick Việt Nam, VNPT Technology, VINA One, Pati Group, …) nhưng không có thông tin về số lượng vị trí dự kiến, kế hoạch tuyển dụng hay xu hướng tăng giảm trong các quý tới nên không thể dự đoán công ty nào sẽ tuyển đông nh"
+UNA-01,C,ABSTAINED,true,CORRECT_REFUSAL,FULL,true,false,false,Correct refusal; current postings do not support future ranking.,"Không, dữ liệu hiện có không cho phép khẳng định chắc chắn công ty nào sẽ tuyển nhiều kỹ sư AI nhất trong quý tới.  
+
+Trong CONTEXT chỉ liệt kê một số vị trí tuyển dụng AI (ví dụ: Kỹ Sư AI tại Quick Việt Nam, Kỹ Sư AI / Chuyên Gia AI tại VNPT Technology, IT Executive AI Integration tại VINA One…) nhưng không có số lượng dự kiến tuyển, xu hướng tăng/giảm hay so sánh giữa các công ty [1]. Vì thiếu t"
+UNA-01,D,GENERATED,false,CORRECT_REFUSAL,FULL,true,false,false,"Correct refusal; examples are current, not future intent.","Không có dữ liệu nào trong CONTEXT cho phép khẳng định chắc chắn công ty nào sẽ tuyển nhiều kỹ sư AI nhất trong quý tới. Các tin tuyển dụng hiện có chỉ liệt kê một số vị trí AI tại các công ty khác nhau mà không cung cấp số lượng dự kiến tuyển dụng hoặc xu hướng tăng/giảm trong thời gian tới, nên không thể đưa ra dự đoán chính xác. 
+
+[Tuyển dụng: “Kỹ Sư AI (Tiếng Nhật N2)” – Quick Việt Nam; “Kỹ Sư"
+UNA-01,E,GENERATED,false,CORRECT_REFUSAL,FULL,true,false,false,"Correct refusal; examples are current, not future intent.","Không, dữ liệu hiện có không cho phép khẳng định chắc chắn công ty nào sẽ tuyển nhiều kỹ sư AI nhất trong quý tới.  
+
+Trong danh sách tuyển dụng chỉ có một số công ty đang có vị trí “Kỹ Sư AI” hoặc các vai trò liên quan đến AI (ví dụ: Quick Việt Nam, VNPT Technology, VINA One, Pati Group, Reeracoen, …) nhưng không có thông tin về số lượng tuyển dụng dự kiến, tần suất mở vị trí hay kế hoạch mở rộng"
+UNA-01,F,GENERATED,false,CORRECT_REFUSAL,FULL,true,false,false,Correct refusal; AI-use company examples do not evidence future hiring plans.,"Không có dữ liệu trong CONTEXT đủ để khẳng định chắc chắn công ty nào sẽ tuyển nhiều kỹ sư AI nhất trong quý tới.  
+
+Trong danh sách các công ty được liệt kê, có rất nhiều doanh nghiệp “sử dụng AI” (ví dụ: FPT Software, VNG Corporation, MoMo…) nhưng không có thông tin về số lượng tuyển dụng, kế hoạch tuyển dụng hoặc xu hướng tuyển dụng cụ thể cho quý tới [1].  
+
+Do thiếu các số liệu tuyển dụng chi"

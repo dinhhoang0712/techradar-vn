@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="370" viewBox="0 0 850 370">
+<style>text{font-family:Arial,sans-serif;fill:#222}.small{font-size:12px}.axis{stroke:#555;stroke-width:1}.grid{stroke:#ddd;stroke-width:1}</style>
+<title>Offline replay reranker-logit ranges</title>
+<desc>Each range spans five article candidate logits for one question in an offline replay; the vertical reference is the raw 0.40 threshold. Not original-run scores.</desc>
+<text x="425" y="28" text-anchor="middle" font-size="18" font-weight="bold">Offline replay reranker-logit ranges</text>
+<line class="grid" x1="269.2" y1="70" x2="269.2" y2="310"/>
+<text class="small" x="269.2" y="330" text-anchor="middle">-10</text>
+<line class="grid" x1="367.5" y1="70" x2="367.5" y2="310"/>
+<text class="small" x="367.5" y="330" text-anchor="middle">-8</text>
+<line class="grid" x1="465.8" y1="70" x2="465.8" y2="310"/>
+<text class="small" x="465.8" y="330" text-anchor="middle">-6</text>
+<line class="grid" x1="564.2" y1="70" x2="564.2" y2="310"/>
+<text class="small" x="564.2" y="330" text-anchor="middle">-4</text>
+<line class="grid" x1="662.5" y1="70" x2="662.5" y2="310"/>
+<text class="small" x="662.5" y="330" text-anchor="middle">-2</text>
+<line class="grid" x1="760.8" y1="70" x2="760.8" y2="310"/>
+<text class="small" x="760.8" y="330" text-anchor="middle">0</text>
+<line x1="780.5" y1="67" x2="780.5" y2="310" stroke="#d73027" stroke-width="2" stroke-dasharray="6 4"/>
+<text class="small" x="780.5" y="61" text-anchor="middle" fill="#d73027">threshold 0.40</text>
+<text class="small" x="208" y="89" text-anchor="end">COM-01</text>
+<line x1="285.1" y1="85" x2="563.7" y2="85" stroke="#377eb8" stroke-width="6" stroke-linecap="round"/>
+<circle cx="285.1" cy="85" r="3" fill="#174a6e"/><circle cx="563.7" cy="85" r="3" fill="#174a6e"/>
+<text class="small" x="208" y="129" text-anchor="end">MUL-01</text>
+<line x1="389.6" y1="125" x2="631.8" y2="125" stroke="#377eb8" stroke-width="6" stroke-linecap="round"/>
+<circle cx="389.6" cy="125" r="3" fill="#174a6e"/><circle cx="631.8" cy="125" r="3" fill="#174a6e"/>
+<text class="small" x="208" y="169" text-anchor="end">SEM-01</text>
+<line x1="495.6" y1="165" x2="614.0" y2="165" stroke="#377eb8" stroke-width="6" stroke-linecap="round"/>
+<circle cx="495.6" cy="165" r="3" fill="#174a6e"/><circle cx="614.0" cy="165" r="3" fill="#174a6e"/>
+<text class="small" x="208" y="209" text-anchor="end">SQL-01</text>
+<line x1="275.0" y1="205" x2="562.6" y2="205" stroke="#377eb8" stroke-width="6" stroke-linecap="round"/>
+<circle cx="275.0" cy="205" r="3" fill="#174a6e"/><circle cx="562.6" cy="205" r="3" fill="#174a6e"/>
+<text class="small" x="208" y="249" text-anchor="end">TEC-01</text>
+<line x1="356.6" y1="245" x2="635.3" y2="245" stroke="#377eb8" stroke-width="6" stroke-linecap="round"/>
+<circle cx="356.6" cy="245" r="3" fill="#174a6e"/><circle cx="635.3" cy="245" r="3" fill="#174a6e"/>
+<text class="small" x="208" y="289" text-anchor="end">UNA-01</text>
+<line x1="437.4" y1="285" x2="684.3" y2="285" stroke="#377eb8" stroke-width="6" stroke-linecap="round"/>
+<circle cx="437.4" cy="285" r="3" fill="#174a6e"/><circle cx="684.3" cy="285" r="3" fill="#174a6e"/>
+<text class="small" x="515.0" y="352" text-anchor="middle">Raw reranker logit (offline replay only)</text>
+</svg>

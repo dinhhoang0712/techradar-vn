@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="430" viewBox="0 0 780 430">
+<style>text{font-family:Arial,sans-serif;fill:#222}.small{font-size:12px}.axis{stroke:#555;stroke-width:1}.grid{stroke:#ddd;stroke-width:1}</style>
+<title>Rubric outcomes by experimental variant</title>
+<desc>Counts among six questions per variant; AI-assisted assessment, not human scores.</desc>
+<text x="390" y="28" text-anchor="middle" font-size="18" font-weight="bold">Rubric outcomes by experimental variant</text>
+<line class="grid" x1="110" y1="345.0" x2="730" y2="345.0"/>
+<text class="small" x="95" y="349.0" text-anchor="end">0</text>
+<line class="grid" x1="110" y1="300.0" x2="730" y2="300.0"/>
+<text class="small" x="95" y="304.0" text-anchor="end">1</text>
+<line class="grid" x1="110" y1="255.0" x2="730" y2="255.0"/>
+<text class="small" x="95" y="259.0" text-anchor="end">2</text>
+<line class="grid" x1="110" y1="210.0" x2="730" y2="210.0"/>
+<text class="small" x="95" y="214.0" text-anchor="end">3</text>
+<line class="grid" x1="110" y1="165.0" x2="730" y2="165.0"/>
+<text class="small" x="95" y="169.0" text-anchor="end">4</text>
+<line class="grid" x1="110" y1="120.0" x2="730" y2="120.0"/>
+<text class="small" x="95" y="124.0" text-anchor="end">5</text>
+<line class="grid" x1="110" y1="75.0" x2="730" y2="75.0"/>
+<text class="small" x="95" y="79.0" text-anchor="end">6</text>
+<rect x="155" y="300.0" width="48" height="45.0" fill="#377eb8"/>
+<rect x="155" y="75.0" width="48" height="225.0" fill="#984ea3"/>
+<text class="small" x="179" y="367" text-anchor="middle">A</text>
+<rect x="247" y="300.0" width="48" height="45.0" fill="#2e8b57"/>
+<rect x="247" y="255.0" width="48" height="45.0" fill="#377eb8"/>
+<rect x="247" y="165.0" width="48" height="90.0" fill="#e6ab02"/>
+<rect x="247" y="75.0" width="48" height="90.0" fill="#984ea3"/>
+<text class="small" x="271" y="367" text-anchor="middle">B</text>
+<rect x="339" y="300.0" width="48" height="45.0" fill="#377eb8"/>
+<rect x="339" y="165.0" width="48" height="135.0" fill="#e6ab02"/>
+<rect x="339" y="120.0" width="48" height="45.0" fill="#d73027"/>
+<rect x="339" y="75.0" width="48" height="45.0" fill="#984ea3"/>
+<text class="small" x="363" y="367" text-anchor="middle">C</text>
+<rect x="431" y="300.0" width="48" height="45.0" fill="#2e8b57"/>
+<rect x="431" y="255.0" width="48" height="45.0" fill="#377eb8"/>
+<rect x="431" y="120.0" width="48" height="135.0" fill="#e6ab02"/>
+<rect x="431" y="75.0" width="48" height="45.0" fill="#984ea3"/>
+<text class="small" x="455" y="367" text-anchor="middle">D</text>
+<rect x="523" y="300.0" width="48" height="45.0" fill="#2e8b57"/>
+<rect x="523" y="255.0" width="48" height="45.0" fill="#377eb8"/>
+<rect x="523" y="120.0" width="48" height="135.0" fill="#e6ab02"/>
+<rect x="523" y="75.0" width="48" height="45.0" fill="#984ea3"/>
+<text class="small" x="547" y="367" text-anchor="middle">E</text>
+<rect x="615" y="300.0" width="48" height="45.0" fill="#377eb8"/>
+<rect x="615" y="120.0" width="48" height="180.0" fill="#e6ab02"/>
+<rect x="615" y="75.0" width="48" height="45.0" fill="#984ea3"/>
+<text class="small" x="639" y="367" text-anchor="middle">F</text>
+<text class="small" x="420" y="420" text-anchor="middle">Variant (n=6 questions each)</text>
+<text class="small" transform="translate(22 210.0) rotate(-90)" text-anchor="middle">Observation count</text>
+<rect x="120" y="55" width="11" height="11" fill="#2e8b57"/>
+<text class="small" x="135" y="65">Correct</text>
+<rect x="248" y="55" width="11" height="11" fill="#377eb8"/>
+<text class="small" x="263" y="65">Correct Refusal</text>
+<rect x="376" y="55" width="11" height="11" fill="#e6ab02"/>
+<text class="small" x="391" y="65">Partial</text>
+<rect x="504" y="55" width="11" height="11" fill="#d73027"/>
+<text class="small" x="519" y="65">Incorrect</text>
+<rect x="632" y="55" width="11" height="11" fill="#984ea3"/>
+<text class="small" x="647" y="65">False Abstention</text>
+</svg>

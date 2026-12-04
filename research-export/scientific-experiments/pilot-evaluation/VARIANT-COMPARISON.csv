@@ -1,0 +1,7 @@
+variant,observations,runner_generated,runner_abstained,fully_correct_or_correct_refusal,partial,incorrect,false_abstention,mean_total_tokens,median_total_tokens,mean_generation_seconds,median_retrieval_seconds,median_end_to_end_sequential_seconds,scope
+A,6,0,6,1,0,0,5,675.3,662.5,0.865,2.38,50.235,Descriptive six-question pilot only; no statistical generalization.
+B,6,3,3,2,2,0,2,5808.5,5648.0,1.386,0.174,51.045,Descriptive six-question pilot only; no statistical generalization.
+C,6,2,4,1,3,1,1,5815.8,5619.5,1.541,2.027,50.89,Descriptive six-question pilot only; no statistical generalization.
+D,6,5,1,2,3,0,1,5829.3,5608.5,1.751,2.202,50.773,Descriptive six-question pilot only; no statistical generalization.
+E,6,4,2,2,3,0,1,6590.5,6592.0,1.633,2.367,50.49,Descriptive six-question pilot only; no statistical generalization.
+F,6,3,3,1,4,0,1,2123.5,2234.0,1.114,12.378,49.63,Descriptive six-question pilot only; no statistical generalization.
